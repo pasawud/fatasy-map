@@ -1,3 +1,6 @@
+import { initAtlasExplorer } from './explorer.js';
+import { initMapImage } from './map-image.js';
+
 (() => {
   'use strict';
 
@@ -37,6 +40,7 @@
     // Pin editor mode
     editorActive: false,
     pinOverrides: {},
+    explorer: null,
   };
 
   function loadStoredOverrides() {
@@ -416,6 +420,7 @@
         const coords = fromLatLng(marker.getLatLng());
         state.pinOverrides[pin.id] = coords;
         saveStoredOverrides();
+        state.explorer?.refresh();
         document.getElementById('editor-coords').textContent = `${pin.id}: x=${coords.x}, y=${coords.y}`;
       });
 
@@ -471,7 +476,7 @@
     const { width, height } = state.data.meta;
     state.map.fitBounds([[35, 55], [height - 30, width - 45]], {
       paddingTopLeft: [0, 0],
-      paddingBottomRight: [0, 70],
+      paddingBottomRight: [0, 100],
     });
   }
 
@@ -796,6 +801,7 @@
         const m = state.markersById.get(pin.id);
         if (m) m.setLatLng(toLatLng(pin.x, pin.y));
       }
+      state.explorer?.refresh();
       document.getElementById('editor-coords').textContent = 'รีเซ็ตพิกัดกลับเป็นค่าเริ่มต้นแล้ว';
     });
 
@@ -853,6 +859,48 @@
     initContinentBar();
     initSearch();
     bindUIEvents();
+    const locatePin = pin => {
+      const { x, y } = getPinCoords(pin);
+      return toLatLng(x, y);
+    };
+    state.explorer = initAtlasExplorer({
+      data: state.data,
+      map: state.map,
+      openLore,
+      focusPin,
+      locatePin,
+      escapeHtml,
+      badge: canonBadgeHtml,
+      renderInline: renderInlineMarkdown,
+    });
+    initMapImage(world => {
+      const { width, height } = state.data.meta;
+      const mapElement = state.map.getContainer();
+      const image = state.imageOverlay.getElement();
+      const pins = state.data.pins.filter(pin => world
+        ? shouldShowPin(pin, 0)
+        : state.markerLayer.hasLayer(state.markersById.get(pin.id)));
+      return {
+        map: state.map,
+        width,
+        height,
+        toLatLng,
+        asset: {
+          url: image.src,
+          filter: getComputedStyle(image).filter,
+          background: getComputedStyle(mapElement).backgroundColor,
+          dark: mapElement.classList.contains('terrain'),
+        },
+        pins: pins.map(pin => ({
+          name: pin.nameTh,
+          position: locatePin(pin),
+          region: pin.category === 'continent',
+          symbol: (CATEGORY_META[pin.category] || CATEGORY_META.city).icon,
+        })),
+        layers: state.explorer.getImageMarkers(),
+        route: state.measureActive ? state.measurePoints : [],
+      };
+    });
 
     function handleHashRoute() {
       const m = window.location.hash.match(/^#lore=(.+)$/);

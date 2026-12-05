@@ -547,3 +547,186 @@ button:disabled { cursor: default; opacity: .46; }
   .pin-region-name { display: none; }
   .atlas-pin.cat-continent .atlas-pin-icon { padding: 3px; font-size: 11px; }
 }
+
+/* Atlas catalog, map lenses, and the lunar-era timeline */
+:root { --dock-clearance: 143px; --explore-bottom: 75px; }
+.top-bar { grid-template-columns: auto auto minmax(180px, 370px) 1fr; gap: clamp(10px, 1.6vw, 25px); }
+.atlas-navigation, .atlas-lenses { display: flex; gap: 3px; min-width: 0; }
+.atlas-navigation { overflow-x: auto; scrollbar-width: none; }
+.atlas-navigation button, .atlas-lenses button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  padding: 7px 8px;
+  min-height: 36px;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.atlas-navigation button > span, .atlas-lenses button > span { color: var(--gold); font: 17px/1 Georgia, serif; }
+.atlas-navigation button:hover, .atlas-lenses button:hover { background: var(--bg-card); }
+.atlas-navigation button[aria-pressed="true"], .atlas-lenses button[aria-pressed="true"] {
+  background: #ede3cf;
+  border-color: #cbb892;
+  color: #543e20;
+}
+.atlas-lenses small { color: var(--text-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.explore-dock {
+  position: absolute;
+  z-index: 938;
+  bottom: var(--explore-bottom);
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: 5px 7px;
+  background: var(--paper);
+  border: 1px solid var(--gold-border);
+  border-radius: 10px;
+  box-shadow: var(--panel-shadow);
+}
+.timeline-controls { border-left: 1px solid var(--gold-border); padding-left: 5px; }
+#btn-timeline strong { color: var(--gold-soft); }
+.timeline-panel {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  width: min(430px, calc(100vw - 24px));
+  bottom: calc(100% + 8px);
+  background: var(--bg-panel);
+  border: 1px solid var(--gold-border);
+  border-radius: 9px;
+  box-shadow: var(--panel-shadow);
+  padding: 8px 12px;
+}
+.timeline-player { display: flex; gap: 2px; align-items: center; }
+.timeline-player input { min-width: 75px; flex: 1; accent-color: var(--gold); }
+.timeline-player .icon-btn { min-width: 30px; }
+.timeline-dates { display: flex; justify-content: space-between; padding-left: 97px; color: var(--text-muted); font-size: 11px; }
+.timeline-event { margin-top: 6px; }
+.atlas-catalog {
+  z-index: 960;
+  position: absolute;
+  inset: calc(var(--header-height) + 14px) auto var(--dock-clearance) 14px;
+  width: min(340px, calc(100% - 28px));
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-panel);
+  border: 1px solid var(--gold-border);
+  border-radius: 10px;
+  box-shadow: var(--panel-shadow);
+  overflow: hidden;
+}
+.catalog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--gold-border);
+  background: var(--paper);
+}
+.catalog-header h2 { margin: 0; font: 700 18px/1.35 var(--font-serif); }
+#catalog-search { margin: 10px 10px 4px; padding: 7px 8px; border: 1px solid var(--gold-border); border-radius: 5px; background: #fffdf7; }
+.catalog-results { overflow: auto; padding: 5px 10px 12px; }
+.catalog-record {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  align-items: start;
+  width: 100%;
+  min-height: 40px;
+  padding: 7px 8px;
+  border: 0;
+  border-bottom: 1px solid var(--gold-border);
+  border-radius: 4px;
+  text-align: start;
+  background: transparent;
+}
+.catalog-record:hover, .catalog-record:focus-visible { background: var(--bg-card); }
+.catalog-record strong, .catalog-record small { display: block; }
+.catalog-record small { color: var(--text-muted); margin-top: 2px; }
+.catalog-record .badge { flex: none; font-size: 9px; white-space: nowrap; padding-inline: 5px; }
+.genealogy-record { border-bottom: 1px solid var(--gold-border); padding: 7px 4px; }
+.genealogy-record summary { cursor: pointer; font-weight: 600; }
+.genealogy-branch { border-left: 1px solid #bca37d; padding: 0 0 2px 8px; margin: 8px 0 0 6px; }
+.genealogy-branch span { font-size: 12px; color: var(--gold-soft); }
+.genealogy-branch p { font-size: 13px; margin: 2px 0; }
+.family-parents { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin: 8px 0 0; }
+.family-parents a { padding: 4px 6px; border: 1px solid var(--gold-border); border-radius: 4px; background: var(--bg-card); font-size: 12px; }
+.family-axis { display: block; height: 10px; width: 1px; margin-inline: auto; background: var(--gold-border); }
+.family-child { display: grid; justify-items: center; color: var(--gold-soft); font-size: 12px; }
+.lens-marker {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border: 2px solid #fff5df;
+  border-radius: 8px;
+  background: #32605f;
+  color: #fff5df;
+  box-shadow: 0 2px 4px #202c2855;
+  font: 700 17px/1 Georgia, serif;
+}
+.lens-marker.highlighted { background: #984532; box-shadow: 0 0 0 3px #cba36caa; }
+.lens-marker b { position: absolute; top: -6px; right: -7px; border-radius: 8px; padding: 1px 4px; background: var(--paper); color: #254544; font: 700 10px var(--font-sans); }
+.lens-popup { min-width: 140px; max-height: 40dvh; overflow: auto; font-family: var(--font-sans); }
+.lens-popup > strong { display: block; padding: 0 7px 5px; color: var(--gold); }
+.map-image-dialog {
+  width: min(740px, calc(100% - 26px));
+  max-height: 90dvh;
+  padding: 0 0 12px;
+  border: 1px solid var(--gold-border);
+  border-radius: 10px;
+  box-shadow: var(--panel-shadow);
+  background: var(--bg-panel);
+  color: var(--text-main);
+}
+.map-image-dialog::backdrop { background: #1523338a; }
+.image-options { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin: 12px; }
+.image-options label { font-size: 13px; }
+.image-options input { accent-color: var(--gold); }
+.image-options label:has(select) { min-width: 150px; }
+#map-image-status { margin: 6px 12px; font-size: 13px; color: var(--text-muted); }
+#map-image-preview { display: block; object-fit: contain; width: calc(100% - 24px); max-height: 55dvh; margin: 8px 12px; background: #729aab; border-radius: 4px; }
+#map-image-download { margin: 4px 12px 0; text-decoration: none; }
+
+@media (max-width: 1320px) {
+  .atlas-stats:not(:empty) { position: absolute; inset: auto 12px auto auto; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .top-bar { grid-template-columns: auto minmax(0, 1fr) minmax(180px, 300px); }
+}
+@media (max-width: 960px) {
+  :root { --header-height: 105px; }
+  .top-bar { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: 56px 41px; padding: 4px 12px; gap: 0 12px; }
+  .atlas-navigation { grid-column: 1 / -1; grid-row: 2; }
+  .search-wrap { grid-column: 2; grid-row: 1; }
+}
+@media (max-width: 830px) {
+  :root { --dock-clearance: 178px; --explore-bottom: 113px; }
+  .atlas-catalog { top: calc(var(--header-height) + 10px); left: 8px; }
+}
+@media (max-width: 550px) {
+  :root { --header-height: 96px; }
+  .top-bar { grid-template-rows: 48px 40px; }
+  .atlas-navigation button { padding-inline: 6px; font-size: 12px; }
+  .atlas-navigation button > span { font-size: 13px; }
+  .atlas-lenses { overflow-x: auto; scrollbar-width: none; gap: 0; }
+  .atlas-lenses button { flex-shrink: 0; padding-inline: 4px; gap: 3px; font-size: 11px; }
+  .atlas-lenses button > span { display: none; }
+  .atlas-lenses small { font-size: 9px; }
+  #btn-timeline { font-size: 11px; flex-direction: column; gap: 0; line-height: 1.2; }
+  .toolbar .tool-btn { font-size: 12px; padding-inline: 4px; gap: 3px; }
+  .toolbar .tool-btn > span[aria-hidden] { font-size: 12px; }
+}
+@media (max-width: 420px) {
+  .atlas-navigation button > span { display: none; }
+}
+@media (max-width: 370px) {
+  .toolbar .tool-btn > span[aria-hidden]:not(.style-swatch) { display: none; }
+}

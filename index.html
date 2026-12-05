@@ -20,6 +20,14 @@
           <span class="brand-sub">แผนที่โลกหกทวีป</span>
         </div>
       </div>
+      <nav id="atlas-navigation" class="atlas-navigation" aria-label="สารบัญแอตลาส">
+        <button type="button" data-section="map" aria-pressed="true"><span aria-hidden="true">⌖</span> แผนที่</button>
+        <button type="button" data-section="places" aria-pressed="false"><span aria-hidden="true">◇</span> สถานที่</button>
+        <button type="button" data-section="houses" aria-pressed="false"><span aria-hidden="true">♜</span> ตระกูล</button>
+        <button type="button" data-section="genealogy" aria-pressed="false"><span aria-hidden="true">♧</span> สายตระกูล</button>
+        <button type="button" data-section="characters" aria-pressed="false"><span aria-hidden="true">◎</span> ตัวละคร</button>
+        <button type="button" data-section="events" aria-pressed="false"><span aria-hidden="true">◷</span> เหตุการณ์</button>
+      </nav>
       <div class="search-wrap">
         <span class="search-icon" aria-hidden="true">⌕</span>
         <input id="search-input" type="search" placeholder="ค้นหาสถานที่หรือบทความ..."
@@ -49,6 +57,37 @@
     </section>
 
     <div class="map-scale" aria-label="มาตราส่วนแผนที่"><span id="map-scale-value"></span></div>
+
+    <aside id="atlas-catalog" class="atlas-catalog hidden" aria-labelledby="catalog-title">
+      <div class="catalog-header">
+        <h2 id="catalog-title"></h2>
+        <button id="btn-catalog-close" class="icon-btn" type="button" aria-label="ปิดสารบัญ">×</button>
+      </div>
+      <input id="catalog-search" type="search" aria-label="ค้นหาในหมวดนี้" placeholder="ค้นหาในหมวดนี้">
+      <div id="catalog-results" class="catalog-results"></div>
+    </aside>
+
+    <section class="explore-dock" aria-label="ชั้นข้อมูลและเส้นเวลา">
+      <div id="atlas-lenses" class="atlas-lenses" role="group" aria-label="ชั้นข้อมูลบนแผนที่">
+        <button type="button" data-layer="realms" aria-pressed="false"><span aria-hidden="true">◇</span> อาณาจักร <small></small></button>
+        <button type="button" data-layer="houses" aria-pressed="false"><span aria-hidden="true">♜</span> ตระกูล <small></small></button>
+        <button type="button" data-layer="events" aria-pressed="false"><span aria-hidden="true">◷</span> เหตุการณ์ <small></small></button>
+        <button type="button" data-layer="dragons" aria-pressed="false"><span aria-hidden="true">♞</span> มังกร <small></small></button>
+      </div>
+      <div class="timeline-controls">
+        <button id="btn-timeline" type="button" class="tool-btn" aria-controls="timeline-panel" aria-expanded="false">เส้นเวลา <strong id="timeline-year"></strong></button>
+        <div id="timeline-panel" class="timeline-panel hidden">
+          <div class="timeline-player">
+            <button id="timeline-prev" class="icon-btn" type="button" aria-label="เหตุการณ์ก่อนหน้า">‹</button>
+            <button id="timeline-play" class="icon-btn" type="button" aria-label="เล่นเส้นเวลา" aria-pressed="false">▶</button>
+            <button id="timeline-next" class="icon-btn" type="button" aria-label="เหตุการณ์ถัดไป">›</button>
+            <input id="timeline-range" type="range" min="0" value="0" step="1" aria-label="เลือกเหตุการณ์ตามลำดับเวลา">
+          </div>
+          <div class="timeline-dates"><span id="timeline-start"></span><span id="timeline-end"></span></div>
+          <div id="timeline-event" class="timeline-event" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
 
     <footer class="map-dock">
       <nav id="continent-bar" class="continent-bar" aria-label="นำทางไปยังทวีป"></nav>
@@ -93,6 +132,7 @@
         </div>
         <button id="btn-measure" class="tool-btn" aria-pressed="false"><span aria-hidden="true">↝</span> วัดระยะ</button>
         <button id="btn-edit-pins" class="tool-btn" aria-pressed="false"><span aria-hidden="true">⌖</span> ปรับหมุด</button>
+        <button id="btn-map-image" class="tool-btn" aria-haspopup="dialog"><span aria-hidden="true">▧</span> สร้างภาพ</button>
       </div>
     </footer>
 
@@ -143,9 +183,28 @@
       </div>
       <div id="drawer-content" class="drawer-content"></div>
     </aside>
+    <dialog id="map-image-dialog" class="map-image-dialog" aria-labelledby="map-image-title">
+      <form method="dialog" class="catalog-header">
+        <h2 id="map-image-title">สร้างภาพแผนที่</h2>
+        <button class="icon-btn" aria-label="ปิดหน้าต่างสร้างภาพ">×</button>
+      </form>
+      <div class="image-options">
+        <label>ขอบเขต
+          <select id="map-image-area" class="select-input">
+            <option value="view">มุมมองปัจจุบัน</option>
+            <option value="world">โลกทั้งใบ</option>
+          </select>
+        </label>
+        <label><input id="map-image-pins" type="checkbox" checked> แสดงหมุดและชื่อ</label>
+        <button id="btn-generate-image" class="tool-btn primary" type="button">สร้าง PNG</button>
+      </div>
+      <p id="map-image-status" role="status"></p>
+      <img id="map-image-preview" class="hidden" alt="ตัวอย่างภาพแผนที่ที่สร้าง">
+      <a id="map-image-download" class="tool-btn primary hidden" download="world-atlas.png">ดาวน์โหลด PNG</a>
+    </dialog>
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="app.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
