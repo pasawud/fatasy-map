@@ -6,45 +6,68 @@
   <title>World Atlas — แผนที่โลกและคลังข้อมูลนิยาย</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+Thai:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+Thai:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div id="app">
-    <!-- Top Floating Command Bar -->
     <header class="top-bar" role="banner">
       <div class="brand">
-        <span class="brand-crest" aria-hidden="true">✦</span>
-        <div class="brand-text">
-          <h1>WORLD ATLAS</h1>
-          <span id="atlas-stats" class="brand-sub">กำลังโหลดคลังข้อมูล...</span>
+        <span class="brand-crest" aria-hidden="true">✧</span>
+        <div>
+          <h1>World Atlas</h1>
+          <span class="brand-sub">แผนที่โลกหกทวีป</span>
         </div>
       </div>
-
-      <!-- Search -->
       <div class="search-wrap">
         <span class="search-icon" aria-hidden="true">⌕</span>
-        <input
-          id="search-input"
-          type="search"
-          placeholder="ค้นหาสถานที่, ตระกูล, ตัวละคร, เทพเจ้า... (กด /)"
-          autocomplete="off"
-          aria-label="ค้นหาคลังข้อมูล"
-        />
-        <div id="search-results" class="search-dropdown hidden" role="listbox"></div>
+        <input id="search-input" type="search" placeholder="ค้นหาสถานที่หรือบทความ..."
+          autocomplete="off" aria-label="ค้นหาคลังข้อมูล" />
+        <kbd aria-hidden="true">/</kbd>
+        <div id="search-results" class="search-dropdown hidden"></div>
       </div>
+      <span id="atlas-stats" class="atlas-stats" role="status">กำลังโหลดคลังข้อมูล...</span>
+    </header>
 
-      <!-- Toolbar Controls -->
-      <div class="toolbar">
-        <div class="btn-group" role="group" aria-label="รูปแบบแผนที่">
-          <button id="btn-style-atlas" class="tool-btn active" title="แผนที่ภูมิประเทศเข้มสไตล์ Westeros Atlas">ภูมิประเทศเข้ม</button>
-          <button id="btn-style-parchment" class="tool-btn" title="แผนที่กระดาษเก่าโทนอุ่น">กระดาษเก่า</button>
-          <button id="btn-night-mode" class="tool-btn" title="โหมดกลางคืนถนอมสายตา">☾</button>
-        </div>
+    <main id="map" aria-label="แผนที่โลกแบบโต้ตอบ"></main>
 
+    <section class="camera" aria-label="ควบคุมมุมมองแผนที่">
+      <div class="compass" aria-hidden="true">
+        <span>N</span>
+        <svg viewBox="0 0 64 64" width="54" height="54">
+          <circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" opacity=".42"/>
+          <path d="M18 18 46 46M46 18 18 46" fill="none" stroke="currentColor" opacity=".45"/>
+          <path d="M32 5 37 27 59 32 37 37 32 59 27 37 5 32 27 27Z" fill="none" stroke="currentColor"/>
+          <path d="M32 5 32 32 27 27ZM59 32 32 32 37 27ZM32 59 32 32 37 37ZM5 32 32 32 27 37Z" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="zoom-controls" role="group" aria-label="ระดับการซูม">
+        <button id="btn-zoom-in" class="icon-btn" type="button" aria-label="ซูมเข้า">+</button>
+        <button id="btn-zoom-out" class="icon-btn" type="button" aria-label="ซูมออก">−</button>
+      </div>
+    </section>
+
+    <div class="map-scale" aria-label="มาตราส่วนแผนที่"><span id="map-scale-value"></span></div>
+
+    <footer class="map-dock">
+      <nav id="continent-bar" class="continent-bar" aria-label="นำทางไปยังทวีป"></nav>
+      <div class="toolbar" role="group" aria-label="เครื่องมือแผนที่">
         <div class="popover-anchor">
-          <button id="btn-filter" class="tool-btn" aria-expanded="false">ตัวกรอง ▾</button>
+          <button id="btn-map-style" class="tool-btn" aria-controls="style-popover" aria-expanded="false">
+            <span id="style-swatch" class="style-swatch" aria-hidden="true"></span>
+            <span id="current-style">กระดาษ</span>
+          </button>
+          <div id="style-popover" class="popover style-popover hidden" role="group" aria-label="รูปแบบแผนที่">
+            <button id="btn-style-parchment" class="tool-btn active" aria-pressed="true">กระดาษ</button>
+            <button id="btn-style-atlas" class="tool-btn" aria-pressed="false">ภูมิประเทศ</button>
+            <button id="btn-night-mode" class="tool-btn" aria-pressed="false">กลางคืน</button>
+          </div>
+        </div>
+        <div class="popover-anchor">
+          <button id="btn-filter" class="tool-btn" aria-controls="filter-popover" aria-expanded="false">
+            <span aria-hidden="true">◈</span> ตัวกรอง
+          </button>
           <div id="filter-popover" class="popover hidden">
             <div class="popover-section">
               <div class="popover-title">หมวดหมู่หมุด</div>
@@ -68,14 +91,10 @@
             </div>
           </div>
         </div>
-
-        <button id="btn-measure" class="tool-btn" title="วัดระยะทางและเวลาเดินทาง">วัดระยะทาง</button>
-        <button id="btn-edit-pins" class="tool-btn" title="ลากปรับตำแหน่งหมุดบนแผนที่">ปรับหมุด</button>
+        <button id="btn-measure" class="tool-btn" aria-pressed="false"><span aria-hidden="true">↝</span> วัดระยะ</button>
+        <button id="btn-edit-pins" class="tool-btn" aria-pressed="false"><span aria-hidden="true">⌖</span> ปรับหมุด</button>
       </div>
-    </header>
-
-    <!-- Map Canvas -->
-    <main id="map" aria-label="แผนที่โลกแบบโต้ตอบ"></main>
+    </footer>
 
     <!-- Measure Distance HUD -->
     <section id="measure-hud" class="floating-hud hidden" aria-live="polite">
@@ -111,9 +130,6 @@
         <button id="btn-reset-pins" class="tool-btn">รีเซ็ต</button>
       </div>
     </section>
-
-    <!-- Bottom Continent Quick-Jump Bar -->
-    <nav id="continent-bar" class="continent-bar" aria-label="นำทางไปยังทวีป"></nav>
 
     <!-- Right Slide-Over Lore Drawer -->
     <aside id="lore-drawer" class="lore-drawer hidden" aria-label="แผงอ่านข้อมูล Lore">

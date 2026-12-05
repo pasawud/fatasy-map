@@ -2,8 +2,8 @@
 """
 Procedural High-Detail Cartographic SVG Generator for the Six-Continent World Atlas.
 Generates two label-free 2440x1100 vector maps:
-  - assets/world_map_atlas.svg      (Dark-Fantasy Illuminated Cartography)
-  - assets/world_map_parchment.svg  (Classic Aged Parchment)
+  - assets/world_map_atlas.svg      (Colored topographic relief)
+  - assets/world_map_parchment.svg  (Paper and blue-water relief)
 """
 
 from __future__ import annotations
@@ -19,18 +19,17 @@ W, H = 2440, 1100
 
 PALETTES = {
     "atlas": {
-        "ocean_bg": ("#0d1924", "#152838", "#0a131c"),
+        "ocean_bg": ("#325c72", "#2c5266", "#254655"),
         "shelf_1": "#294e66",
         "shelf_2": "#3a6b88",
         "shelf_3": "#5b92ad",
         "graticule": "#36566e",
-        "rhumb": "#8a7040",
         "trade_lane": "#b89652",
-        "coast_stroke": "#1e1a16",
-        "coast_inner": "#d8c398",
-        "land_temperate": "#4d6346",
-        "land_steppe": "#6b6e49",
-        "land_forest": "#364d36",
+        "coast_stroke": "#344449",
+        "coast_inner": "#cbd2ac",
+        "land_temperate": "#9d9d76",
+        "land_steppe": "#abb086",
+        "land_forest": "#5f795b",
         "land_snow": "#b8c4cf",
         "land_desert": "#9e7c50",
         "land_red_desert": "#965e40",
@@ -39,8 +38,8 @@ PALETTES = {
         "river_bank": "#283e4a",
         "river_water": "#3c7ea1",
         "lake_deep": "#214b66",
-        "mtn_light": "#7a7062",
-        "mtn_dark": "#3d352e",
+        "mtn_light": "#c1b296",
+        "mtn_dark": "#515648",
         "mtn_snow": "#dce4eb",
         "tree_conifer": "#263b28",
         "tree_leaf": "#3f5c37",
@@ -49,46 +48,37 @@ PALETTES = {
         "wall_top": "#d9ccb4",
         "greattree_glow": "#f0c85a",
         "volcano": "#d95638",
-        "border_bg": "#11161d",
-        "border_gold": "#c7a356",
-        "compass_fill": "#d4af37",
-        "compass_dark": "#524121",
     },
     "parchment": {
-        "ocean_bg": ("#c5d7e0", "#aec4d1", "#93aebf"),
-        "shelf_1": "#a2bfd0",
-        "shelf_2": "#b9d3e0",
-        "shelf_3": "#e2eff5",
+        "ocean_bg": ("#91b8c8", "#80aabc", "#729aab"),
+        "shelf_1": "#679aa7",
+        "shelf_2": "#b1d3d6",
+        "shelf_3": "#d3e4d8",
         "graticule": "#7d99ab",
-        "rhumb": "#786242",
         "trade_lane": "#6b4f32",
-        "coast_stroke": "#4a3b2a",
+        "coast_stroke": "#766d56",
         "coast_inner": "#f2e7d0",
-        "land_temperate": "#b8cc9d",
-        "land_steppe": "#c9c491",
-        "land_forest": "#8ca679",
-        "land_snow": "#d8dde6",
-        "land_desert": "#dfc490",
-        "land_red_desert": "#d19864",
-        "land_chalk": "#d6c89c",
-        "land_volcanic": "#8d7c73",
-        "river_bank": "#8fb376",
-        "river_water": "#447e9e",
-        "lake_deep": "#2c638a",
-        "mtn_light": "#9c8b78",
-        "mtn_dark": "#615143",
-        "mtn_snow": "#f5f7fa",
-        "tree_conifer": "#4c6b47",
-        "tree_leaf": "#658551",
+        "land_temperate": "#e3d7af",
+        "land_steppe": "#d6cba0",
+        "land_forest": "#83916a",
+        "land_snow": "#e9e9d9",
+        "land_desert": "#ddbc86",
+        "land_red_desert": "#b68052",
+        "land_chalk": "#d5c7a1",
+        "land_volcanic": "#978b76",
+        "river_bank": "#eef0cf",
+        "river_water": "#648e9d",
+        "lake_deep": "#679aad",
+        "mtn_light": "#f1e3bc",
+        "mtn_dark": "#857359",
+        "mtn_snow": "#faf4df",
+        "tree_conifer": "#4b643f",
+        "tree_leaf": "#6b8054",
         "dune": "#a87949",
         "wall_base": "#2e241d",
         "wall_top": "#ede3ce",
         "greattree_glow": "#e6b43c",
         "volcano": "#c44b2d",
-        "border_bg": "#efe3ca",
-        "border_gold": "#5c4529",
-        "compass_fill": "#5c4529",
-        "compass_dark": "#b59667",
     },
 }
 
@@ -136,40 +126,42 @@ def draw_mountain_range(
     step: float = 16.0,
     snow_prob: float = 0.65,
 ) -> None:
-    """Draw dual-tone shaded vector mountain peaks along a spine polyline."""
-    peaks: list[tuple[float, float, float]] = []
-    for i in range(len(spine) - 1):
-        x1, y1 = spine[i]
-        x2, y2 = spine[i + 1]
-        seg_len = math.hypot(x2 - x1, y2 - y1)
-        count = max(1, int(seg_len / step))
-        for k in range(count):
-            t = k / count
-            px = x1 + (x2 - x1) * t + rng.uniform(-5, 5)
-            py = y1 + (y2 - y1) * t + rng.uniform(-4, 4)
-            ph = base_h * rng.uniform(0.75, 1.35)
-            peaks.append((px, py, ph))
-    # Sort top-to-bottom for clean painter's overlap
-    peaks.sort(key=lambda p: p[1])
-    for px, py, ph in peaks:
-        pw = ph * rng.uniform(1.05, 1.35)
-        # Lit left slope + shadowed right slope
+    """Shade overlapping ridges from the upper left with irregular secondary spurs."""
+    peaks = []
+    for (x1, y1), (x2, y2) in zip(spine, spine[1:]):
+        count = max(1, round(math.hypot(x2 - x1, y2 - y1) / step))
+        for row in (-1, 0, 1):
+            for k in range(count):
+                t = (k + rng.uniform(0, .95)) / count
+                x = x1 + (x2 - x1) * t + rng.uniform(-10, 10) + row * 13
+                y = y1 + (y2 - y1) * t + rng.uniform(-8, 8) + row * 12
+                height = base_h * rng.uniform(.72, 1.65) * (1 if row == 0 else .64)
+                peaks.append((x, y, height, rng.uniform(.95, 1.65)))
+    peaks.sort(key=lambda peak: peak[1])
+    for x, y, h, slope in peaks:
+        w = h * slope
+        # Coordinates are local to each summit so the ridge and spur share their crest.
+        out.append(f'<g transform="translate({x:.1f} {y:.1f}) scale({w:.1f} {h:.1f})">')
         out.append(
-            f'<polygon points="{px - pw:.1f},{py:.1f} {px:.1f},{py - ph:.1f} {px + pw * 0.12:.1f},{py + 1.5:.1f}" '
-            f'fill="{pal["mtn_light"]}" stroke="{pal["coast_stroke"]}" stroke-width="0.6" stroke-linejoin="round"/>'
+            '<path d="M-1.48 .26 Q-.98 .13 -.76 -.28 L-.39 -.41 -.23 -.73 '
+            '0 -1 .26 -.73 .38 -.52 .59 -.42 .88 -.02 1.42 .42 '
+            'Q.69 .24 .46 .43 L-.02 .28 -.25 .45 Q-.65 .32 -1.48 .26Z" fill="url(#ridge-light)"/>'
         )
         out.append(
-            f'<polygon points="{px:.1f},{py - ph:.1f} {px + pw:.1f},{py:.1f} {px + pw * 0.12:.1f},{py + 1.5:.1f}" '
-            f'fill="{pal["mtn_dark"]}" stroke="{pal["coast_stroke"]}" stroke-width="0.6" stroke-linejoin="round"/>'
+            '<path d="M0 -1 .26 -.73 .38 -.52 .59 -.42 .88 -.02 1.42 .42 '
+            'Q.79 .17 .67 .25 L.46 .43 .28 .15 .12 .19 -.02 .28 '
+            'L.10 -.12 -.09 -.28 .07 -.57Z" fill="url(#ridge-shadow)"/>'
         )
-        if rng.random() < snow_prob and ph > base_h * 0.85:
-            sh = ph * 0.36
-            sw = pw * 0.36
+        out.append(
+            '<path d="M-.22 -.71 -.32 -.34 -.17 -.31 -.56 .08 -.25 .02 -.44 .37 '
+            '-.11 -.12 -.23 -.19Z" fill="url(#ridge-shadow)" opacity=".44"/>'
+        )
+        if rng.random() < snow_prob and h >= base_h * .96:
             out.append(
-                f'<polygon points="{px - sw:.1f},{py - ph + sh:.1f} {px:.1f},{py - ph:.1f} {px + sw:.1f},{py - ph + sh:.1f} '
-                f'{px + sw * 0.3:.1f},{py - ph + sh * 1.12:.1f} {px - sw * 0.25:.1f},{py - ph + sh * 0.88:.1f}" '
-                f'fill="{pal["mtn_snow"]}" opacity="0.9"/>'
+                '<path d="M-.31 -.51 -.22 -.73 0 -1 .26 -.73 .32 -.64 '
+                f'.15 -.69 .09 -.50 -.09 -.67Z" fill="{pal["mtn_snow"]}" opacity=".86"/>'
             )
+        out.append('</g>')
 
 
 def draw_forest_cluster(
@@ -183,26 +175,19 @@ def draw_forest_cluster(
     rng: random.Random,
     conifer: bool = True,
 ) -> None:
-    pts = []
+    points = []
     for _ in range(count):
-        ang = rng.uniform(0, math.tau)
-        rad = math.sqrt(rng.uniform(0.05, 1.0))
-        tx = cx + math.cos(ang) * rx * rad
-        ty = cy + math.sin(ang) * ry * rad
-        pts.append((tx, ty))
-    pts.sort(key=lambda p: p[1])
-    for tx, ty in pts:
-        s = rng.uniform(4.2, 6.8)
-        if conifer:
-            out.append(
-                f'<polygon points="{tx - s * 0.55:.1f},{ty:.1f} {tx:.1f},{ty - s * 1.55:.1f} {tx + s * 0.55:.1f},{ty:.1f}" '
-                f'fill="{pal["tree_conifer"]}" opacity="0.82"/>'
-            )
-        else:
-            out.append(
-                f'<circle cx="{tx:.1f}" cy="{ty - s * 0.5:.1f}" r="{s * 0.55:.1f}" '
-                f'fill="{pal["tree_leaf"]}" opacity="0.72"/>'
-            )
+        angle = rng.uniform(0, math.tau)
+        radius = math.sqrt(rng.random())
+        # Broken forest margins instead of a continuous oval edge.
+        edge = .88 + .10 * math.sin(angle * 5) + .09 * math.cos(angle * 9)
+        x = cx + math.cos(angle) * rx * radius * edge
+        y = cy + math.sin(angle) * ry * radius * edge
+        points.append((x, y, rng.uniform(1.3, 3.7)))
+    points.sort(key=lambda point: point[1])
+    tree = "fir" if conifer else "canopy"
+    for x, y, size in points:
+        out.append(f'<use href="#{tree}" transform="translate({x:.1f} {y:.1f}) scale({size:.2f})"/>')
 
 
 def draw_dunes(out: list[str], cx: float, cy: float, rx: float, ry: float, count: int, pal: dict[str, str], rng: random.Random) -> None:
@@ -216,31 +201,6 @@ def draw_dunes(out: list[str], cx: float, cy: float, rx: float, ry: float, count
             f'<path d="M {dx - w:.1f} {dy:.1f} Q {dx - w * 0.25:.1f} {dy - 5.5:.1f} {dx + w * 0.25:.1f} {dy - 1.5:.1f} '
             f'T {dx + w:.1f} {dy + 1.5:.1f}" fill="none" stroke="{pal["dune"]}" stroke-width="1.2" opacity="0.55" stroke-linecap="round"/>'
         )
-
-
-def draw_compass_rose(out: list[str], cx: float, cy: float, r: float, pal: dict[str, str]) -> None:
-    out.append(f'<g transform="translate({cx},{cy})" opacity="0.88">')
-    out.append(f'<circle cx="0" cy="0" r="{r * 0.85:.1f}" fill="none" stroke="{pal["compass_fill"]}" stroke-width="1.2"/>')
-    out.append(f'<circle cx="0" cy="0" r="{r * 0.76:.1f}" fill="none" stroke="{pal["compass_fill"]}" stroke-width="0.6" stroke-dasharray="3,3"/>')
-    # Minor 4 diagonal points
-    for deg in (45, 135, 225, 315):
-        out.append(
-            f'<g transform="rotate({deg})">'
-            f'<polygon points="0,{-r * 0.72:.1f} {r * 0.11:.1f},0 0,0" fill="{pal["compass_dark"]}"/>'
-            f'<polygon points="0,{-r * 0.72:.1f} {-r * 0.11:.1f},0 0,0" fill="{pal["compass_fill"]}"/>'
-            f'</g>'
-        )
-    # Major 4 cardinal points
-    for deg in (0, 90, 180, 270):
-        scale = 1.15 if deg == 0 else 1.0
-        out.append(
-            f'<g transform="rotate({deg})">'
-            f'<polygon points="0,{-r * scale:.1f} {r * 0.16:.1f},0 0,0" fill="{pal["compass_fill"]}"/>'
-            f'<polygon points="0,{-r * scale:.1f} {-r * 0.16:.1f},0 0,0" fill="{pal["compass_dark"]}"/>'
-            f'</g>'
-        )
-    out.append(f'<circle cx="0" cy="0" r="{r * 0.12:.1f}" fill="{pal["compass_fill"]}" stroke="{pal["coast_stroke"]}" stroke-width="1"/>')
-    out.append('</g>')
 
 
 def build_svg(theme: str) -> str:
@@ -333,39 +293,67 @@ def build_svg(theme: str) -> str:
 
     # Defs: gradients, filters, continent clipPaths
     out.append("<defs>")
+    for axis, direction in (("x", 'x2="100%" y2="0%"'), ("y", 'x2="0%" y2="100%"')):
+        out.append(
+            f'<linearGradient id="edge-gradient-{axis}" {direction}>'
+            '<stop stop-color="white" stop-opacity="0"/><stop offset=".12" stop-color="white"/>'
+            '<stop offset=".88" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>'
+            '</linearGradient>'
+            f'<mask id="edge-{axis}" maskUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="{H}">'
+            f'<rect width="{W}" height="{H}" fill="url(#edge-gradient-{axis})"/>'
+            '</mask>'
+        )
     out.append(
-        f'<radialGradient id="oceanGrad" cx="48%" cy="46%" r="68%">'
+        f'<radialGradient id="oceanGrad" cx="48%" cy="46%" r="59%">'
         f'<stop offset="0%" stop-color="{pal["ocean_bg"][0]}"/>'
-        f'<stop offset="55%" stop-color="{pal["ocean_bg"][1]}"/>'
-        f'<stop offset="100%" stop-color="{pal["ocean_bg"][2]}"/>'
+        f'<stop offset="66%" stop-color="{pal["ocean_bg"][1]}"/>'
+        f'<stop offset="96%" stop-color="{pal["ocean_bg"][2]}"/>'
         f"</radialGradient>"
     )
     out.append(
-        '<filter id="paperNoise" x="0%" y="0%" width="100%" height="100%">'
-        '<feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="7" result="n"/>'
-        '<feColorMatrix type="matrix" values="0 0 0 0 0.5  0 0 0 0 0.45  0 0 0 0 0.35  0 0 0 0.06 0"/>'
-        "</filter>"
+        '<filter id="paper-noise" x="0%" y="0%" width="100%" height="100%">'
+        '<feTurbulence type="fractalNoise" baseFrequency=".085" numOctaves="4" seed="19" result="grain"/>'
+        '<feColorMatrix in="grain" type="saturate" values="0"/>'
+        '</filter>'
+        '<filter id="biome-edge" x="-12%" y="-25%" width="125%" height="150%">'
+        '<feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="3" seed="22" result="roughness"/>'
+        '<feDisplacementMap in="SourceGraphic" in2="roughness" scale="28" xChannelSelector="R" yChannelSelector="G"/>'
+        '<feGaussianBlur stdDeviation="9"/>'
+        '</filter>'
+    )
+    for name, color, opacity in (
+        ("ridge-light", pal["mtn_light"], ".94"), ("ridge-shadow", pal["mtn_dark"], ".76"),
+    ):
+        out.append(
+            f'<linearGradient id="{name}" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">'
+            f'<stop stop-color="{color}" stop-opacity="{opacity}"/>'
+            f'<stop offset=".52" stop-color="{color}" stop-opacity=".57"/>'
+            f'<stop offset="1" stop-color="{color}" stop-opacity="0"/>'
+            '</linearGradient>'
+        )
+    out.append(
+        f'<g id="fir" fill="{pal["tree_conifer"]}">'
+        '<path d="M-.94 .3 -.53 -.35 -.72 -.26 0 -1.57 .67 -.26 .43 -.34 .87 .3Z" opacity=".80"/>'
+        f'<path d="M0 -1.57 0 .30 -.94 .30Z" fill="{pal["tree_leaf"]}" opacity=".71"/>'
+        '</g>'
+        f'<g id="canopy" fill="{pal["tree_conifer"]}">'
+        '<path d="M-1 .05Q-1.26 -.56 -.64 -.68Q-.54 -1.29 .12 -1Q.79 -1.16 .81 -.62Q1.23 -.40 .95 .07Q.2 .61 -1 .05Z" opacity=".70"/>'
+        f'<path d="M-.9 -.12Q-.97 -.67 -.51 -.68Q-.39 -1.13 .11 -.93Q.46 -.73 .19 -.42Q-.42 .13 -.9 -.12Z" fill="{pal["tree_leaf"]}"/>'
+        '</g>'
     )
     for cid, pts in continents.items():
         out.append(f'<clipPath id="clip-{cid}"><path d="{poly_to_path(pts)}"/></clipPath>')
     out.append("</defs>")
 
-    # 1. Ocean & Graticule & Rhumb Lines
-    out.append(f'<rect x="0" y="0" width="{W}" height="{H}" fill="url(#oceanGrad)"/>')
-    out.append(f'<rect x="0" y="0" width="{W}" height="{H}" filter="url(#paperNoise)" opacity="0.7"/>')
-
-    # Rhumb lines from compass rose (120, 960) and secondary node (1315, 390)
-    out.append(f'<g stroke="{pal["rhumb"]}" stroke-width="0.65" opacity="0.22">')
-    for ox, oy in ((120, 960), (1315, 390)):
-        for k in range(16):
-            ang = k * (math.tau / 16)
-            ex = ox + math.cos(ang) * 2800
-            ey = oy + math.sin(ang) * 2800
-            out.append(f'<line x1="{ox}" y1="{oy}" x2="{ex:.1f}" y2="{ey:.1f}"/>')
-    out.append("</g>")
+    # Sea field and navigation lines.
+    out.append(f'<rect width="{W}" height="{H}" fill="{pal["ocean_bg"][2]}"/>')
+    out.append(
+        f'<g mask="url(#edge-x)"><rect width="{W}" height="{H}" '
+        'fill="url(#oceanGrad)" mask="url(#edge-y)"/></g>'
+    )
 
     # Lat/Lon Graticule
-    out.append(f'<g stroke="{pal["graticule"]}" stroke-width="0.6" stroke-dasharray="4,5" opacity="0.4">')
+    out.append(f'<g stroke="{pal["graticule"]}" stroke-width="0.6" stroke-dasharray="4,5" opacity="0.26">')
     for gx in range(200, W, 200):
         out.append(f'<line x1="{gx}" y1="24" x2="{gx}" y2="{H - 24}"/>')
     for gy in range(180, H, 180):
@@ -383,7 +371,7 @@ def build_svg(theme: str) -> str:
 
     # 2. Concentric Bathymetric Coastal Shelves
     all_land_paths = [poly_to_path(pts) for pts in continents.values()] + [poly_to_path(pts) for pts in islands]
-    for sw, col, op in ((26, pal["shelf_1"], "0.22"), (13, pal["shelf_2"], "0.28"), (5, pal["shelf_3"], "0.35")):
+    for sw, col, op in ((35, pal["shelf_1"], "0.18"), (21, pal["shelf_2"], "0.22"), (7, pal["shelf_3"], "0.64")):
         out.append(f'<g fill="none" stroke="{col}" stroke-width="{sw}" stroke-linejoin="round" opacity="{op}">')
         for d in all_land_paths:
             out.append(f'<path d="{d}"/>')
@@ -400,7 +388,7 @@ def build_svg(theme: str) -> str:
         ],
         "graceland": [
             ("M 420 140 L 720 140 L 720 242 L 420 242 Z", pal["land_snow"], "0.88"),
-            ("M 510 420 Q 750 390 1030 435 Q 1050 530 960 555 Q 720 575 510 540 Z", pal["land_forest"], "0.65"),
+            ("M 535 500 Q 550 459 610 450 Q 690 464 710 431 Q 751 413 794 448 Q 853 451 880 425 Q 925 430 961 475 Q 978 530 905 532 Q 850 502 815 537 Q 705 555 642 519 Q 599 546 535 500 Z", pal["land_forest"], "0.65"),
             ("M 370 565 Q 680 560 1050 595 L 1050 740 L 370 740 Z", pal["land_steppe"], "0.78"),
         ],
         "miska": [
@@ -408,12 +396,12 @@ def build_svg(theme: str) -> str:
         ],
         "nornis": [
             ("M 1180 130 L 1940 130 L 1940 232 L 1180 225 Z", pal["land_snow"], "0.90"),
-            ("M 1320 230 Q 1560 220 1775 270 Q 1795 415 1685 490 Q 1465 505 1315 475 Z", pal["land_forest"], "0.72"),
+            ("M 1318 399 Q 1320 297 1390 271 Q 1442 280 1490 247 Q 1518 223 1582 263 Q 1610 283 1667 270 Q 1787 273 1765 390 Q 1760 429 1690 448 Q 1630 494 1570 456 Q 1490 482 1433 442 Q 1359 455 1318 399 Z", pal["land_forest"], "0.72"),
             ("M 1220 480 Q 1480 462 1745 500 L 1745 590 L 1220 590 Z", pal["land_desert"], "0.88"),
             ("M 1835 345 L 1955 345 L 1955 555 L 1835 555 Z", pal["land_volcanic"], "0.85"),
         ],
         "iswa": [
-            ("M 1385 625 Q 1585 615 1785 655 Q 1805 735 1720 760 Q 1525 775 1385 745 Z", pal["land_forest"], "0.65"),
+            ("M 1385 676 Q 1400 638 1490 644 Q 1540 664 1584 644 Q 1720 646 1775 680 Q 1780 737 1700 742 Q 1649 727 1610 754 Q 1540 746 1490 765 Q 1420 746 1385 676 Z", pal["land_forest"], "0.65"),
             ("M 1410 760 Q 1565 745 1705 795 L 1665 980 L 1410 980 Z", pal["land_steppe"], "0.78"),
         ],
         "donglan": [
@@ -436,12 +424,12 @@ def build_svg(theme: str) -> str:
         out.append(f'<g clip-path="url(#clip-{cid})">')
         out.append(f'<path d="{d}" fill="{base_colors[cid]}"/>')
         for bd, bcol, bop in biome_layers.get(cid, []):
-            out.append(f'<path d="{bd}" fill="{bcol}" opacity="{bop}"/>')
+            out.append(f'<path d="{bd}" fill="{bcol}" opacity="{bop}" filter="url(#biome-edge)"/>')
         # Subtle inner coastline highlight
         out.append(f'<path d="{d}" fill="none" stroke="{pal["coast_inner"]}" stroke-width="2.2" opacity="0.32"/>')
         out.append("</g>")
         # Crisp outer coastline stroke
-        out.append(f'<path d="{d}" fill="none" stroke="{pal["coast_stroke"]}" stroke-width="2.0" stroke-linejoin="round"/>')
+        out.append(f'<path d="{d}" fill="none" stroke="{pal["coast_stroke"]}" stroke-width="1.05" stroke-linejoin="round"/>')
 
     # Islands
     for idx, pts in enumerate(islands):
@@ -474,8 +462,8 @@ def build_svg(theme: str) -> str:
         ("M 1998 624 Q 1995 662 2012 714", 1.8),
     ]
     for rd, rw in rivers:
-        out.append(f'<path d="{rd}" stroke="{pal["river_bank"]}" stroke-width="{rw + 2.2:.1f}" opacity="0.55"/>')
-        out.append(f'<path d="{rd}" stroke="{pal["river_water"]}" stroke-width="{rw:.1f}"/>')
+        out.append(f'<path d="{rd}" stroke="{pal["river_bank"]}" stroke-width="{rw + 2.2:.1f}" opacity="0.34"/>')
+        out.append(f'<path d="{rd}" stroke="{pal["river_water"]}" stroke-width="{rw * .66:.1f}" opacity=".84"/>')
     out.append("</g>")
 
     # Lakes: Nornis Crescent Lake + Westness Sunken Lakes
@@ -488,12 +476,12 @@ def build_svg(theme: str) -> str:
     out.append(f'<circle cx="215" cy="560" r="5" fill="{pal["river_water"]}" stroke="{pal["coast_stroke"]}" stroke-width="0.9"/>')
 
     # 5. Forests & Sand Dunes
-    draw_forest_cluster(out, 232, 392, 34, 24, 24, pal, rng, conifer=True)   # Frost Forest
-    draw_forest_cluster(out, 248, 520, 26, 30, 18, pal, rng, conifer=False)  # Great Tree Woods
-    draw_forest_cluster(out, 745, 480, 145, 45, 48, pal, rng, conifer=False) # Graceland Central
-    draw_forest_cluster(out, 1545, 345, 165, 75, 65, pal, rng, conifer=True) # Nornis Taiga
-    draw_forest_cluster(out, 1565, 695, 110, 38, 32, pal, rng, conifer=False)# Iswa Monsoon
-    draw_forest_cluster(out, 2005, 675, 70, 32, 22, pal, rng, conifer=False) # Donglan Plains
+    draw_forest_cluster(out, 232, 392, 34, 24, 110, pal, rng, conifer=True)   # Frost Forest
+    draw_forest_cluster(out, 248, 520, 26, 30, 85, pal, rng, conifer=False)  # Great Tree Woods
+    draw_forest_cluster(out, 745, 480, 145, 45, 720, pal, rng, conifer=False) # Graceland Central
+    draw_forest_cluster(out, 1545, 345, 165, 75, 980, pal, rng, conifer=True) # Nornis Taiga
+    draw_forest_cluster(out, 1565, 695, 110, 38, 450, pal, rng, conifer=False)# Iswa Monsoon
+    draw_forest_cluster(out, 2005, 675, 70, 32, 280, pal, rng, conifer=False) # Donglan Plains
 
     draw_dunes(out, 1065, 785, 105, 65, 28, pal, rng)  # Miska Red Desert
     draw_dunes(out, 1495, 530, 140, 28, 18, pal, rng)  # Nornis Southern Desert
@@ -522,23 +510,11 @@ def build_svg(theme: str) -> str:
     out.append(f'<circle cx="224" cy="536" r="10" fill="{pal["greattree_glow"]}" opacity="0.28"/>')
     out.append(f'<circle cx="224" cy="536" r="4.5" fill="{pal["greattree_glow"]}" stroke="{pal["coast_stroke"]}" stroke-width="1"/>')
 
-    # 8. Compass Rose & Ornate Cartographic Border
-    draw_compass_rose(out, 118, 955, 54, pal)
-
-    out.append(f'<rect x="0" y="0" width="{W}" height="14" fill="{pal["border_bg"]}"/>')
-    out.append(f'<rect x="0" y="{H - 14}" width="{W}" height="14" fill="{pal["border_bg"]}"/>')
-    out.append(f'<rect x="0" y="0" width="14" height="{H}" fill="{pal["border_bg"]}"/>')
-    out.append(f'<rect x="{W - 14}" y="0" width="14" height="{H}" fill="{pal["border_bg"]}"/>')
-    out.append(f'<rect x="14" y="14" width="{W - 28}" height="{H - 28}" fill="none" stroke="{pal["border_gold"]}" stroke-width="2"/>')
-    out.append(f'<rect x="20" y="20" width="{W - 40}" height="{H - 40}" fill="none" stroke="{pal["border_gold"]}" stroke-width="0.8"/>')
-
-    # Alternating degree ticks on frame
-    for x in range(14, W - 14, 80):
-        out.append(f'<rect x="{x}" y="6" width="40" height="6" fill="{pal["border_gold"]}" opacity="0.65"/>')
-        out.append(f'<rect x="{x}" y="{H - 12}" width="40" height="6" fill="{pal["border_gold"]}" opacity="0.65"/>')
-    for y in range(14, H - 14, 80):
-        out.append(f'<rect x="6" y="{y}" width="6" height="40" fill="{pal["border_gold"]}" opacity="0.65"/>')
-        out.append(f'<rect x="{W - 12}" y="{y}" width="6" height="40" fill="{pal["border_gold"]}" opacity="0.65"/>')
+    # Printed texture across both the sea and land, fading into the map background.
+    out.append(
+        f'<g mask="url(#edge-x)" style="mix-blend-mode:soft-light"><g mask="url(#edge-y)">'
+        f'<rect width="{W}" height="{H}" filter="url(#paper-noise)" opacity=".28"/></g></g>'
+    )
 
     out.append("</svg>")
     return "\n".join(out)

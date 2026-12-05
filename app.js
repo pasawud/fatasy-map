@@ -10,12 +10,16 @@
     city: { label: 'เมือง / เขต', icon: '◆' },
   };
 
+  const MAP_STYLES = {
+    parchment: { asset: 'world_map_parchment.svg', label: 'กระดาษ', button: 'btn-style-parchment' },
+    atlas: { asset: 'world_map_atlas.svg', label: 'ภูมิประเทศ', button: 'btn-style-atlas' },
+    night: { asset: 'world_map_atlas.svg', label: 'กลางคืน', button: 'btn-night-mode' },
+  };
+
   const state = {
     data: null,
     map: null,
     imageOverlay: null,
-    mapStyle: 'atlas', // 'atlas' | 'parchment'
-    nightMode: false,
     markerLayer: null,
     markersById: new Map(),
     selectedPinId: null,
@@ -254,9 +258,6 @@
     }
 
     const pinEntry = state.data.pins.find(p => p.loreId === loreId);
-    if (flyToPin && pinEntry) {
-      focusPin(pinEntry.id);
-    }
 
     const flyBtn = document.getElementById('btn-fly-pin');
     if (pinEntry) {
@@ -298,6 +299,7 @@
 
     container.scrollTop = 0;
     document.getElementById('lore-drawer').classList.remove('hidden');
+    if (flyToPin && pinEntry) focusPin(pinEntry.id);
 
     const nextHash = `#lore=${encodeURIComponent(loreId)}`;
     if (window.location.hash !== nextHash) {
@@ -311,7 +313,17 @@
     state.selectedPinId = pinId;
     const pos = getPinCoords(pin);
     const targetZoom = Math.max(state.map.getZoom(), pin.category === 'continent' ? 0 : 1.2);
-    state.map.flyTo(toLatLng(pos.x, pos.y), targetZoom, { duration: 0.7 });
+    const map = state.map;
+    const drawer = document.getElementById('lore-drawer');
+    const target = map.project(toLatLng(pos.x, pos.y), targetZoom);
+    if (!drawer.classList.contains('hidden')) {
+      if (window.matchMedia('(max-width: 830px)').matches) {
+        target.y += drawer.offsetHeight / 2;
+      } else {
+        target.x += drawer.offsetWidth / 2;
+      }
+    }
+    map.flyTo(map.unproject(target, targetZoom), targetZoom, { duration: 0.7 });
     refreshPinsVisibility();
   }
 
@@ -327,7 +339,9 @@
     const meta = CATEGORY_META[pin.category] || CATEGORY_META.city;
     const isCont = pin.category === 'continent';
     const selectedCls = state.selectedPinId === pin.id ? 'selected' : '';
-    const iconInner = isCont ? escapeHtml(pin.nameTh) : meta.icon;
+    const iconInner = isCont
+      ? `${escapeHtml(pin.nameTh.replace(/^ทวีป/, ''))}<span class="pin-region-name">${escapeHtml(pin.nameEn.replace(/ Continent$/i, ''))}</span>`
+      : meta.icon;
     const labelHtml = isCont ? '' : `<div class="atlas-pin-label">${escapeHtml(pin.nameTh)}</div>`;
 
     return L.divIcon({
@@ -344,7 +358,8 @@
     if (!state.activeCategories.has(pin.category)) return false;
     if (state.canonFilter !== 'all' && pin.canonStatus !== state.canonFilter) return false;
     if (state.editorActive || state.showAllZoom) return true;
-    return zoom >= pin.minZoom;
+    if (pin.category === 'continent') return zoom < 1.5 || state.selectedPinId === pin.id;
+    return zoom >= pin.minZoom || state.selectedPinId === pin.id;
   }
 
   function refreshPinsVisibility() {
@@ -373,6 +388,8 @@
       const marker = L.marker(toLatLng(pos.x, pos.y), {
         icon: createPinIcon(pin),
         draggable: state.editorActive,
+        alt: pin.nameTh,
+        title: pin.nameTh,
       });
 
       const title = pin.nameEn ? `${pin.nameTh} (${pin.nameEn})` : pin.nameTh;
@@ -413,19 +430,36 @@
 
     state.map = L.map('map', {
       crs: L.CRS.Simple,
-      minZoom: -1.3,
+      minZoom: -3.6,
       maxZoom: 4,
-      zoomSnap: 0.25,
+      zoomSnap: 0.1,
       zoomDelta: 0.5,
       maxBounds: [[-200, -300], [height + 200, width + 300]],
       maxBoundsViscosity: 0.7,
       attributionControl: false,
+      zoomControl: false,
     });
 
-    state.imageOverlay = L.imageOverlay('assets/world_map_atlas.svg', bounds).addTo(state.map);
-    state.map.fitBounds(bounds);
+    state.imageOverlay = L.imageOverlay('assets/world_map_parchment.svg', bounds).addTo(state.map);
+    fitWorld();
 
-    state.map.on('zoomend', refreshPinsVisibility);
+    state.map.on('dragstart', () => {
+      const active = document.querySelector('.continent-pill.active');
+      if (active) {
+        active.classList.remove('active');
+        active.setAttribute('aria-pressed', 'false');
+      }
+    });
+    state.map.on('zoomend', () => {
+      refreshPinsVisibility();
+      updateCamera();
+    });
+    state.map.on('resize', () => {
+      if (document.querySelector('.continent-pill.active')?.dataset.region === 'world'
+        && document.getElementById('lore-drawer').classList.contains('hidden')) fitWorld();
+      updateCamera();
+    });
+    updateCamera();
     state.map.on('click', (e) => {
       if (state.measureActive) {
         addMeasurePoint(e.latlng);
@@ -433,12 +467,42 @@
     });
   }
 
+  function fitWorld() {
+    const { width, height } = state.data.meta;
+    state.map.fitBounds([[35, 55], [height - 30, width - 45]], {
+      paddingTopLeft: [0, 0],
+      paddingBottomRight: [0, 70],
+    });
+  }
+
+  function updateCamera() {
+    const zoom = state.map.getZoom();
+    document.getElementById('btn-zoom-in').disabled = zoom >= state.map.getMaxZoom();
+    document.getElementById('btn-zoom-out').disabled = zoom <= state.map.getMinZoom();
+    const kmPerScreenPixel = state.data.meta.kmPerPx / state.map.getZoomScale(zoom, 0);
+    const maxKm = 115 * kmPerScreenPixel;
+    const step = 10 ** Math.floor(Math.log10(maxKm));
+    const scaleKm = [5, 2, 1].map(n => n * step).find(n => n <= maxKm);
+    const scale = document.getElementById('map-scale-value');
+    scale.textContent = `${scaleKm.toLocaleString('th-TH')} กม.`;
+    scale.style.width = `${scaleKm / kmPerScreenPixel}px`;
+  }
+
   function setMapStyle(style) {
-    state.mapStyle = style;
-    const url = style === 'atlas' ? 'assets/world_map_atlas.svg' : 'assets/world_map_parchment.svg';
-    state.imageOverlay.setUrl(url);
-    document.getElementById('btn-style-atlas').classList.toggle('active', style === 'atlas');
-    document.getElementById('btn-style-parchment').classList.toggle('active', style === 'parchment');
+    const appearance = MAP_STYLES[style];
+    state.imageOverlay.setUrl(`assets/${appearance.asset}`);
+    const map = document.getElementById('map');
+    map.classList.toggle('terrain', style !== 'parchment');
+    map.classList.toggle('night-filter', style === 'night');
+    document.getElementById('current-style').textContent = appearance.label;
+    const swatch = document.getElementById('style-swatch');
+    swatch.classList.toggle('terrain', style === 'atlas');
+    swatch.classList.toggle('night', style === 'night');
+    for (const { button } of Object.values(MAP_STYLES)) {
+      const control = document.getElementById(button);
+      control.classList.toggle('active', button === appearance.button);
+      control.setAttribute('aria-pressed', String(button === appearance.button));
+    }
   }
 
   function initContinentBar() {
@@ -447,15 +511,20 @@
       const btn = document.createElement('button');
       btn.className = 'continent-pill';
       btn.textContent = c.nameTh;
+      btn.dataset.region = c.id;
+      btn.setAttribute('aria-pressed', String(c.id === 'world'));
       btn.title = c.nameEn;
       btn.addEventListener('click', () => {
-        bar.querySelectorAll('.continent-pill').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+        closeLore();
         if (c.id === 'world') {
-          state.map.fitBounds([[0, 0], [state.data.meta.height, state.data.meta.width]]);
+          fitWorld();
         } else {
           state.map.flyTo(toLatLng(c.x, c.y), c.zoom, { duration: 0.75 });
         }
+        bar.querySelectorAll('.continent-pill').forEach(b => {
+          b.classList.toggle('active', b === btn);
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
       });
       bar.appendChild(btn);
     }
@@ -511,6 +580,7 @@
   function toggleMeasure(forceState) {
     state.measureActive = typeof forceState === 'boolean' ? forceState : !state.measureActive;
     document.getElementById('btn-measure').classList.toggle('active', state.measureActive);
+    document.getElementById('btn-measure').setAttribute('aria-pressed', String(state.measureActive));
     document.getElementById('measure-hud').classList.toggle('hidden', !state.measureActive);
     document.getElementById('map').style.cursor = state.measureActive ? 'crosshair' : '';
     if (state.measureActive && state.editorActive) toggleEditor(false);
@@ -519,6 +589,7 @@
   function toggleEditor(forceState) {
     state.editorActive = typeof forceState === 'boolean' ? forceState : !state.editorActive;
     document.getElementById('btn-edit-pins').classList.toggle('active', state.editorActive);
+    document.getElementById('btn-edit-pins').setAttribute('aria-pressed', String(state.editorActive));
     document.getElementById('editor-hud').classList.toggle('hidden', !state.editorActive);
     if (state.editorActive && state.measureActive) toggleMeasure(false);
     refreshPinsVisibility();
@@ -563,25 +634,25 @@
         html += '<div class="search-group-label">สถานที่บนแผนที่</div>';
         for (const p of pinMatches) {
           const meta = CATEGORY_META[p.category] || CATEGORY_META.city;
-          html += `<div class="search-item" data-pin-id="${escapeHtml(p.id)}" data-lore-id="${escapeHtml(p.loreId || '')}">
+          html += `<button type="button" class="search-item" data-pin-id="${escapeHtml(p.id)}" data-lore-id="${escapeHtml(p.loreId || '')}">
             <div>
               <div class="search-item-title">${meta.icon} ${escapeHtml(p.nameTh)}</div>
               <div class="search-item-sub">${escapeHtml(p.nameEn || meta.label)}</div>
             </div>
             ${canonBadgeHtml(p.canonStatus)}
-          </div>`;
+          </button>`;
         }
       }
       if (loreMatches.length) {
         html += '<div class="search-group-label">คลังข้อมูล Lore (ตัวตน / ตระกูล / ศาสนา / ยุคสมัย)</div>';
         for (const l of loreMatches) {
-          html += `<div class="search-item" data-lore-id="${escapeHtml(l.id)}">
+          html += `<button type="button" class="search-item" data-lore-id="${escapeHtml(l.id)}">
             <div>
               <div class="search-item-title">${escapeHtml(l.titleTh || l.title)}</div>
               <div class="search-item-sub">${escapeHtml(l.folder)} ${l.titleEn ? '• ' + escapeHtml(l.titleEn) : ''}</div>
             </div>
             ${canonBadgeHtml(l.canonStatus)}
-          </div>`;
+          </button>`;
         }
       }
 
@@ -590,6 +661,15 @@
     }
 
     input.addEventListener('input', () => renderResults(input.value));
+    input.addEventListener('keydown', (e) => {
+      if (dropdown.classList.contains('hidden')) return;
+      const first = dropdown.querySelector('button');
+      if (first && ['Enter', 'ArrowDown'].includes(e.key)) {
+        e.preventDefault();
+        if (e.key === 'Enter') first.click();
+        else first.focus();
+      }
+    });
     input.addEventListener('focus', () => { if (input.value.trim()) renderResults(input.value); });
 
     dropdown.addEventListener('click', (e) => {
@@ -598,8 +678,8 @@
       const pinId = item.dataset.pinId;
       const loreId = item.dataset.loreId;
       dropdown.classList.add('hidden');
-      if (pinId) focusPin(pinId);
-      if (loreId) openLore(loreId, true, false);
+      if (loreId) openLore(loreId, true, Boolean(pinId));
+      else if (pinId) focusPin(pinId);
     });
 
     document.addEventListener('click', (e) => {
@@ -607,37 +687,62 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === '/' && document.activeElement !== input) {
+      if ((e.key === '/' && !e.target.matches?.('input, textarea, [contenteditable]')) ||
+          ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) {
         e.preventDefault();
         input.focus();
       } else if (e.key === 'Escape') {
         dropdown.classList.add('hidden');
-        document.getElementById('filter-popover').classList.add('hidden');
-        document.getElementById('lore-drawer').classList.add('hidden');
+        if (!document.querySelector('.popover:not(.hidden)')) closeLore();
       }
     });
   }
 
-  function bindUIEvents() {
-    document.getElementById('btn-style-atlas').addEventListener('click', () => setMapStyle('atlas'));
-    document.getElementById('btn-style-parchment').addEventListener('click', () => setMapStyle('parchment'));
-    document.getElementById('btn-night-mode').addEventListener('click', (e) => {
-      state.nightMode = !state.nightMode;
-      document.getElementById('map').classList.toggle('night-filter', state.nightMode);
-      e.currentTarget.classList.toggle('active', state.nightMode);
-    });
+  function closeLore() {
+    document.getElementById('lore-drawer').classList.add('hidden');
+    if (window.location.hash.startsWith('#lore=')) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+    if (state.selectedPinId) {
+      state.selectedPinId = null;
+      refreshPinsVisibility();
+    }
+  }
 
-    // Filter popover
-    const btnFilter = document.getElementById('btn-filter');
-    const popover = document.getElementById('filter-popover');
-    btnFilter.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const hidden = popover.classList.toggle('hidden');
-      btnFilter.setAttribute('aria-expanded', String(!hidden));
-    });
+  function bindPopover(buttonId, panelId) {
+    const button = document.getElementById(buttonId);
+    const panel = document.getElementById(panelId);
+    const show = (open) => {
+      panel.classList.toggle('hidden', !open);
+      button.setAttribute('aria-expanded', String(open));
+    };
+    button.addEventListener('click', () => show(panel.classList.contains('hidden')));
     document.addEventListener('click', (e) => {
-      if (!e.target.closest('.popover-anchor')) popover.classList.add('hidden');
+      if (!button.contains(e.target) && !panel.contains(e.target)) show(false);
     });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !panel.classList.contains('hidden')) {
+        show(false);
+        button.focus();
+      }
+    });
+    return () => show(false);
+  }
+
+  function bindUIEvents() {
+    const hideStyles = bindPopover('btn-map-style', 'style-popover');
+    for (const [style, { button }] of Object.entries(MAP_STYLES)) {
+      document.getElementById(button).addEventListener('click', () => {
+        setMapStyle(style);
+        hideStyles();
+        document.getElementById('btn-map-style').focus();
+      });
+    }
+    document.getElementById('btn-zoom-in').addEventListener('click', () => state.map.zoomIn());
+    document.getElementById('btn-zoom-out').addEventListener('click', () => state.map.zoomOut());
+
+    bindPopover('btn-filter', 'filter-popover');
+    const popover = document.getElementById('filter-popover');
     popover.querySelectorAll('input[data-cat]').forEach(cb => {
       cb.addEventListener('change', () => {
         if (cb.checked) state.activeCategories.add(cb.dataset.cat);
@@ -695,9 +800,7 @@
     });
 
     // Lore Drawer navigation & wikilinks
-    document.getElementById('btn-drawer-close').addEventListener('click', () => {
-      document.getElementById('lore-drawer').classList.add('hidden');
-    });
+    document.getElementById('btn-drawer-close').addEventListener('click', closeLore);
     document.getElementById('btn-lore-back').addEventListener('click', () => {
       if (state.historyIdx > 0) {
         state.historyIdx--;
@@ -740,6 +843,7 @@
   async function boot() {
     loadStoredOverrides();
     const res = await fetch('data/atlas-data.json');
+    if (!res.ok) throw new Error(`Atlas data: ${res.status}`);
     state.data = await res.json();
     document.getElementById('atlas-stats').textContent =
       `${state.data.meta.pinCount} หมุดสถานที่ • ${state.data.meta.loreCount} บทความ Lore`;
@@ -752,12 +856,17 @@
 
     function handleHashRoute() {
       const m = window.location.hash.match(/^#lore=(.+)$/);
-      if (m) {
-        const lid = decodeURIComponent(m[1]);
-        if (state.data.lore[lid]) {
-          openLore(lid, true, true);
-        }
+      if (!m) {
+        closeLore();
+        return;
       }
+      let loreId;
+      try {
+        loreId = decodeURIComponent(m[1]);
+      } catch (_) {
+        return;
+      }
+      if (Object.hasOwn(state.data.lore, loreId)) openLore(loreId, true, true);
     }
     window.addEventListener('hashchange', handleHashRoute);
     handleHashRoute();
