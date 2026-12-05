@@ -1,0 +1,712 @@
+(() => {
+  'use strict';
+
+  const CATEGORY_META = {
+    continent: { label: 'ทวีป', icon: '✦' },
+    capital: { label: 'เมืองหลวง / มหานคร', icon: '♛' },
+    fortress: { label: 'ปราการ / กำแพง', icon: '♜' },
+    port: { label: 'เมืองท่า', icon: '⚓' },
+    landmark: { label: 'สถานที่สำคัญ', icon: '❖' },
+    city: { label: 'เมือง / เขต', icon: '◆' },
+  };
+
+  const state = {
+    data: null,
+    map: null,
+    imageOverlay: null,
+    mapStyle: 'textured', // 'textured' | 'flat'
+    nightMode: false,
+    markerLayer: null,
+    markersById: new Map(),
+    selectedPinId: null,
+    showAllZoom: false,
+    activeCategories: new Set(['continent', 'capital', 'fortress', 'port', 'city', 'landmark']),
+    canonFilter: 'all',
+    // Lore Drawer history
+    history: [],
+    historyIdx: -1,
+    // Measure mode
+    measureActive: false,
+    measurePoints: [],
+    measureLine: null,
+    measureDots: [],
+    // Pin editor mode
+    editorActive: false,
+    pinOverrides: {},
+  };
+
+  function loadStoredOverrides() {
+    try {
+      const raw = localStorage.getItem('atlas_pin_overrides');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') state.pinOverrides = parsed;
+      }
+    } catch (_) {}
+  }
+
+  function saveStoredOverrides() {
+    try {
+      localStorage.setItem('atlas_pin_overrides', JSON.stringify(state.pinOverrides));
+    } catch (_) {}
+  }
+
+  // Convert (x, y) in SVG space (top-left origin, 0..W, 0..H) to Leaflet CRS.Simple LatLng
+  function toLatLng(x, y) {
+    const h = state.data.meta.height;
+    return L.latLng(h - y, x);
+  }
+
+  function fromLatLng(latlng) {
+    const h = state.data.meta.height;
+    return {
+      x: Math.round(latlng.lng * 100) / 100,
+      y: Math.round((h - latlng.lat) * 100) / 100,
+    };
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderInlineMarkdown(raw) {
+    let text = escapeHtml(raw);
+    // Footnote refs [^1]
+    text = text.replace(/\[\^([^\]]+)\]/g, (_, id) =>
+      `<a class="fn-ref" data-fn="${escapeHtml(id)}" title="ดูเชิงอรรถ ${escapeHtml(id)}">[${escapeHtml(id)}]</a>`
+    );
+    // Markdown links [label](url)
+    text = text.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
+      '<a href="$2" target="_blank" rel="noopener noreferrer" class="wikilink">$1 ↗</a>'
+    );
+    // Wikilinks [[target|alias]] or [[target]]
+    text = text.replace(/\[\[([^\[\]]+)\]\]/g, (_, inner) => {
+      const parts = inner.split('|');
+      const targetRaw = parts[0].split('#')[0].trim();
+      const label = (parts[1] || targetRaw).trim();
+      const key = targetRaw.toLowerCase();
+      const match = state.data.linkIndex[key];
+      if (match && match.loreId) {
+        const cls = match.pinId ? 'wikilink has-pin' : 'wikilink';
+        return `<a class="${cls}" data-lore-id="${escapeHtml(match.loreId)}" data-pin-id="${escapeHtml(match.pinId || '')}">${label}</a>`;
+      }
+      return `<span class="wikilink-unresolved">${label}</span>`;
+    });
+    // Bold & Italic & Code
+    text = text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    text = text.replace(/\*(.+?)\*/g, '<em>$1</em>');
+    text = text.replace(/`([^`]+)`/g, '<code>$1</code>');
+    return text;
+  }
+
+  function renderMarkdown(md) {
+    if (!md) return '';
+    const lines = md.split('\n');
+    const out = [];
+    let i = 0;
+
+    while (i < lines.length) {
+      const line = lines[i].trimEnd();
+      const trimmed = line.trim();
+
+      if (!trimmed || trimmed === '---') {
+        i++;
+        continue;
+      }
+
+      // Headings
+      const hm = trimmed.match(/^(#{2,4})\s+(.+)$/);
+      if (hm) {
+        const level = hm[1].length;
+        out.push(`<h${level}>${renderInlineMarkdown(hm[2])}</h${level}>`);
+        i++;
+        continue;
+      }
+
+      // Blockquote
+      if (trimmed.startsWith('>')) {
+        const buf = [];
+        while (i < lines.length && lines[i].trim().startsWith('>')) {
+          buf.push(lines[i].trim().replace(/^>\s?/, ''));
+          i++;
+        }
+        out.push(`<blockquote>${renderInlineMarkdown(buf.join(' '))}</blockquote>`);
+        continue;
+      }
+
+      // Table
+      if (trimmed.startsWith('|') && i + 1 < lines.length && /^\|\s*:?-{2,}/.test(lines[i + 1].trim())) {
+        const headers = trimmed.replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+        i += 2;
+        const rows = [];
+        while (i < lines.length && lines[i].trim().startsWith('|')) {
+          rows.push(lines[i].trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim()));
+          i++;
+        }
+        let html = '<table class="lore-table"><thead><tr>' +
+          headers.map(h => `<th>${renderInlineMarkdown(h)}</th>`).join('') +
+          '</tr></thead><tbody>';
+        for (const r of rows) {
+          html += '<tr>' + r.map(c => `<td>${renderInlineMarkdown(c)}</td>`).join('') + '</tr>';
+        }
+        html += '</tbody></table>';
+        out.push(html);
+        continue;
+      }
+
+      // Unordered list
+      if (/^[-*]\s+/.test(trimmed)) {
+        const items = [];
+        while (i < lines.length && /^[-*]\s+/.test(lines[i].trim())) {
+          items.push(`<li>${renderInlineMarkdown(lines[i].trim().replace(/^[-*]\s+/, ''))}</li>`);
+          i++;
+        }
+        out.push(`<ul>${items.join('')}</ul>`);
+        continue;
+      }
+
+      // Ordered list
+      if (/^\d+\.\s+/.test(trimmed)) {
+        const items = [];
+        while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
+          items.push(`<li>${renderInlineMarkdown(lines[i].trim().replace(/^\d+\.\s+/, ''))}</li>`);
+          i++;
+        }
+        out.push(`<ol>${items.join('')}</ol>`);
+        continue;
+      }
+
+      // Paragraph
+      const pBuf = [trimmed];
+      i++;
+      while (
+        i < lines.length &&
+        lines[i].trim() &&
+        !/^(#{2,4}\s|[-*]\s|\d+\.\s|\||>|---)/.test(lines[i].trim())
+      ) {
+        pBuf.push(lines[i].trim());
+        i++;
+      }
+      out.push(`<p>${renderInlineMarkdown(pBuf.join(' '))}</p>`);
+    }
+    return out.join('\n');
+  }
+
+  function canonBadgeHtml(status) {
+    if (status === 'canon') return '<span class="badge badge-canon">Canon</span>';
+    if (status === 'proposal') return '<span class="badge badge-proposal">Proposal</span>';
+    return '<span class="badge badge-mixed">Canon + Proposal</span>';
+  }
+
+  function openLore(loreId, pushHistory = true, flyToPin = false) {
+    const entry = state.data.lore[loreId];
+    if (!entry) return;
+
+    if (pushHistory) {
+      state.history = state.history.slice(0, state.historyIdx + 1);
+      state.history.push(loreId);
+      state.historyIdx = state.history.length - 1;
+    }
+
+    const pinEntry = state.data.pins.find(p => p.loreId === loreId);
+    if (flyToPin && pinEntry) {
+      focusPin(pinEntry.id);
+    }
+
+    const flyBtn = document.getElementById('btn-fly-pin');
+    if (pinEntry) {
+      flyBtn.classList.remove('hidden');
+      flyBtn.dataset.pinId = pinEntry.id;
+    } else {
+      flyBtn.classList.add('hidden');
+    }
+
+    document.getElementById('btn-lore-back').disabled = state.historyIdx <= 0;
+    document.getElementById('btn-lore-forward').disabled = state.historyIdx >= state.history.length - 1;
+
+    const infoboxHtml = entry.infobox && entry.infobox.length
+      ? `<table class="infobox-card"><tbody>${entry.infobox.map(row =>
+          `<tr><th>${renderInlineMarkdown(row.label)}</th><td>${renderInlineMarkdown(row.value)}</td></tr>`
+        ).join('')}</tbody></table>`
+      : '';
+
+    const footnotesHtml = entry.footnotes && entry.footnotes.length
+      ? `<details class="footnotes-box" id="lore-footnotes"><summary>หมายเหตุและเชิงอรรถ (${entry.footnotes.length})</summary><ol>${
+          entry.footnotes.map(fn =>
+            `<li id="fn-${escapeHtml(fn.id)}"><strong>[^${escapeHtml(fn.id)}]</strong> ${renderInlineMarkdown(fn.text)}</li>`
+          ).join('')
+        }</ol></details>`
+      : '';
+
+    const container = document.getElementById('drawer-content');
+    container.innerHTML = `
+      <h2 class="lore-title-th">${escapeHtml(entry.titleTh || entry.title)}</h2>
+      ${entry.titleEn ? `<div class="lore-title-en">${escapeHtml(entry.titleEn)}</div>` : ''}
+      <div class="badge-row">
+        ${canonBadgeHtml(entry.canonStatus)}
+        <span class="badge badge-folder">${escapeHtml(entry.folder)}</span>
+      </div>
+      ${infoboxHtml}
+      <div class="lore-body">${renderMarkdown(entry.bodyMarkdown)}</div>
+      ${footnotesHtml}
+    `;
+
+    container.scrollTop = 0;
+    document.getElementById('lore-drawer').classList.remove('hidden');
+  }
+
+  function focusPin(pinId) {
+    const pin = state.data.pins.find(p => p.id === pinId);
+    if (!pin) return;
+    state.selectedPinId = pinId;
+    const pos = getPinCoords(pin);
+    const targetZoom = Math.max(state.map.getZoom(), pin.category === 'continent' ? 0 : 1.2);
+    state.map.flyTo(toLatLng(pos.x, pos.y), targetZoom, { duration: 0.7 });
+    refreshPinsVisibility();
+  }
+
+  function getPinCoords(pin) {
+    const ov = state.pinOverrides[pin.id];
+    if (ov && typeof ov.x === 'number' && typeof ov.y === 'number') {
+      return { x: ov.x, y: ov.y };
+    }
+    return { x: pin.x, y: pin.y };
+  }
+
+  function createPinIcon(pin) {
+    const meta = CATEGORY_META[pin.category] || CATEGORY_META.city;
+    const isCont = pin.category === 'continent';
+    const selectedCls = state.selectedPinId === pin.id ? 'selected' : '';
+    const iconInner = isCont ? escapeHtml(pin.nameTh) : meta.icon;
+    const labelHtml = isCont ? '' : `<div class="atlas-pin-label">${escapeHtml(pin.nameTh)}</div>`;
+
+    return L.divIcon({
+      className: 'atlas-pin-wrapper',
+      iconSize: [0, 0],
+      html: `<div class="atlas-pin cat-${pin.category} ${selectedCls}">
+        <div class="atlas-pin-icon">${iconInner}</div>
+        ${labelHtml}
+      </div>`,
+    });
+  }
+
+  function shouldShowPin(pin, zoom) {
+    if (!state.activeCategories.has(pin.category)) return false;
+    if (state.canonFilter !== 'all' && pin.canonStatus !== state.canonFilter) return false;
+    if (state.editorActive || state.showAllZoom) return true;
+    return zoom >= pin.minZoom;
+  }
+
+  function refreshPinsVisibility() {
+    const zoom = state.map.getZoom();
+    for (const pin of state.data.pins) {
+      const marker = state.markersById.get(pin.id);
+      if (!marker) continue;
+      marker.setIcon(createPinIcon(pin));
+      const visible = shouldShowPin(pin, zoom);
+      if (visible && !state.markerLayer.hasLayer(marker)) {
+        state.markerLayer.addLayer(marker);
+      } else if (!visible && state.markerLayer.hasLayer(marker)) {
+        state.markerLayer.removeLayer(marker);
+      }
+      if (marker.dragging) {
+        if (state.editorActive) marker.dragging.enable();
+        else marker.dragging.disable();
+      }
+    }
+  }
+
+  function initMarkers() {
+    state.markerLayer = L.layerGroup().addTo(state.map);
+    for (const pin of state.data.pins) {
+      const pos = getPinCoords(pin);
+      const marker = L.marker(toLatLng(pos.x, pos.y), {
+        icon: createPinIcon(pin),
+        draggable: state.editorActive,
+      });
+
+      const title = pin.nameEn ? `${pin.nameTh} (${pin.nameEn})` : pin.nameTh;
+      const tip = pin.tooltip && pin.tooltip !== title ? `<br><span style="color:#9fa6b2">${escapeHtml(pin.tooltip)}</span>` : '';
+      marker.bindTooltip(`<strong>${escapeHtml(title)}</strong>${tip}`, {
+        className: 'atlas-tooltip',
+        direction: 'top',
+        offset: [0, -14],
+      });
+
+      marker.on('click', () => {
+        if (state.measureActive) {
+          addMeasurePoint(marker.getLatLng());
+          return;
+        }
+        state.selectedPinId = pin.id;
+        refreshPinsVisibility();
+        if (pin.loreId) {
+          openLore(pin.loreId, true, false);
+        }
+      });
+
+      marker.on('dragend', () => {
+        const coords = fromLatLng(marker.getLatLng());
+        state.pinOverrides[pin.id] = coords;
+        saveStoredOverrides();
+        document.getElementById('editor-coords').textContent = `${pin.id}: x=${coords.x}, y=${coords.y}`;
+      });
+
+      state.markersById.set(pin.id, marker);
+    }
+    refreshPinsVisibility();
+  }
+
+  function initMap() {
+    const { width, height } = state.data.meta;
+    const bounds = [[0, 0], [height, width]];
+
+    state.map = L.map('map', {
+      crs: L.CRS.Simple,
+      minZoom: -1.3,
+      maxZoom: 3,
+      zoomSnap: 0.25,
+      zoomDelta: 0.5,
+      maxBounds: [[-200, -300], [height + 200, width + 300]],
+      maxBoundsViscosity: 0.7,
+      attributionControl: false,
+    });
+
+    state.imageOverlay = L.imageOverlay('assets/world_map_textured.svg', bounds).addTo(state.map);
+    state.map.fitBounds(bounds);
+
+    state.map.on('zoomend', refreshPinsVisibility);
+    state.map.on('click', (e) => {
+      if (state.measureActive) {
+        addMeasurePoint(e.latlng);
+      }
+    });
+  }
+
+  function setMapStyle(style) {
+    state.mapStyle = style;
+    const url = style === 'textured' ? 'assets/world_map_textured.svg' : 'assets/world_map_flat.svg';
+    state.imageOverlay.setUrl(url);
+    document.getElementById('btn-style-textured').classList.toggle('active', style === 'textured');
+    document.getElementById('btn-style-flat').classList.toggle('active', style === 'flat');
+  }
+
+  function initContinentBar() {
+    const bar = document.getElementById('continent-bar');
+    for (const c of state.data.continents) {
+      const btn = document.createElement('button');
+      btn.className = 'continent-pill';
+      btn.textContent = c.nameTh;
+      btn.title = c.nameEn;
+      btn.addEventListener('click', () => {
+        bar.querySelectorAll('.continent-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (c.id === 'world') {
+          state.map.fitBounds([[0, 0], [state.data.meta.height, state.data.meta.width]]);
+        } else {
+          state.map.flyTo(toLatLng(c.x, c.y), c.zoom, { duration: 0.75 });
+        }
+      });
+      bar.appendChild(btn);
+    }
+    if (bar.firstChild) bar.firstChild.classList.add('active');
+  }
+
+  // Measure Distance Tool
+  function updateMeasureUI() {
+    let pxTotal = 0;
+    for (let i = 1; i < state.measurePoints.length; i++) {
+      const a = state.measurePoints[i - 1];
+      const b = state.measurePoints[i];
+      pxTotal += Math.hypot(b.lng - a.lng, b.lat - a.lat);
+    }
+    const km = Math.round(pxTotal * state.data.meta.kmPerPx);
+    document.getElementById('measure-km').textContent = km.toLocaleString('th-TH');
+    document.getElementById('travel-foot').textContent = `${Math.max(0, Math.round(km / 30))} วัน`;
+    document.getElementById('travel-army').textContent = `${Math.max(0, Math.round(km / 20))} วัน`;
+    document.getElementById('travel-horse').textContent = `${Math.max(0, Math.round(km / 60))} วัน`;
+    document.getElementById('travel-ship').textContent = `${Math.max(0, Math.round(km / 150))} วัน`;
+  }
+
+  function redrawMeasure() {
+    if (state.measureLine) state.map.removeLayer(state.measureLine);
+    for (const dot of state.measureDots) state.map.removeLayer(dot);
+    state.measureDots = [];
+
+    if (state.measurePoints.length > 0) {
+      state.measureLine = L.polyline(state.measurePoints, {
+        color: '#f5cd62',
+        weight: 3,
+        dashArray: '8, 6',
+      }).addTo(state.map);
+      for (const pt of state.measurePoints) {
+        const dot = L.circleMarker(pt, {
+          radius: 5,
+          color: '#f5cd62',
+          fillColor: '#161b22',
+          fillOpacity: 1,
+          weight: 2,
+        }).addTo(state.map);
+        state.measureDots.push(dot);
+      }
+    }
+    updateMeasureUI();
+  }
+
+  function addMeasurePoint(latlng) {
+    state.measurePoints.push(latlng);
+    redrawMeasure();
+  }
+
+  function toggleMeasure(forceState) {
+    state.measureActive = typeof forceState === 'boolean' ? forceState : !state.measureActive;
+    document.getElementById('btn-measure').classList.toggle('active', state.measureActive);
+    document.getElementById('measure-hud').classList.toggle('hidden', !state.measureActive);
+    document.getElementById('map').style.cursor = state.measureActive ? 'crosshair' : '';
+    if (state.measureActive && state.editorActive) toggleEditor(false);
+  }
+
+  function toggleEditor(forceState) {
+    state.editorActive = typeof forceState === 'boolean' ? forceState : !state.editorActive;
+    document.getElementById('btn-edit-pins').classList.toggle('active', state.editorActive);
+    document.getElementById('editor-hud').classList.toggle('hidden', !state.editorActive);
+    if (state.editorActive && state.measureActive) toggleMeasure(false);
+    refreshPinsVisibility();
+  }
+
+  function initSearch() {
+    const input = document.getElementById('search-input');
+    const dropdown = document.getElementById('search-results');
+
+    function renderResults(query) {
+      const q = query.trim().toLowerCase();
+      if (!q) {
+        dropdown.classList.add('hidden');
+        dropdown.innerHTML = '';
+        return;
+      }
+
+      const pinMatches = state.data.pins.filter(p =>
+        p.nameTh.toLowerCase().includes(q) ||
+        p.nameEn.toLowerCase().includes(q) ||
+        (p.tooltip && p.tooltip.toLowerCase().includes(q))
+      ).slice(0, 8);
+
+      const pinnedLoreIds = new Set(pinMatches.map(p => p.loreId).filter(Boolean));
+      const loreMatches = Object.values(state.data.lore).filter(l =>
+        !pinnedLoreIds.has(l.id) && (
+          l.title.toLowerCase().includes(q) ||
+          l.titleTh.toLowerCase().includes(q) ||
+          l.titleEn.toLowerCase().includes(q) ||
+          l.tags.some(t => t.toLowerCase().includes(q))
+        )
+      ).slice(0, 10);
+
+      if (!pinMatches.length && !loreMatches.length) {
+        dropdown.innerHTML = '<div class="search-item"><span class="search-item-sub">ไม่พบข้อมูลที่ตรงกัน</span></div>';
+        dropdown.classList.remove('hidden');
+        return;
+      }
+
+      let html = '';
+      if (pinMatches.length) {
+        html += '<div class="search-group-label">สถานที่บนแผนที่</div>';
+        for (const p of pinMatches) {
+          const meta = CATEGORY_META[p.category] || CATEGORY_META.city;
+          html += `<div class="search-item" data-pin-id="${escapeHtml(p.id)}" data-lore-id="${escapeHtml(p.loreId || '')}">
+            <div>
+              <div class="search-item-title">${meta.icon} ${escapeHtml(p.nameTh)}</div>
+              <div class="search-item-sub">${escapeHtml(p.nameEn || meta.label)}</div>
+            </div>
+            ${canonBadgeHtml(p.canonStatus)}
+          </div>`;
+        }
+      }
+      if (loreMatches.length) {
+        html += '<div class="search-group-label">คลังข้อมูล Lore (ตัวตน / ตระกูล / ศาสนา / ยุคสมัย)</div>';
+        for (const l of loreMatches) {
+          html += `<div class="search-item" data-lore-id="${escapeHtml(l.id)}">
+            <div>
+              <div class="search-item-title">${escapeHtml(l.titleTh || l.title)}</div>
+              <div class="search-item-sub">${escapeHtml(l.folder)} ${l.titleEn ? '• ' + escapeHtml(l.titleEn) : ''}</div>
+            </div>
+            ${canonBadgeHtml(l.canonStatus)}
+          </div>`;
+        }
+      }
+
+      dropdown.innerHTML = html;
+      dropdown.classList.remove('hidden');
+    }
+
+    input.addEventListener('input', () => renderResults(input.value));
+    input.addEventListener('focus', () => { if (input.value.trim()) renderResults(input.value); });
+
+    dropdown.addEventListener('click', (e) => {
+      const item = e.target.closest('.search-item');
+      if (!item) return;
+      const pinId = item.dataset.pinId;
+      const loreId = item.dataset.loreId;
+      dropdown.classList.add('hidden');
+      if (pinId) focusPin(pinId);
+      if (loreId) openLore(loreId, true, false);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.search-wrap')) dropdown.classList.add('hidden');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement !== input) {
+        e.preventDefault();
+        input.focus();
+      } else if (e.key === 'Escape') {
+        dropdown.classList.add('hidden');
+        document.getElementById('filter-popover').classList.add('hidden');
+        document.getElementById('lore-drawer').classList.add('hidden');
+      }
+    });
+  }
+
+  function bindUIEvents() {
+    document.getElementById('btn-style-textured').addEventListener('click', () => setMapStyle('textured'));
+    document.getElementById('btn-style-flat').addEventListener('click', () => setMapStyle('flat'));
+    document.getElementById('btn-night-mode').addEventListener('click', (e) => {
+      state.nightMode = !state.nightMode;
+      document.getElementById('map').classList.toggle('night-filter', state.nightMode);
+      e.currentTarget.classList.toggle('active', state.nightMode);
+    });
+
+    // Filter popover
+    const btnFilter = document.getElementById('btn-filter');
+    const popover = document.getElementById('filter-popover');
+    btnFilter.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const hidden = popover.classList.toggle('hidden');
+      btnFilter.setAttribute('aria-expanded', String(!hidden));
+    });
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.popover-anchor')) popover.classList.add('hidden');
+    });
+    popover.querySelectorAll('input[data-cat]').forEach(cb => {
+      cb.addEventListener('change', () => {
+        if (cb.checked) state.activeCategories.add(cb.dataset.cat);
+        else state.activeCategories.delete(cb.dataset.cat);
+        refreshPinsVisibility();
+      });
+    });
+    document.getElementById('canon-filter').addEventListener('change', (e) => {
+      state.canonFilter = e.target.value;
+      refreshPinsVisibility();
+    });
+    document.getElementById('toggle-all-zoom').addEventListener('change', (e) => {
+      state.showAllZoom = e.target.checked;
+      refreshPinsVisibility();
+    });
+
+    // Measure
+    document.getElementById('btn-measure').addEventListener('click', () => toggleMeasure());
+    document.getElementById('btn-measure-close').addEventListener('click', () => toggleMeasure(false));
+    document.getElementById('btn-measure-undo').addEventListener('click', () => {
+      state.measurePoints.pop();
+      redrawMeasure();
+    });
+    document.getElementById('btn-measure-clear').addEventListener('click', () => {
+      state.measurePoints = [];
+      redrawMeasure();
+    });
+
+    // Pin Editor
+    document.getElementById('btn-edit-pins').addEventListener('click', () => toggleEditor());
+    document.getElementById('btn-editor-close').addEventListener('click', () => toggleEditor(false));
+    document.getElementById('btn-export-pins').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state.pinOverrides, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'pin_overrides.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+    document.getElementById('btn-copy-pins').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(JSON.stringify(state.pinOverrides, null, 2));
+        document.getElementById('editor-coords').textContent = 'คัดลอก JSON ลงคลิปบอร์ดแล้ว!';
+      } catch (_) {}
+    });
+    document.getElementById('btn-reset-pins').addEventListener('click', () => {
+      state.pinOverrides = {};
+      saveStoredOverrides();
+      for (const pin of state.data.pins) {
+        const m = state.markersById.get(pin.id);
+        if (m) m.setLatLng(toLatLng(pin.x, pin.y));
+      }
+      document.getElementById('editor-coords').textContent = 'รีเซ็ตพิกัดกลับเป็นค่าเริ่มต้นแล้ว';
+    });
+
+    // Lore Drawer navigation & wikilinks
+    document.getElementById('btn-drawer-close').addEventListener('click', () => {
+      document.getElementById('lore-drawer').classList.add('hidden');
+    });
+    document.getElementById('btn-lore-back').addEventListener('click', () => {
+      if (state.historyIdx > 0) {
+        state.historyIdx--;
+        openLore(state.history[state.historyIdx], false, false);
+      }
+    });
+    document.getElementById('btn-lore-forward').addEventListener('click', () => {
+      if (state.historyIdx < state.history.length - 1) {
+        state.historyIdx++;
+        openLore(state.history[state.historyIdx], false, false);
+      }
+    });
+    document.getElementById('btn-fly-pin').addEventListener('click', (e) => {
+      const pid = e.currentTarget.dataset.pinId;
+      if (pid) focusPin(pid);
+    });
+
+    document.getElementById('drawer-content').addEventListener('click', (e) => {
+      const wl = e.target.closest('a.wikilink[data-lore-id]');
+      if (wl) {
+        e.preventDefault();
+        const lid = wl.dataset.loreId;
+        const pid = wl.dataset.pinId;
+        openLore(lid, true, Boolean(pid));
+        return;
+      }
+      const fn = e.target.closest('a.fn-ref[data-fn]');
+      if (fn) {
+        e.preventDefault();
+        const details = document.getElementById('lore-footnotes');
+        if (details) {
+          details.open = true;
+          const target = document.getElementById(`fn-${fn.dataset.fn}`);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+    });
+  }
+
+  async function boot() {
+    loadStoredOverrides();
+    const res = await fetch('data/atlas-data.json');
+    state.data = await res.json();
+    document.getElementById('atlas-stats').textContent =
+      `${state.data.meta.pinCount} หมุดสถานที่ • ${state.data.meta.loreCount} บทความ Lore`;
+
+    initMap();
+    initMarkers();
+    initContinentBar();
+    initSearch();
+    bindUIEvents();
+  }
+
+  boot().catch(err => {
+    console.error(err);
+    document.getElementById('atlas-stats').textContent = 'โหลดข้อมูลไม่สำเร็จ (เปิดผ่าน HTTP Server)';
+  });
+})();

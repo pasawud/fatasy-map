@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>World Atlas — แผนที่โลกและคลังข้อมูลนิยาย</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+Thai:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top Floating Command Bar -->
+    <header class="top-bar" role="banner">
+      <div class="brand">
+        <span class="brand-crest" aria-hidden="true">✦</span>
+        <div class="brand-text">
+          <h1>WORLD ATLAS</h1>
+          <span id="atlas-stats" class="brand-sub">กำลังโหลดคลังข้อมูล...</span>
+        </div>
+      </div>
+
+      <!-- Search -->
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="ค้นหาสถานที่, ตระกูล, ตัวละคร, เทพเจ้า... (กด /)"
+          autocomplete="off"
+          aria-label="ค้นหาคลังข้อมูล"
+        />
+        <div id="search-results" class="search-dropdown hidden" role="listbox"></div>
+      </div>
+
+      <!-- Toolbar Controls -->
+      <div class="toolbar">
+        <div class="btn-group" role="group" aria-label="รูปแบบแผนที่">
+          <button id="btn-style-textured" class="tool-btn active" title="แผนที่กระดาษเก่ามีพื้นผิว">กระดาษเก่า</button>
+          <button id="btn-style-flat" class="tool-btn" title="แผนที่เวกเตอร์เรียบ">เวกเตอร์</button>
+          <button id="btn-night-mode" class="tool-btn" title="โหมดกลางคืนถนอมสายตา">☾</button>
+        </div>
+
+        <div class="popover-anchor">
+          <button id="btn-filter" class="tool-btn" aria-expanded="false">ตัวกรอง ▾</button>
+          <div id="filter-popover" class="popover hidden">
+            <div class="popover-section">
+              <div class="popover-title">หมวดหมู่หมุด</div>
+              <label class="check-row"><input type="checkbox" data-cat="continent" checked /> ทวีป (Continents)</label>
+              <label class="check-row"><input type="checkbox" data-cat="capital" checked /> เมืองหลวง / มหานคร</label>
+              <label class="check-row"><input type="checkbox" data-cat="fortress" checked /> ปราการ / กำแพง</label>
+              <label class="check-row"><input type="checkbox" data-cat="port" checked /> เมืองท่า</label>
+              <label class="check-row"><input type="checkbox" data-cat="city" checked /> เมืองและเขต</label>
+              <label class="check-row"><input type="checkbox" data-cat="landmark" checked /> สถานที่สำคัญ</label>
+            </div>
+            <div class="popover-section">
+              <div class="popover-title">สถานะข้อมูล</div>
+              <select id="canon-filter" class="select-input">
+                <option value="all">ทั้งหมด (Canon + Proposal)</option>
+                <option value="canon">Canon เท่านั้น</option>
+                <option value="proposal">Proposal เท่านั้น</option>
+              </select>
+            </div>
+            <div class="popover-section">
+              <label class="check-row"><input type="checkbox" id="toggle-all-zoom" /> แสดงหมุดทั้งหมดทุกระดับซูม</label>
+            </div>
+          </div>
+        </div>
+
+        <button id="btn-measure" class="tool-btn" title="วัดระยะทางและเวลาเดินทาง">วัดระยะทาง</button>
+        <button id="btn-edit-pins" class="tool-btn" title="ลากปรับตำแหน่งหมุดบนแผนที่">ปรับหมุด</button>
+      </div>
+    </header>
+
+    <!-- Map Canvas -->
+    <main id="map" aria-label="แผนที่โลกแบบโต้ตอบ"></main>
+
+    <!-- Measure Distance HUD -->
+    <section id="measure-hud" class="floating-hud hidden" aria-live="polite">
+      <div class="hud-header">
+        <strong>เครื่องมือวัดระยะทาง</strong>
+        <button id="btn-measure-close" class="icon-btn" title="ปิด">✕</button>
+      </div>
+      <p class="hud-hint">คลิกบนแผนที่เพื่อปักจุดเส้นทาง (อ้างอิงสเกลเวสเนส 3,500 กม.)</p>
+      <div class="measure-total">ระยะทางรวม: <span id="measure-km">0</span> กม.</div>
+      <div class="travel-grid">
+        <div><span>เดินเท้า (30 กม./วัน)</span><strong id="travel-foot">0 วัน</strong></div>
+        <div><span>กองทัพ/เกวียน (20 กม./วัน)</span><strong id="travel-army">0 วัน</strong></div>
+        <div><span>ม้าเร็ว (60 กม./วัน)</span><strong id="travel-horse">0 วัน</strong></div>
+        <div><span>เรือใบ (150 กม./วัน)</span><strong id="travel-ship">0 วัน</strong></div>
+      </div>
+      <div class="hud-actions">
+        <button id="btn-measure-undo" class="tool-btn">ย้อนจุด</button>
+        <button id="btn-measure-clear" class="tool-btn">ล้างเส้นทาง</button>
+      </div>
+    </section>
+
+    <!-- Pin Editor HUD -->
+    <section id="editor-hud" class="floating-hud hidden" aria-live="polite">
+      <div class="hud-header">
+        <strong>โหมดปรับตำแหน่งหมุด</strong>
+        <button id="btn-editor-close" class="icon-btn" title="ปิด">✕</button>
+      </div>
+      <p class="hud-hint">ลากหมุดบนแผนที่เพื่อย้ายตำแหน่ง พิกัดจะถูกบันทึกชั่วคราวในเบราว์เซอร์</p>
+      <div id="editor-coords" class="editor-coords">ยังไม่ได้ขยับหมุด</div>
+      <div class="hud-actions">
+        <button id="btn-export-pins" class="tool-btn primary">ดาวน์โหลด pin_overrides.json</button>
+        <button id="btn-copy-pins" class="tool-btn">คัดลอก JSON</button>
+        <button id="btn-reset-pins" class="tool-btn">รีเซ็ต</button>
+      </div>
+    </section>
+
+    <!-- Bottom Continent Quick-Jump Bar -->
+    <nav id="continent-bar" class="continent-bar" aria-label="นำทางไปยังทวีป"></nav>
+
+    <!-- Right Slide-Over Lore Drawer -->
+    <aside id="lore-drawer" class="lore-drawer hidden" aria-label="แผงอ่านข้อมูล Lore">
+      <div class="drawer-header">
+        <div class="drawer-nav">
+          <button id="btn-lore-back" class="icon-btn" title="ย้อนกลับ" disabled>←</button>
+          <button id="btn-lore-forward" class="icon-btn" title="ถัดไป" disabled>→</button>
+          <button id="btn-fly-pin" class="tool-btn small hidden" title="ซูมไปยังตำแหน่งบนแผนที่">⌖ บินไปที่หมุด</button>
+        </div>
+        <button id="btn-drawer-close" class="icon-btn" title="ปิด (Esc)">✕</button>
+      </div>
+      <div id="drawer-content" class="drawer-content"></div>
+    </aside>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>
