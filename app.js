@@ -14,7 +14,7 @@
     data: null,
     map: null,
     imageOverlay: null,
-    mapStyle: 'textured', // 'textured' | 'flat'
+    mapStyle: 'atlas', // 'atlas' | 'parchment'
     nightMode: false,
     markerLayer: null,
     markersById: new Map(),
@@ -368,7 +368,7 @@
     state.map = L.map('map', {
       crs: L.CRS.Simple,
       minZoom: -1.3,
-      maxZoom: 3,
+      maxZoom: 4,
       zoomSnap: 0.25,
       zoomDelta: 0.5,
       maxBounds: [[-200, -300], [height + 200, width + 300]],
@@ -376,7 +376,7 @@
       attributionControl: false,
     });
 
-    state.imageOverlay = L.imageOverlay('assets/world_map_textured.svg', bounds).addTo(state.map);
+    state.imageOverlay = L.imageOverlay('assets/world_map_atlas.svg', bounds).addTo(state.map);
     state.map.fitBounds(bounds);
 
     state.map.on('zoomend', refreshPinsVisibility);
@@ -389,10 +389,10 @@
 
   function setMapStyle(style) {
     state.mapStyle = style;
-    const url = style === 'textured' ? 'assets/world_map_textured.svg' : 'assets/world_map_flat.svg';
+    const url = style === 'atlas' ? 'assets/world_map_atlas.svg' : 'assets/world_map_parchment.svg';
     state.imageOverlay.setUrl(url);
-    document.getElementById('btn-style-textured').classList.toggle('active', style === 'textured');
-    document.getElementById('btn-style-flat').classList.toggle('active', style === 'flat');
+    document.getElementById('btn-style-atlas').classList.toggle('active', style === 'atlas');
+    document.getElementById('btn-style-parchment').classList.toggle('active', style === 'parchment');
   }
 
   function initContinentBar() {
@@ -573,8 +573,8 @@
   }
 
   function bindUIEvents() {
-    document.getElementById('btn-style-textured').addEventListener('click', () => setMapStyle('textured'));
-    document.getElementById('btn-style-flat').addEventListener('click', () => setMapStyle('flat'));
+    document.getElementById('btn-style-atlas').addEventListener('click', () => setMapStyle('atlas'));
+    document.getElementById('btn-style-parchment').addEventListener('click', () => setMapStyle('parchment'));
     document.getElementById('btn-night-mode').addEventListener('click', (e) => {
       state.nightMode = !state.nightMode;
       document.getElementById('map').classList.toggle('night-filter', state.nightMode);
