@@ -211,7 +211,7 @@ def build_svg(theme: str) -> str:
     out.append(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">')
     out.append('<title>High-Detail Six-Continent World Atlas</title>')
 
-    # Base polygons tracing exact Canon continent bounds
+    # Continent outlines in the same coordinate space as the atlas pins.
     westness_raw = [
         (185, 280), (228, 255), (275, 265), (294, 305), (290, 355),
         (304, 415), (316, 480), (330, 560), (324, 625), (308, 675),
@@ -290,6 +290,16 @@ def build_svg(theme: str) -> str:
         "donglan": subdivide_polygon(donglan_raw, rng, iterations=2, roughness=0.16),
     }
     islands = [subdivide_polygon(isl, rng, iterations=2, roughness=0.18) for isl in islands_raw]
+    land_shapes = {cid: poly_to_path(pts) for cid, pts in continents.items()}
+    # Continue the coast around the two ends of the Nornis–Iswa highlands.
+    land_shapes["highlands"] = (
+        "M 1378 533 Q 1480 543 1575 546 Q 1646 540 1707 537 "
+        "C 1699 552 1707 567 1720 577 Q 1735 584 1738 603 "
+        "Q 1660 633 1552 630 L 1360 625 "
+        "Q 1362 601 1375 587 Q 1388 571 1374 561 Q 1363 551 1378 533 Z"
+    )
+    for idx, pts in enumerate(islands):
+        land_shapes[f"island-{idx}"] = poly_to_path(pts)
 
     # Defs: gradients, filters, continent clipPaths
     out.append("<defs>")
@@ -320,6 +330,24 @@ def build_svg(theme: str) -> str:
         '<feDisplacementMap in="SourceGraphic" in2="roughness" scale="28" xChannelSelector="R" yChannelSelector="G"/>'
         '<feGaussianBlur stdDeviation="9"/>'
         '</filter>'
+        f'<filter id="shelf-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="{H}">'
+        '<feGaussianBlur stdDeviation="3.8"/>'
+        '</filter>'
+    )
+    out.append(
+        '<linearGradient id="highlands-biome" gradientUnits="userSpaceOnUse" '
+        'x1="1540" y1="496" x2="1529" y2="645">'
+        f'<stop stop-color="{pal["land_desert"]}" stop-opacity="0"/>'
+        f'<stop offset=".27" stop-color="{pal["land_desert"]}" stop-opacity=".83"/>'
+        f'<stop offset=".52" stop-color="{pal["land_desert"]}" stop-opacity=".71"/>'
+        f'<stop offset=".78" stop-color="{pal["land_chalk"]}" stop-opacity=".46"/>'
+        f'<stop offset="1" stop-color="{pal["land_chalk"]}" stop-opacity="0"/>'
+        '</linearGradient>'
+        '<linearGradient id="donglan-lowlands" gradientUnits="userSpaceOnUse" '
+        'x1="1845" y1="550" x2="1980" y2="615">'
+        f'<stop stop-color="{pal["land_temperate"]}"/>'
+        f'<stop offset="1" stop-color="{pal["land_steppe"]}"/>'
+        '</linearGradient>'
     )
     for name, color, opacity in (
         ("ridge-light", pal["mtn_light"], ".94"), ("ridge-shadow", pal["mtn_dark"], ".76"),
@@ -341,8 +369,17 @@ def build_svg(theme: str) -> str:
         f'<path d="M-.9 -.12Q-.97 -.67 -.51 -.68Q-.39 -1.13 .11 -.93Q.46 -.73 .19 -.42Q-.42 .13 -.9 -.12Z" fill="{pal["tree_leaf"]}"/>'
         '</g>'
     )
-    for cid, pts in continents.items():
-        out.append(f'<clipPath id="clip-{cid}"><path d="{poly_to_path(pts)}"/></clipPath>')
+    for lid, path in land_shapes.items():
+        out.append(f'<path id="land-{lid}" d="{path}"/>')
+    land_uses = ''.join(f'<use href="#land-{lid}"/>' for lid in land_shapes)
+    out.append(f'<g id="land-shapes">{land_uses}</g>')
+    out.append(f'<clipPath id="land-clip">{land_uses}</clipPath>')
+    for cid in continents:
+        out.append(f'<clipPath id="clip-{cid}"><use href="#land-{cid}"/></clipPath>')
+    out.append(
+        '<clipPath id="highlands-clip"><use href="#land-nornis"/>'
+        '<use href="#land-highlands"/><use href="#land-iswa"/></clipPath>'
+    )
     out.append("</defs>")
 
     # Sea field and navigation lines.
@@ -369,18 +406,23 @@ def build_svg(theme: str) -> str:
     out.append('<path d="M 2165 650 Q 2225 655 2275 635"/>')  # Donglan -> Asahi
     out.append("</g>")
 
-    # 2. Concentric Bathymetric Coastal Shelves
-    all_land_paths = [poly_to_path(pts) for pts in continents.values()] + [poly_to_path(pts) for pts in islands]
-    for sw, col, op in ((35, pal["shelf_1"], "0.18"), (21, pal["shelf_2"], "0.22"), (7, pal["shelf_3"], "0.64")):
-        out.append(f'<g fill="none" stroke="{col}" stroke-width="{sw}" stroke-linejoin="round" opacity="{op}">')
-        for d in all_land_paths:
-            out.append(f'<path d="{d}"/>')
-        out.append("</g>")
+    # Paint the shelves and shore first. The opaque land above them covers every
+    # interior edge where two land shapes meet or overlap.
+    out.append('<g filter="url(#shelf-soft)" fill="none" stroke-linejoin="round">')
+    for width, color, opacity in (
+        (40, pal["shelf_1"], ".24"), (23, pal["shelf_2"], ".38"), (8, pal["shelf_3"], ".62"),
+    ):
+        out.append(f'<use href="#land-shapes" stroke="{color}" stroke-width="{width}" opacity="{opacity}"/>')
+    out.append('</g>')
+    out.append(
+        f'<use href="#land-shapes" fill="none" stroke="{pal["coast_inner"]}" stroke-width="4.8" '
+        'stroke-linejoin="round" opacity=".54"/>'
+        f'<use href="#land-shapes" fill="{pal["land_temperate"]}" stroke="{pal["coast_stroke"]}" '
+        'stroke-width="1.8" stroke-linejoin="round"/>'
+        f'<use href="#land-shapes" fill="{pal["land_temperate"]}"/>'
+    )
 
-    # 3. Landmass Base & Clipped Biomes
-    # Continuous land bridge Nornis <-> Iswa beneath coastlines
-    out.append(f'<path d="M 1365 552 L 1712 554 L 1715 604 L 1362 598 Z" fill="{pal["land_desert"]}"/>')
-
+    # Blended terrain overlays above the continuous land surface.
     biome_layers = {
         "westness": [
             ("M 140 240 L 350 240 L 350 356 L 140 356 Z", pal["land_snow"], "0.92"),
@@ -397,7 +439,6 @@ def build_svg(theme: str) -> str:
         "nornis": [
             ("M 1180 130 L 1940 130 L 1940 232 L 1180 225 Z", pal["land_snow"], "0.90"),
             ("M 1318 399 Q 1320 297 1390 271 Q 1442 280 1490 247 Q 1518 223 1582 263 Q 1610 283 1667 270 Q 1787 273 1765 390 Q 1760 429 1690 448 Q 1630 494 1570 456 Q 1490 482 1433 442 Q 1359 455 1318 399 Z", pal["land_forest"], "0.72"),
-            ("M 1220 480 Q 1480 462 1745 500 L 1745 590 L 1220 590 Z", pal["land_desert"], "0.88"),
             ("M 1835 345 L 1955 345 L 1955 555 L 1835 555 Z", pal["land_volcanic"], "0.85"),
         ],
         "iswa": [
@@ -405,37 +446,32 @@ def build_svg(theme: str) -> str:
             ("M 1410 760 Q 1565 745 1705 795 L 1665 980 L 1410 980 Z", pal["land_steppe"], "0.78"),
         ],
         "donglan": [
-            ("M 1715 495 L 1900 495 L 1900 660 L 1715 660 Z", pal["land_chalk"], "0.75"),
+            ("M 1826 517 Q 1885 511 1922 559 Q 1894 581 1902 627 Q 1865 660 1828 622 Q 1815 572 1826 517 Z", pal["land_chalk"], "0.65"),
             ("M 1885 555 Q 2045 565 2155 625 L 2145 775 L 1885 775 Z", pal["land_forest"], "0.52"),
         ],
     }
 
-    base_colors = {
-        "westness": pal["land_temperate"],
-        "graceland": pal["land_temperate"],
-        "miska": pal["land_desert"],
-        "nornis": pal["land_temperate"],
-        "iswa": pal["land_temperate"],
-        "donglan": pal["land_steppe"],
-    }
-
-    for cid, pts in continents.items():
-        d = poly_to_path(pts)
+    out.append(f'<use href="#land-miska" fill="{pal["land_desert"]}"/>')
+    out.append('<use href="#land-donglan" fill="url(#donglan-lowlands)"/>')
+    for cid, layers in biome_layers.items():
         out.append(f'<g clip-path="url(#clip-{cid})">')
-        out.append(f'<path d="{d}" fill="{base_colors[cid]}"/>')
-        for bd, bcol, bop in biome_layers.get(cid, []):
+        for bd, bcol, bop in layers:
             out.append(f'<path d="{bd}" fill="{bcol}" opacity="{bop}" filter="url(#biome-edge)"/>')
-        # Subtle inner coastline highlight
-        out.append(f'<path d="{d}" fill="none" stroke="{pal["coast_inner"]}" stroke-width="2.2" opacity="0.32"/>')
         out.append("</g>")
-        # Crisp outer coastline stroke
-        out.append(f'<path d="{d}" fill="none" stroke="{pal["coast_stroke"]}" stroke-width="1.05" stroke-linejoin="round"/>')
+    out.append(
+        '<g clip-path="url(#highlands-clip)">'
+        '<path d="M 1220 489 Q 1380 465 1540 478 Q 1670 477 1745 505 '
+        'Q 1761 552 1739 600 Q 1690 650 1520 649 Q 1330 650 1250 570 Z" '
+        'fill="url(#highlands-biome)" filter="url(#biome-edge)"/>'
+        '</g>'
+    )
 
     # Islands
-    for idx, pts in enumerate(islands):
-        d = poly_to_path(pts)
+    for idx in range(len(islands)):
         fill = pal["land_snow"] if idx in (8, 9) else (pal["land_volcanic"] if idx >= 13 else pal["land_steppe"])
-        out.append(f'<path d="{d}" fill="{fill}" stroke="{pal["coast_stroke"]}" stroke-width="1.4" stroke-linejoin="round"/>')
+        out.append(f'<use href="#land-island-{idx}" fill="{fill}"/>')
+
+    out.append('<g clip-path="url(#land-clip)">')
 
     # 4. Rivers & Lakes
     out.append(f'<g fill="none" stroke-linecap="round" stroke-linejoin="round">')
@@ -509,6 +545,7 @@ def build_svg(theme: str) -> str:
     out.append(f'<line x1="174" y1="355" x2="292" y2="355" stroke="{pal["wall_top"]}" stroke-width="2.0" stroke-dasharray="5,3"/>')
     out.append(f'<circle cx="224" cy="536" r="10" fill="{pal["greattree_glow"]}" opacity="0.28"/>')
     out.append(f'<circle cx="224" cy="536" r="4.5" fill="{pal["greattree_glow"]}" stroke="{pal["coast_stroke"]}" stroke-width="1"/>')
+    out.append('</g>')
 
     # Printed texture across both the sea and land, fading into the map background.
     out.append(
