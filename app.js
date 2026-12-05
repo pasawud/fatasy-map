@@ -73,6 +73,42 @@
       .replace(/"/g, '&quot;');
   }
 
+  function splitTableRow(line) {
+    let s = line.trim();
+    if (s.startsWith('|')) s = s.slice(1);
+    if (s.endsWith('|') && !s.endsWith('\\|')) s = s.slice(0, -1);
+    const cells = [];
+    let buf = '';
+    let wikiDepth = 0;
+    for (let i = 0; i < s.length; i++) {
+      if (s[i] === '\\' && i + 1 < s.length && s[i + 1] === '|') {
+        buf += '|';
+        i++;
+        continue;
+      }
+      if (s.slice(i, i + 2) === '[[') {
+        wikiDepth++;
+        buf += '[[';
+        i++;
+        continue;
+      }
+      if (s.slice(i, i + 2) === ']]' && wikiDepth > 0) {
+        wikiDepth--;
+        buf += ']]';
+        i++;
+        continue;
+      }
+      if (s[i] === '|' && wikiDepth === 0) {
+        cells.push(buf.trim());
+        buf = '';
+        continue;
+      }
+      buf += s[i];
+    }
+    cells.push(buf.trim());
+    return cells;
+  }
+
   function renderInlineMarkdown(raw) {
     let text = escapeHtml(raw);
     // Footnote refs [^1]
@@ -83,16 +119,21 @@
     text = text.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
       '<a href="$2" target="_blank" rel="noopener noreferrer" class="wikilink">$1 ↗</a>'
     );
-    // Wikilinks [[target|alias]] or [[target]]
+    // Wikilinks [[target|alias]] or [[target\|alias]] or [[target]]
     text = text.replace(/\[\[([^\[\]]+)\]\]/g, (_, inner) => {
-      const parts = inner.split('|');
-      const targetRaw = parts[0].split('#')[0].trim();
-      const label = (parts[1] || targetRaw).trim();
+      const parts = inner.split(/\\?\|/);
+      const targetRaw = parts[0]
+        .split('#')[0]
+        .replace(/\\+$/, '')
+        .replace(/&amp;/g, '&')
+        .trim();
+      const label = (parts.slice(1).join('|') || targetRaw).trim();
       const key = targetRaw.toLowerCase();
       const match = state.data.linkIndex[key];
       if (match && match.loreId) {
         const cls = match.pinId ? 'wikilink has-pin' : 'wikilink';
-        return `<a class="${cls}" data-lore-id="${escapeHtml(match.loreId)}" data-pin-id="${escapeHtml(match.pinId || '')}">${label}</a>`;
+        const href = `#lore=${encodeURIComponent(match.loreId)}`;
+        return `<a href="${href}" class="${cls}" data-lore-id="${escapeHtml(match.loreId)}" data-pin-id="${escapeHtml(match.pinId || '')}">${label}</a>`;
       }
       return `<span class="wikilink-unresolved">${label}</span>`;
     });
@@ -140,11 +181,11 @@
 
       // Table
       if (trimmed.startsWith('|') && i + 1 < lines.length && /^\|\s*:?-{2,}/.test(lines[i + 1].trim())) {
-        const headers = trimmed.replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+        const headers = splitTableRow(trimmed);
         i += 2;
         const rows = [];
         while (i < lines.length && lines[i].trim().startsWith('|')) {
-          rows.push(lines[i].trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim()));
+          rows.push(splitTableRow(lines[i].trim()));
           i++;
         }
         let html = '<table class="lore-table"><thead><tr>' +
@@ -257,6 +298,11 @@
 
     container.scrollTop = 0;
     document.getElementById('lore-drawer').classList.remove('hidden');
+
+    const nextHash = `#lore=${encodeURIComponent(loreId)}`;
+    if (window.location.hash !== nextHash) {
+      window.history.replaceState(null, '', nextHash);
+    }
   }
 
   function focusPin(pinId) {
@@ -703,6 +749,18 @@
     initContinentBar();
     initSearch();
     bindUIEvents();
+
+    function handleHashRoute() {
+      const m = window.location.hash.match(/^#lore=(.+)$/);
+      if (m) {
+        const lid = decodeURIComponent(m[1]);
+        if (state.data.lore[lid]) {
+          openLore(lid, true, true);
+        }
+      }
+    }
+    window.addEventListener('hashchange', handleHashRoute);
+    handleHashRoute();
   }
 
   boot().catch(err => {

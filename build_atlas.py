@@ -133,6 +133,45 @@ def parse_frontmatter(text: str) -> tuple[list[str], str]:
     return tags, rest
 
 
+def split_markdown_table_row(line: str) -> list[str]:
+    """Split a Markdown table row on unescaped '|' outside [[...]] wikilinks."""
+    s = line.strip()
+    if s.startswith("|"):
+        s = s[1:]
+    if s.endswith("|") and not s.endswith("\\|"):
+        s = s[:-1]
+    cells: list[str] = []
+    buf: list[str] = []
+    wiki_depth = 0
+    i = 0
+    n = len(s)
+    while i < n:
+        ch = s[i]
+        if ch == "\\" and i + 1 < n and s[i + 1] == "|":
+            buf.append("|")
+            i += 2
+            continue
+        if s[i:i + 2] == "[[":
+            wiki_depth += 1
+            buf.append("[[")
+            i += 2
+            continue
+        if s[i:i + 2] == "]]" and wiki_depth > 0:
+            wiki_depth -= 1
+            buf.append("]]")
+            i += 2
+            continue
+        if ch == "|" and wiki_depth == 0:
+            cells.append("".join(buf).strip())
+            buf = []
+            i += 1
+            continue
+        buf.append(ch)
+        i += 1
+    cells.append("".join(buf).strip())
+    return cells
+
+
 def parse_infobox(lines: list[str]) -> tuple[list[dict[str, str]], set[int]]:
     """Extract the first Markdown table as Infobox and return consumed line indices."""
     infobox: list[dict[str, str]] = []
@@ -144,7 +183,7 @@ def parse_infobox(lines: list[str]) -> tuple[list[dict[str, str]], set[int]]:
         if line.startswith("|") and "|" in line[1:]:
             # Check if next line is separator | :--- | :--- |
             if i + 1 < n and re.match(r"^\|\s*:?-{2,}:?\s*\|", lines[i + 1].strip()):
-                header_cells = [c.strip() for c in line.strip("|").split("|")]
+                header_cells = split_markdown_table_row(line)
                 is_infobox = any(
                     k in header_cells[0].lower()
                     for k in ("ข้อมูลสำคัญ", "infobox", "คุณสมบัติ", "รายละเอียด")
@@ -156,7 +195,7 @@ def parse_infobox(lines: list[str]) -> tuple[list[dict[str, str]], set[int]]:
                     while j < n and lines[j].strip().startswith("|"):
                         row_line = lines[j].strip()
                         consumed.add(j)
-                        cells = [c.strip() for c in row_line.strip("|").split("|")]
+                        cells = split_markdown_table_row(row_line)
                         if len(cells) >= 2:
                             label = re.sub(r"\*\*(.+?)\*\*", r"\1", cells[0]).strip()
                             value = " | ".join(cells[1:]).strip()
@@ -173,7 +212,8 @@ def extract_wikilinks(text: str) -> list[str]:
     seen: set[str] = set()
     # Ignore image embeds ![[...]]
     for m in re.finditer(r"(?<!!)\[\[([^\[\]]+)\]\]", text):
-        raw = m.group(1).split("|", 1)[0].split("#", 1)[0].strip()
+        target = re.split(r"\\?\|", m.group(1), maxsplit=1)[0]
+        raw = target.split("#", 1)[0].rstrip("\\").strip()
         if raw and raw not in seen:
             seen.add(raw)
             links.append(raw)
@@ -345,7 +385,9 @@ def main() -> None:
         path_to_lore_id[entry["path"]] = eid
 
         # Register aliases for wikilink resolution
+        rel_no_ext = entry["path"][:-3] if entry["path"].endswith(".md") else entry["path"]
         candidates = [
+            rel_no_ext,
             entry["stem"],
             entry["title"],
             entry["titleTh"],
