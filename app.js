@@ -1,5 +1,6 @@
-import { initAtlasExplorer } from './explorer.js';
+import { initAtlasExplorer } from './explorer.js?v=atlas-directory-1';
 import { initMapImage } from './map-image.js';
+import { atlasHash, parseAtlasHash, initDirectories } from './directories.js?v=atlas-directory-1';
 
 (() => {
   'use strict';
@@ -41,6 +42,8 @@ import { initMapImage } from './map-image.js';
     editorActive: false,
     pinOverrides: {},
     explorer: null,
+    directory: null,
+    section: 'map',
   };
 
   function loadStoredOverrides() {
@@ -262,6 +265,7 @@ import { initMapImage } from './map-image.js';
     }
 
     const pinEntry = state.data.pins.find(p => p.loreId === loreId);
+    const related = state.directory?.related(entry);
 
     const flyBtn = document.getElementById('btn-fly-pin');
     if (pinEntry) {
@@ -290,7 +294,7 @@ import { initMapImage } from './map-image.js';
 
     const container = document.getElementById('drawer-content');
     container.innerHTML = `
-      <h2 class="lore-title-th">${escapeHtml(entry.titleTh || entry.title)}</h2>
+      <h2 class="lore-title-th" tabindex="-1">${escapeHtml(entry.titleTh || entry.title)}</h2>
       ${entry.titleEn ? `<div class="lore-title-en">${escapeHtml(entry.titleEn)}</div>` : ''}
       <div class="badge-row">
         ${canonBadgeHtml(entry.canonStatus)}
@@ -299,13 +303,15 @@ import { initMapImage } from './map-image.js';
       ${infoboxHtml}
       <div class="lore-body">${renderMarkdown(entry.bodyMarkdown)}</div>
       ${footnotesHtml}
+      ${related ? `<section class="lore-relationships"><h3>บทความที่เชื่อมโยง</h3>${related}</section>` : ''}
     `;
 
     container.scrollTop = 0;
     document.getElementById('lore-drawer').classList.remove('hidden');
-    if (flyToPin && pinEntry) focusPin(pinEntry.id);
+    if (flyToPin && pinEntry && state.section === 'map') focusPin(pinEntry.id);
 
-    const nextHash = `#lore=${encodeURIComponent(loreId)}`;
+    const route = parseAtlasHash(window.location.hash);
+    const nextHash = atlasHash(state.section, loreId, route.loreId === loreId ? route.pinId : '');
     if (window.location.hash !== nextHash) {
       window.history.replaceState(null, '', nextHash);
     }
@@ -705,8 +711,8 @@ import { initMapImage } from './map-image.js';
 
   function closeLore() {
     document.getElementById('lore-drawer').classList.add('hidden');
-    if (window.location.hash.startsWith('#lore=')) {
-      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    if (parseAtlasHash(window.location.hash).loreId) {
+      window.history.replaceState(null, '', atlasHash(state.section));
     }
     if (state.selectedPinId) {
       state.selectedPinId = null;
@@ -821,7 +827,9 @@ import { initMapImage } from './map-image.js';
     });
     document.getElementById('btn-fly-pin').addEventListener('click', (e) => {
       const pid = e.currentTarget.dataset.pinId;
-      if (pid) focusPin(pid);
+      if (!pid) return;
+      if (state.section === 'map') focusPin(pid);
+      else window.location.hash = atlasHash('map', state.history[state.historyIdx], pid);
     });
 
     document.getElementById('drawer-content').addEventListener('click', (e) => {
@@ -847,8 +855,15 @@ import { initMapImage } from './map-image.js';
   }
 
   async function boot() {
+    const incoming = parseAtlasHash(window.location.hash).section;
+    if (incoming !== 'map') {
+      document.getElementById('map-view').classList.add('offstage');
+      document.getElementById('atlas-pages').classList.remove('hidden');
+      document.getElementById('atlas-pages').setAttribute('aria-busy', 'true');
+      document.getElementById('directory-count').textContent = 'กำลังโหลดข้อมูล…';
+    }
     loadStoredOverrides();
-    const res = await fetch('data/atlas-data.json');
+    const res = await fetch('data/atlas-data.json?v=atlas-directory-1');
     if (!res.ok) throw new Error(`Atlas data: ${res.status}`);
     state.data = await res.json();
     document.getElementById('atlas-stats').textContent =
@@ -871,8 +886,8 @@ import { initMapImage } from './map-image.js';
       locatePin,
       escapeHtml,
       badge: canonBadgeHtml,
-      renderInline: renderInlineMarkdown,
     });
+    state.directory = initDirectories({ data: state.data, escapeHtml, badge: canonBadgeHtml });
     initMapImage(world => {
       const { width, height } = state.data.meta;
       const mapElement = state.map.getContainer();
@@ -902,19 +917,24 @@ import { initMapImage } from './map-image.js';
       };
     });
 
-    function handleHashRoute() {
-      const m = window.location.hash.match(/^#lore=(.+)$/);
-      if (!m) {
+    function handleHashRoute(event) {
+      const params = new URLSearchParams(window.location.hash.slice(1));
+      const { section, loreId, pinId } = parseAtlasHash(window.location.hash);
+      const changed = state.section !== section;
+      state.section = section;
+      const mapView = document.getElementById('map-view');
+      mapView.classList.toggle('offstage', section !== 'map');
+      mapView.inert = section !== 'map';
+      state.directory.show(section, { focus: Boolean(event && !loreId), query: params.get('q') });
+      document.getElementById('atlas-pages').removeAttribute('aria-busy');
+      if (changed && section === 'map') state.map.invalidateSize({ pan: false });
+      if (Object.hasOwn(state.data.lore, loreId)) {
+        openLore(loreId, true, section === 'map' && !pinId);
+        if (event) document.querySelector('.lore-title-th')?.focus({ preventScroll: true });
+      } else {
         closeLore();
-        return;
       }
-      let loreId;
-      try {
-        loreId = decodeURIComponent(m[1]);
-      } catch (_) {
-        return;
-      }
-      if (Object.hasOwn(state.data.lore, loreId)) openLore(loreId, true, true);
+      if (section === 'map' && state.markersById.has(pinId)) focusPin(pinId);
     }
     window.addEventListener('hashchange', handleHashRoute);
     handleHashRoute();
@@ -923,5 +943,7 @@ import { initMapImage } from './map-image.js';
   boot().catch(err => {
     console.error(err);
     document.getElementById('atlas-stats').textContent = 'โหลดข้อมูลไม่สำเร็จ (เปิดผ่าน HTTP Server)';
+    document.getElementById('atlas-pages').removeAttribute('aria-busy');
+    document.getElementById('directory-count').textContent = 'โหลดสารบัญไม่สำเร็จ กรุณาโหลดหน้าใหม่';
   });
 })();

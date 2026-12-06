@@ -1,8 +1,5 @@
 const CATALOGS = {
-  places: 'สถานที่',
   houses: 'ตระกูล',
-  genealogy: 'สายตระกูล',
-  characters: 'ตัวละคร',
   events: 'เหตุการณ์',
   realms: 'อาณาจักรและอารยธรรม',
   dragons: 'มังกร',
@@ -30,15 +27,11 @@ const MILESTONES = [
 ];
 
 const locationLabel = /ที่ตั้ง|ถิ่นฐาน|ฐานที่มั่น|ที่ประทับ|แหล่งกบดาน|ศูนย์กลาง|ปกครอง|อาณาเขต|location|seat|capital|territory|domain/i;
-const familyLabel = /บิดา|มารดา|พระญาติ|ครอบครัว|ชาติกำเนิด|คู่สมรส|บุตร|ทายาท|สายเลือด|เครือญาติ|สายตระกูล|parent|family|kinship|children|spouse|lineage|descendant/i;
-const parentLabel = /บิดา|มารดา|\bparents?\b/i;
+export const isHouse = entry => entry.tags.some(tag => ['noble-house', 'dynasty'].includes(tag))
+  || entry.tags.includes('noble-houses') && /^ตระกูลสุรวาล/.test(entry.titleTh);
 
-export function initAtlasExplorer({ data, map, openLore, focusPin, locatePin, escapeHtml, badge, renderInline }) {
+export function initAtlasExplorer({ data, map, openLore, focusPin, locatePin, escapeHtml, badge }) {
   const byId = id => document.getElementById(id);
-  const navigation = byId('atlas-navigation');
-  const catalog = byId('atlas-catalog');
-  const catalogSearch = byId('catalog-search');
-  const results = byId('catalog-results');
   const range = byId('timeline-range');
   const play = byId('timeline-play');
   const timelineButton = byId('btn-timeline');
@@ -51,7 +44,6 @@ export function initAtlasExplorer({ data, map, openLore, focusPin, locatePin, es
   const loreByEnglish = new Map(lore.filter(entry => entry.titleEn).map(entry => [entry.titleEn.toLowerCase(), entry]));
   const timelineSource = loreByEnglish.get('world historical timeline');
   const activeLenses = new Set();
-  let section = 'map';
   let timer = null;
   let markerGroups = [];
 
@@ -78,16 +70,12 @@ export function initAtlasExplorer({ data, map, openLore, focusPin, locatePin, es
     return locations.find(pin => pin.category !== 'continent') || locations[0];
   }
 
-  const house = entry => entry.tags.some(tag => ['noble-house', 'dynasty'].includes(tag))
-    || entry.tags.includes('noble-houses') && /^ตระกูลสุรวาล/.test(entry.titleTh);
   const dragon = entry => entry.tags.includes('dragon') && (
     entry.tags.includes('species') || (entry.tags.includes('entity') && entry.tags.includes('character'))
   );
   const catalogs = {
-    places: lore.filter(entry => ['สถานที่', 'ทวีป'].includes(entry.folder)),
-    houses: lore.filter(house),
-    characters: lore.filter(entry => entry.tags.includes('character') && !entry.tags.includes('moc')),
-    realms: lore.filter(entry => entry.tags.includes('civilization') && !house(entry)),
+    houses: lore.filter(isHouse),
+    realms: lore.filter(entry => entry.tags.includes('civilization') && !isHouse(entry)),
     dragons: lore.filter(dragon),
   };
 
@@ -99,70 +87,12 @@ export function initAtlasExplorer({ data, map, openLore, focusPin, locatePin, es
   const lists = Object.fromEntries(Object.entries(catalogs).map(([key, entries]) => [
     key, entries.map(entry => linkTo(entry, locateEntry(entry))).sort((a, b) => a.title.localeCompare(b.title, 'th')),
   ]));
-  lists.events = [...milestones].reverse().concat(
-    lore.filter(entry => entry.folder === 'ยุคสมัย').map(entry => linkTo(entry, null))
-  );
-  lists.genealogy = [...lists.houses, ...lists.characters].map(record => {
-    const entry = data.lore[record.loreId];
-    const relations = entry.infobox.filter(row => familyLabel.test(row.label))
-      .map(row => ({ label: row.label, value: row.value, relatives: linkedLore(row.value) }))
-      .filter(row => row.relatives.length);
-    return { ...record, relations };
-  }).filter(record => record.relations.length);
-
   function recordButton(record) {
     return `<button class="catalog-record" type="button" data-lore-id="${escapeHtml(record.loreId)}"${
       record.pin ? ` data-pin-id="${escapeHtml(record.pin.id)}"` : ''
     }><span><strong>${escapeHtml(record.title)}</strong>${
       record.detail ? `<small>${escapeHtml(record.detail)}</small>` : ''
     }</span>${record.status ? badge(record.status) : ''}</button>`;
-  }
-
-  function renderCatalog() {
-    const query = catalogSearch.value.trim().toLocaleLowerCase();
-    const entries = lists[section].filter(record => (
-      [record.title, record.detail, ...(record.relations || []).map(row => row.value)]
-        .join(' ').toLocaleLowerCase().includes(query)
-    ));
-    if (section === 'genealogy') {
-      results.innerHTML = entries.map(record => `<details class="genealogy-record">
-        <summary>${escapeHtml(record.title)}</summary>
-        ${renderParents(record)}
-        ${record.relations.map(row => `<div class="genealogy-branch">
-          <span>${escapeHtml(row.label)}</span><p>${renderInline(row.value)}</p></div>`).join('')}
-        ${recordButton(record)}
-      </details>`).join('');
-    } else {
-      results.innerHTML = entries.map(recordButton).join('');
-    }
-    if (!entries.length) results.textContent = 'ไม่พบข้อมูลในหมวดนี้';
-  }
-
-  function renderParents(record) {
-    const row = record.relations.find(relation => parentLabel.test(relation.label)
-      || relation.label === 'ชาติกำเนิด' && /^บุตร(?:ลับ)?ของ/.test(relation.value));
-    if (!row) return '';
-    return `<div class="family-parents">${row.relatives.map(parent =>
-      `<a data-lore-id="${escapeHtml(parent.id)}" href="#lore=${encodeURIComponent(parent.id)}" class="wikilink">${escapeHtml(parent.titleTh || parent.title)}</a>`
-    ).join('')}</div><span class="family-axis" aria-hidden="true"></span>
-      <strong class="family-child">${escapeHtml(record.title)}</strong>`;
-  }
-
-  function selectSection(next, focus = false) {
-    section = next;
-    for (const button of navigation.querySelectorAll('button')) {
-      button.setAttribute('aria-pressed', String(button.dataset.section === next));
-    }
-    catalog.classList.toggle('hidden', next === 'map');
-    if (next === 'map') {
-      if (focus) navigation.querySelector('[data-section="map"]').focus();
-      return;
-    }
-    byId('catalog-title').textContent = CATALOGS[next];
-    catalogSearch.value = '';
-    results.scrollTop = 0;
-    renderCatalog();
-    if (focus) catalogSearch.focus();
   }
 
   function selectedMilestone() {
@@ -218,7 +148,6 @@ export function initAtlasExplorer({ data, map, openLore, focusPin, locatePin, es
     const pinId = record.dataset.pinId;
     const entry = data.lore[record.dataset.loreId];
     if (!entry) return;
-    if (window.matchMedia('(max-width: 830px)').matches && catalog.contains(record)) selectSection('map');
     map.closePopup();
     openLore(entry.id, true, Boolean(pinId && pinsByLore.has(entry.id)));
     if (pinId && !pinsByLore.has(entry.id)) focusPin(pinId);
@@ -256,13 +185,6 @@ export function initAtlasExplorer({ data, map, openLore, focusPin, locatePin, es
     renderTime();
   }
 
-  navigation.addEventListener('click', event => {
-    const button = event.target.closest('[data-section]');
-    if (button) selectSection(button.dataset.section, button.dataset.section !== 'map');
-  });
-  byId('btn-catalog-close').addEventListener('click', () => selectSection('map', true));
-  catalogSearch.addEventListener('input', renderCatalog);
-  results.addEventListener('click', openRecord);
   byId('timeline-event').addEventListener('click', openRecord);
   for (const button of lensControls.querySelectorAll('button')) {
     const key = button.dataset.layer;
@@ -308,8 +230,7 @@ export function initAtlasExplorer({ data, map, openLore, focusPin, locatePin, es
     if (!timelinePanel.classList.contains('hidden') && timelinePanel.contains(document.activeElement)) {
       setTimeline(false);
       timelineButton.focus();
-    } else if (!catalog.classList.contains('hidden') && catalog.contains(document.activeElement)) {
-      selectSection('map', true);
+
     }
   });
   return { getImageMarkers: () => markerGroups, refresh: renderLayers };

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+Thai:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <link rel="stylesheet" href="styles.css?v=atlas-explorer-1" />
+  <link rel="stylesheet" href="styles.css?v=atlas-directory-1" />
 </head>
 <body>
   <div id="app">
@@ -21,12 +21,12 @@
         </div>
       </div>
       <nav id="atlas-navigation" class="atlas-navigation" aria-label="สารบัญแอตลาส">
-        <button type="button" data-section="map" aria-pressed="true"><span aria-hidden="true">⌖</span> แผนที่</button>
-        <button type="button" data-section="places" aria-pressed="false"><span aria-hidden="true">◇</span> สถานที่</button>
-        <button type="button" data-section="houses" aria-pressed="false"><span aria-hidden="true">♜</span> ตระกูล</button>
-        <button type="button" data-section="genealogy" aria-pressed="false"><span aria-hidden="true">♧</span> สายตระกูล</button>
-        <button type="button" data-section="characters" aria-pressed="false"><span aria-hidden="true">◎</span> ตัวละคร</button>
-        <button type="button" data-section="events" aria-pressed="false"><span aria-hidden="true">◷</span> เหตุการณ์</button>
+        <a href="#map" data-section="map" aria-current="page"><span aria-hidden="true">⌖</span> แผนที่</a>
+        <a href="#section=places" data-section="places"><span aria-hidden="true">◇</span> สถานที่</a>
+        <a href="#section=houses" data-section="houses"><span aria-hidden="true">♜</span> ตระกูล</a>
+        <a href="#section=genealogy" data-section="genealogy"><span aria-hidden="true">♧</span> สายตระกูล</a>
+        <a href="#section=characters" data-section="characters"><span aria-hidden="true">◎</span> ตัวละคร</a>
+        <a href="#section=events" data-section="events"><span aria-hidden="true">◷</span> เหตุการณ์</a>
       </nav>
       <div class="search-wrap">
         <span class="search-icon" aria-hidden="true">⌕</span>
@@ -38,6 +38,7 @@
       <span id="atlas-stats" class="atlas-stats" role="status">กำลังโหลดคลังข้อมูล...</span>
     </header>
 
+    <div id="map-view">
     <main id="map" aria-label="แผนที่โลกแบบโต้ตอบ"></main>
 
     <section class="camera" aria-label="ควบคุมมุมมองแผนที่">
@@ -57,15 +58,6 @@
     </section>
 
     <div class="map-scale" aria-label="มาตราส่วนแผนที่"><span id="map-scale-value"></span></div>
-
-    <aside id="atlas-catalog" class="atlas-catalog hidden" aria-labelledby="catalog-title">
-      <div class="catalog-header">
-        <h2 id="catalog-title"></h2>
-        <button id="btn-catalog-close" class="icon-btn" type="button" aria-label="ปิดสารบัญ">×</button>
-      </div>
-      <input id="catalog-search" type="search" aria-label="ค้นหาในหมวดนี้" placeholder="ค้นหาในหมวดนี้">
-      <div id="catalog-results" class="catalog-results"></div>
-    </aside>
 
     <section class="explore-dock" aria-label="ชั้นข้อมูลและเส้นเวลา">
       <div id="atlas-lenses" class="atlas-lenses" role="group" aria-label="ชั้นข้อมูลบนแผนที่">
@@ -172,6 +164,27 @@
     </section>
 
     <!-- Right Slide-Over Lore Drawer -->
+    </div>
+    <main id="atlas-pages" class="atlas-pages hidden" aria-labelledby="atlas-page-title">
+      <div class="atlas-page-inner">
+        <header class="page-heading">
+          <h1 id="atlas-page-title" tabindex="-1"></h1>
+          <p id="atlas-page-description"></p>
+        </header>
+        <form id="directory-filters" class="directory-filters" role="search">
+          <label>ค้นหาในหน้านี้<input id="directory-search" type="search" autocomplete="off"></label>
+          <label id="directory-facet-label"><span id="directory-facet-name"></span><select id="directory-facet"></select></label>
+          <label id="directory-status-label">สถานะ<select id="directory-status">
+            <option value="">ทั้งหมด</option><option value="canon">Canon</option>
+            <option value="mixed">Canon + Proposal</option><option value="proposal">Proposal</option>
+          </select></label>
+          <button id="directory-reset" type="reset" class="tool-btn">ล้างตัวกรอง</button>
+        </form>
+        <p id="directory-count" class="directory-count" role="status"></p>
+        <div id="directory-results"></div>
+      </div>
+    </main>
+
     <aside id="lore-drawer" class="lore-drawer hidden" aria-label="แผงอ่านข้อมูล Lore">
       <div class="drawer-header">
         <div class="drawer-nav">
@@ -205,6 +218,6 @@
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script type="module" src="app.js?v=atlas-explorer-1"></script>
+  <script type="module" src="app.js?v=atlas-directory-1"></script>
 </body>
 </html>
