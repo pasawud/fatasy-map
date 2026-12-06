@@ -1,6 +1,6 @@
-import { initAtlasExplorer } from './explorer.js?v=atlas-directory-1';
+import { initAtlasExplorer } from './explorer.js?v=atlas-portraits-1';
 import { initMapImage } from './map-image.js';
-import { atlasHash, parseAtlasHash, initDirectories } from './directories.js?v=atlas-directory-1';
+import { atlasHash, parseAtlasHash, initDirectories } from './directories.js?v=atlas-portraits-1';
 
 (() => {
   'use strict';
@@ -300,6 +300,7 @@ import { atlasHash, parseAtlasHash, initDirectories } from './directories.js?v=a
         ${canonBadgeHtml(entry.canonStatus)}
         <span class="badge badge-folder">${escapeHtml(entry.folder)}</span>
       </div>
+      ${entry.image ? `<img class="lore-image" src="${escapeHtml(entry.image)}" alt="${escapeHtml(entry.titleTh || entry.title)}" decoding="async">` : ''}
       ${infoboxHtml}
       <div class="lore-body">${renderMarkdown(entry.bodyMarkdown)}</div>
       ${footnotesHtml}
@@ -311,7 +312,7 @@ import { atlasHash, parseAtlasHash, initDirectories } from './directories.js?v=a
     if (flyToPin && pinEntry && state.section === 'map') focusPin(pinEntry.id);
 
     const route = parseAtlasHash(window.location.hash);
-    const nextHash = atlasHash(state.section, loreId, route.loreId === loreId ? route.pinId : '');
+    const nextHash = retainDirectoryOptions(atlasHash(state.section, loreId, route.loreId === loreId ? route.pinId : ''));
     if (window.location.hash !== nextHash) {
       window.history.replaceState(null, '', nextHash);
     }
@@ -709,10 +710,20 @@ import { atlasHash, parseAtlasHash, initDirectories } from './directories.js?v=a
     });
   }
 
+  function retainDirectoryOptions(hash) {
+    if (state.section === 'map') return hash;
+    const options = new URLSearchParams(window.location.hash.slice(1));
+    const next = new URLSearchParams(hash.slice(1));
+    for (const key of ['q', 'house', 'era', 'image']) {
+      if (options.has(key)) next.set(key, options.get(key));
+    }
+    return `#${next}`;
+  }
+
   function closeLore() {
     document.getElementById('lore-drawer').classList.add('hidden');
     if (parseAtlasHash(window.location.hash).loreId) {
-      window.history.replaceState(null, '', atlasHash(state.section));
+      window.history.replaceState(null, '', retainDirectoryOptions(atlasHash(state.section)));
     }
     if (state.selectedPinId) {
       state.selectedPinId = null;
@@ -863,7 +874,7 @@ import { atlasHash, parseAtlasHash, initDirectories } from './directories.js?v=a
       document.getElementById('directory-count').textContent = 'กำลังโหลดข้อมูล…';
     }
     loadStoredOverrides();
-    const res = await fetch('data/atlas-data.json?v=atlas-directory-1');
+    const res = await fetch('data/atlas-data.json?v=atlas-portraits-1');
     if (!res.ok) throw new Error(`Atlas data: ${res.status}`);
     state.data = await res.json();
     document.getElementById('atlas-stats').textContent =
@@ -925,7 +936,13 @@ import { atlasHash, parseAtlasHash, initDirectories } from './directories.js?v=a
       const mapView = document.getElementById('map-view');
       mapView.classList.toggle('offstage', section !== 'map');
       mapView.inert = section !== 'map';
-      state.directory.show(section, { focus: Boolean(event && !loreId), query: params.get('q') });
+      state.directory.show(section, {
+        focus: Boolean(event && !loreId),
+        query: params.get('q'),
+        house: params.get('house') || '',
+        era: params.get('era') || '',
+        image: params.get('image') || '',
+      });
       document.getElementById('atlas-pages').removeAttribute('aria-busy');
       if (changed && section === 'map') state.map.invalidateSize({ pan: false });
       if (Object.hasOwn(state.data.lore, loreId)) {

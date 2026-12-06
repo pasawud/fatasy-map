@@ -4,14 +4,17 @@ Sync Lore Markdown files and map markers from the parent Obsidian Novel vault
 into atlas-web/data/atlas-data.json and atlas-web/assets/*.svg.
 
 Strictly skips นิยาย/, raw/, Templates/, .obsidian/, .agents/, .trash/, and atlas-web/.
-Uses Python 3 standard library only.
+Uses the Python 3 standard library. New web-sized images use macOS sips.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import shutil
+import subprocess
+import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -323,6 +326,53 @@ def parse_markdown_file(md_path: Path) -> dict:
     }
 
 
+def sync_lore_images(entries: dict[str, dict]) -> None:
+    """Publish only artwork explicitly embedded or exactly named for a public lore note."""
+    source_dir = VAULT_DIR / "generated_images"
+    if not source_dir.is_dir():
+        return
+    suffixes = {".png", ".jpg", ".jpeg", ".webp"}
+    files = sorted(
+        p for p in source_dir.iterdir()
+        if p.suffix.lower() in suffixes and p.is_file() and not p.is_symlink()
+    )
+    key = lambda value: unicodedata.normalize("NFC", value).casefold()
+    by_name = {key(path.name): path for path in files}
+    by_stem: dict[str, list[Path]] = {}
+    for path in files:
+        by_stem.setdefault(key(path.stem), []).append(path)
+
+    media = ASSETS_DIR / "lore"
+    for entry in entries.values():
+        text = (VAULT_DIR / entry["path"]).read_text(encoding="utf-8", errors="replace")
+        embeds = re.findall(r"!\[\[([^\[\]|]+)(?:\|[^\]]*)?\]\]", text)
+        linked_images = (by_name.get(key(Path(target.strip()).name)) for target in embeds)
+        source = next((path for path in linked_images if path is not None), None)
+        candidates = by_stem.get(key(entry["stem"]), [])
+        if source is None and len(candidates) == 1:
+            source = candidates[0]
+        if source is None:
+            continue
+        photo_id = hashlib.sha256(source.read_bytes()).hexdigest()[:20]
+        media.mkdir(parents=True, exist_ok=True)
+        target = media / f"{photo_id}.jpg"
+        if not target.is_file():
+            sips = shutil.which("sips")
+            if not sips:
+                raise RuntimeError("New lore images need sips to generate web-sized JPEG files.")
+            temporary = media / f".{photo_id}.jpg"
+            try:
+                subprocess.run(
+                    [sips, "-s", "format", "jpeg", "-s", "formatOptions", "85", "-Z", "720",
+                     str(source), "--out", str(temporary)],
+                    check=True, capture_output=True,
+                )
+                temporary.replace(target)
+            finally:
+                temporary.unlink(missing_ok=True)
+        entry["image"] = target.relative_to(ATLAS_DIR).as_posix()
+
+
 def classify_pin(marker_id: str, tooltip: str, lore_entry: dict | None, is_world_continent: bool) -> str:
     if is_world_continent:
         return "continent"
@@ -401,6 +451,8 @@ def main() -> None:
             key = cand.strip().lower()
             if key and key not in alias_to_lore_id:
                 alias_to_lore_id[key] = eid
+
+    sync_lore_images(lore_by_id)
 
     # 3. Load pin overrides
     overrides_path = DATA_DIR / "pin_overrides.json"

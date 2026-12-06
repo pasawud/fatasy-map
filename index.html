@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+Thai:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <link rel="stylesheet" href="styles.css?v=atlas-directory-1" />
+  <link rel="stylesheet" href="styles.css?v=atlas-portraits-1" />
 </head>
 <body>
   <div id="app">
@@ -178,6 +178,9 @@
             <option value="">ทั้งหมด</option><option value="canon">Canon</option>
             <option value="mixed">Canon + Proposal</option><option value="proposal">Proposal</option>
           </select></label>
+          <label id="directory-image-label" class="hidden">ภาพประกอบ<select id="directory-image">
+            <option value="">ทั้งหมด</option><option value="present">มีภาพ</option><option value="missing">ยังไม่มีภาพ</option>
+          </select></label>
           <button id="directory-reset" type="reset" class="tool-btn">ล้างตัวกรอง</button>
         </form>
         <p id="directory-count" class="directory-count" role="status"></p>
@@ -218,6 +221,6 @@
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script type="module" src="app.js?v=atlas-directory-1"></script>
+  <script type="module" src="app.js?v=atlas-portraits-1"></script>
 </body>
 </html>

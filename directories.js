@@ -1,4 +1,5 @@
-import { isHouse } from './explorer.js?v=atlas-directory-1';
+import { familyHref, houseSlug, renderFamilyPage } from './genealogy.js?v=atlas-portraits-1';
+import { isHouse } from './explorer.js?v=atlas-portraits-1';
 
 const PAGES = {
   places: ['สถานที่', 'สำรวจเมือง ป้อมปราการ และภูมิประเทศตามทวีป', 'ประเภทสถานที่'],
@@ -23,6 +24,7 @@ const MOTTO = /คำขวัญ|\bmotto\b/i;
 
 const name = entry => entry.titleTh || entry.title;
 const field = (entry, pattern) => entry.infobox.find(row => pattern.test(row.label))?.value || '';
+const isIndividualHouse = entry => !entry.tags.includes('faction') || entry.tags.includes('noble-house');
 const byName = (a, b) => SORT.compare(name(a), name(b));
 const isIndex = entry => entry.tags.some(tag => tag === 'moc' || tag === 'index') || /^\d+\s*-\s*สารบัญ/.test(entry.stem);
 const stripMarkdown = value => value.replace(LINK, (_, link) => link.split(/\\?\|/).at(-1))
@@ -174,9 +176,12 @@ export function initDirectories({ data, escapeHtml, badge }) {
   const search = el('directory-search');
   const facet = el('directory-facet');
   const status = el('directory-status');
+  const imageFilter = el('directory-image');
   const results = el('directory-results');
   const saved = new Map();
   let current = 'map';
+  let routeSignature = '';
+  let selectedHouse = null;
 
   const anchor = (href, text, cls = '') =>
     `<a class="${cls}" href="${escapeHtml(href)}">${escapeHtml(text)}</a>`;
@@ -187,7 +192,10 @@ export function initDirectories({ data, escapeHtml, badge }) {
   const fact = (label, value) => value ? `<div><dt>${label}</dt><dd>${escapeHtml(shorten(stripMarkdown(value)))}</dd></div>` : '';
   const subname = entry => entry.titleEn ? `<span class="directory-english">${escapeHtml(entry.titleEn)}</span>` : '';
   const headers = entry => `<h3>${detail(entry)}</h3>${subname(entry)}`;
-  const houseLink = entry => anchor(`${atlasHash('genealogy')}&q=${encodeURIComponent(name(entry))}`, 'ค้นสายตระกูล', 'directory-action');
+  const houseLink = entry => anchor(familyHref(entry), 'ดูผังสายตระกูล', 'directory-action');
+  const portrait = (entry, cls, fallback = '') => entry.image
+    ? `<img class="${cls}" src="${escapeHtml(entry.image)}" alt="" loading="lazy" decoding="async">`
+    : `<span class="${cls} portrait-fallback" aria-hidden="true">${escapeHtml(fallback || (entry.titleEn || name(entry)).charAt(0))}</span>`;
 
   function groupList(records, key, layout, renderCard) {
     const groups = new Map();
@@ -211,15 +219,17 @@ export function initDirectories({ data, escapeHtml, badge }) {
       return `<div class="house-grid">${records.map(({ entry, seatPins, members, facet: region }) => {
         const pin = seatPins.find(item => item.category !== 'continent') || seatPins[0];
         return `<article class="house-card">
-        <div class="house-banner"><span aria-hidden="true">♜</span><span>${escapeHtml(region)}</span></div>
+        <div class="house-banner">${portrait(entry, 'house-sigil', '♜')}<span>${escapeHtml(region)}</span></div>
         <div class="house-body">${headers(entry)}${badge(entry.canonStatus)}
         <dl>${fact('ตราประจำตระกูล', field(entry, SIGIL))}${fact('คำขวัญ', field(entry, MOTTO))}${fact('ฐานที่มั่น', field(entry, SEAT))}</dl>
         ${members.length ? `<p class="directory-affiliations">บุคคลที่เกี่ยวข้อง ${crumbs(members.slice(0, 4))}</p>` : ''}
-        <div class="directory-actions">${mapLink(entry, pin, pin?.category === 'continent' ? 'ดูทวีปบนแผนที่' : 'ดูฐานที่มั่น')}${houseLink(entry)}</div></div></article>`;
+        <div class="directory-actions">${mapLink(entry, pin, pin?.category === 'continent' ? 'ดูทวีปบนแผนที่' : 'ดูฐานที่มั่น')}${isIndividualHouse(entry) ? houseLink(entry) : ''}</div></div></article>`;
       }).join('')}</div>`;
     },
     genealogy(records) {
-      return `<div class="family-grid">${records.map(({ entry, groups, affiliations }) => `<article class="family-card">
+      const available = model.houseRecords.map(record => record.entry).filter(isIndividualHouse);
+      return `<section class="house-tree-index"><h2>สายตระกูลตามตระกูล</h2><div>${available.map(entry =>
+        `<a href="${familyHref(entry)}">${portrait(entry, 'house-sigil', '♜')}<span>${escapeHtml(name(entry))}</span></a>`).join('')}</div></section>` + `<div class="family-grid">${records.map(({ entry, groups, affiliations }) => `<article class="family-card">
         ${groups.has('parents') ? `<div class="family-level"><span>${relationshipLabels.parents}</span><div>${crumbs(groups.get('parents'))}</div></div><div class="family-stem" aria-hidden="true"></div>` : ''}
         <div class="family-subject">${headers(entry)}${badge(entry.canonStatus)}${affiliations.length ? `<p>${crumbs(affiliations)}</p>` : ''}</div>
         ${[...groups].filter(([type]) => type !== 'parents').map(([type, targets]) =>
@@ -227,7 +237,7 @@ export function initDirectories({ data, escapeHtml, badge }) {
     },
     characters(records) {
       return groupList(records, 'facet', 'character-list', ({ entry, affiliations }) => `<article class="character-row">
-        <span class="character-initial" aria-hidden="true">${escapeHtml((entry.titleEn || name(entry)).charAt(0))}</span>
+        ${portrait(entry, 'character-initial')}
         <div>${headers(entry)}${field(entry, ROLE) ? `<p>${escapeHtml(shorten(stripMarkdown(field(entry, ROLE))))}</p>` : ''}
         ${affiliations.length ? `<div class="directory-affiliations">${crumbs(affiliations)}</div>` : ''}</div>${badge(entry.canonStatus)}</article>`);
     },
@@ -251,11 +261,13 @@ export function initDirectories({ data, escapeHtml, badge }) {
   }
 
   function render() {
+    if (selectedHouse) return;
     const query = search.value.trim().toLocaleLowerCase();
     const all = recordsFor[current];
     const filtered = all.filter(record => (
       (!facet.value || [record.facet].flat().includes(facet.value)) &&
       (!status.value || record.entry.canonStatus === status.value) &&
+      (!imageFilter.value || (current !== 'houses' || isIndividualHouse(record.entry)) && entryImageMatches(record.entry, imageFilter.value)) &&
       (!query || matches(record, query))
     ));
     el('directory-count').textContent = `${filtered.length} จาก ${all.length} รายการ`;
@@ -266,9 +278,19 @@ export function initDirectories({ data, escapeHtml, badge }) {
     }
   }
 
-  function show(section, { focus = false, query = null } = {}) {
-    if (section === current && query === null) return false;
-    if (current !== 'map') saved.set(current, { query: search.value, facet: facet.value, status: status.value, top: page.scrollTop });
+  function entryImageMatches(entry, mode) {
+    return mode === 'missing' ? !entry.image : Boolean(entry.image);
+  }
+
+  function show(section, { focus = false, query = null, house = '', era = '', image = '' } = {}) {
+    const signature = JSON.stringify([section, query, house, era, image]);
+    if (signature === routeSignature) return false;
+    routeSignature = signature;
+    if (current !== 'map' && !selectedHouse) saved.set(current, {
+      query: search.value, facet: facet.value, status: status.value, image: imageFilter.value, top: page.scrollTop,
+    });
+    selectedHouse = section === 'genealogy' && model.houseRecords.find(record => houseSlug(record.entry) === house);
+
     current = section;
     page.classList.toggle('hidden', section === 'map');
     for (const link of document.querySelectorAll('#atlas-navigation [data-section]')) {
@@ -277,6 +299,33 @@ export function initDirectories({ data, escapeHtml, badge }) {
     }
     if (section === 'map') return true;
     const [heading, description, facetName] = PAGES[section];
+    const familyRoute = section === 'genealogy' && Boolean(house);
+    form.classList.toggle('hidden', familyRoute);
+    el('directory-image-label').classList.toggle('hidden', !['houses', 'characters'].includes(section));
+    el('directory-count').classList.toggle('hidden', familyRoute);
+    if (familyRoute) {
+      title.textContent = selectedHouse ? name(selectedHouse.entry) : heading;
+      el('atlas-page-description').textContent = selectedHouse ? selectedHouse.entry.titleEn : '';
+      if (selectedHouse) {
+        const family = selectedHouse.entry;
+        results.innerHTML = renderFamilyPage({
+          house: family,
+          era,
+          people: model.characterRecords.filter(person => person.affiliations.includes(family)),
+          relations: model.relations,
+          portrait,
+          escapeHtml,
+          detail: (entry, label = name(entry)) => anchor(
+            `${familyHref(family, era)}&lore=${encodeURIComponent(entry.id)}`, label, 'directory-link'
+          ),
+        });
+      } else {
+        results.innerHTML = '<p class="directory-empty">ไม่พบตระกูลจากลิงก์นี้</p>';
+      }
+      if (focus) title.focus({ preventScroll: true });
+      page.scrollTop = 0;
+      return true;
+    }
     title.textContent = heading;
     el('atlas-page-description').textContent = description;
     el('directory-facet-name').textContent = facetName;
@@ -286,9 +335,10 @@ export function initDirectories({ data, escapeHtml, badge }) {
       facet.add(new Option(labelFacet(value), value));
     }
     const previous = saved.get(section);
-    search.value = query ?? previous?.query ?? '';
-    facet.value = query !== null ? '' : previous?.facet ?? '';
-    status.value = query !== null ? '' : previous?.status ?? '';
+    search.value = query ?? (image ? '' : previous?.query ?? '');
+    facet.value = query !== null || image ? '' : previous?.facet ?? '';
+    status.value = query !== null || image ? '' : previous?.status ?? '';
+    imageFilter.value = ['houses', 'characters'].includes(section) ? image || previous?.image || '' : '';
     render();
     if (focus) title.focus({ preventScroll: true });
     page.scrollTop = query === null ? previous?.top || 0 : 0;

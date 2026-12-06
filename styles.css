@@ -806,3 +806,101 @@ body:has(#map-view.offstage) .lore-drawer { bottom: 14px; }
   .event-row { grid-template-columns: 1fr; gap: 4px; }
   body:has(#map-view.offstage) .lore-drawer { max-height: min(73dvh, calc(100dvh - var(--header-height) - 20px)); }
 }
+
+/* Illustrated directory entries and house genealogy detail */
+.character-row { grid-template-columns: 49px minmax(0, 1fr) auto; }
+.character-initial { width: 46px; height: 58px; border-radius: 6px; object-fit: cover; object-position: center 29%; }
+.character-initial.portrait-fallback { border-radius: 6px; }
+.house-sigil {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 34px;
+  flex: 0 0 auto;
+  object-fit: contain;
+  border: 1px solid #ad9568;
+  border-radius: 5px 5px 11px 11px;
+  font: 18px Georgia, serif;
+}
+.lore-image {
+  display: block;
+  max-width: 100%;
+  max-height: 380px;
+  margin: 0 auto 14px;
+  border: 1px solid var(--gold-border);
+  border-radius: 8px;
+}
+.house-tree-index { margin-bottom: 19px; }
+.house-tree-index h2, .tree-records h2 { margin: 0 0 9px; font: 700 20px var(--font-serif); color: var(--gold-soft); }
+.house-tree-index > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 8px; }
+.house-tree-index a {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  color: var(--text-main);
+  background: var(--bg-panel);
+  border: 1px solid var(--gold-border);
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 13px;
+}
+.house-tree-index a:hover { background: var(--bg-card); }
+.family-breadcrumb, .family-eras, .tree-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 12px; margin-block: 12px; }
+.family-eras .directory-action { min-height: 39px; padding-inline: 11px; }
+.family-eras [aria-current="page"] { background: #e8dbbc; color: #513713; border-color: #ab8c50; box-shadow: inset 0 -2px #ad905b; }
+.tree-legend { font-size: 13px; color: var(--text-muted); }
+.tree-legend span::before { content: ''; display: inline-block; width: 21px; margin-right: 6px; border-top: 2px solid #896c3d; vertical-align: middle; }
+.tree-legend .tree-legend-union::before { border-color: #95645e; border-top-style: dashed; }
+.tree-scroll {
+  overflow: auto;
+  max-height: min(65dvh, 600px);
+  background: repeating-linear-gradient(0deg, #e2d6bd55 0 1px, transparent 1px 23px), #f7efdf;
+  border: 1px solid var(--gold-border);
+  border-radius: 8px;
+}
+.tree-sheet { position: relative; margin-inline: auto; }
+.tree-sheet svg { position: absolute; inset: 0; pointer-events: none; }
+.tree-sheet path { fill: none; stroke: #896c3d; stroke-width: 2; }
+.tree-sheet .family-union { stroke: #95645e; stroke-dasharray: 6 4; }
+.tree-person {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid #b89f70;
+  border-radius: 7px;
+  background: var(--bg-panel);
+  box-shadow: 0 2px 6px #4b38221c;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+.tree-person .directory-link { display: grid; align-content: center; flex: 1; line-height: 1.3; }
+.tree-portrait {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  border: 1px solid #bda175;
+  object-fit: cover;
+  object-position: center 28%;
+}
+.portrait-fallback { background: #eee2ca; color: var(--gold-soft); font-family: var(--font-serif); }
+.tree-records { margin-block: 20px; }
+.tree-records ul { padding-left: 22px; }
+.tree-records li { margin-block: 5px; }
+.tree-roster { display: flex; flex-wrap: wrap; gap: 8px; }
+.tree-roster > div { display: flex; align-items: center; gap: 6px; padding: 6px; border: 1px solid var(--gold-border); border-radius: 5px; }
+.tree-roster .tree-portrait { width: 29px; height: 29px; }
+
+@media (max-width: 620px) {
+  .character-row { grid-template-columns: 44px minmax(0, 1fr); }
+  .character-initial { width: 41px; height: 53px; }
+  .tree-scroll { max-height: 55dvh; }
+}
