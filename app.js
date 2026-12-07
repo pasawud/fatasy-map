@@ -323,7 +323,7 @@ import { atlasHash, parseAtlasHash, initDirectories } from './directories.js?v=a
     if (!pin) return;
     state.selectedPinId = pinId;
     const pos = getPinCoords(pin);
-    const targetZoom = Math.max(state.map.getZoom(), pin.category === 'continent' ? 0 : 1.2);
+    const targetZoom = Math.max(state.map.getZoom(), pin.minZoom, pin.category === 'continent' ? 0 : 1.2);
     const map = state.map;
     const drawer = document.getElementById('lore-drawer');
     const target = map.project(toLatLng(pos.x, pos.y), targetZoom);
@@ -874,7 +874,7 @@ import { atlasHash, parseAtlasHash, initDirectories } from './directories.js?v=a
       document.getElementById('directory-count').textContent = 'กำลังโหลดข้อมูล…';
     }
     loadStoredOverrides();
-    const res = await fetch('data/atlas-data.json?v=atlas-portraits-1');
+    const res = await fetch('data/atlas-data.json?v=atlas-2026-12-08');
     if (!res.ok) throw new Error(`Atlas data: ${res.status}`);
     state.data = await res.json();
     document.getElementById('atlas-stats').textContent =

@@ -546,7 +546,7 @@ def main() -> None:
                 "tooltip": tooltip,
                 "category": cat,
                 "continent": cont_key,
-                "minZoom": determine_min_zoom(mid, cat),
+                "minZoom": m.get("minZoom", determine_min_zoom(mid, cat)),
                 "canonStatus": lore_entry["canonStatus"] if lore_entry else "proposal",
                 "loreId": lore_id,
             }
