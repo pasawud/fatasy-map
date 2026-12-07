@@ -20,6 +20,14 @@ import { atlasHash, parseAtlasHash, initDirectories } from './directories.js?v=a
     night: { asset: 'world_map_atlas.svg', label: 'กลางคืน', button: 'btn-night-mode' },
   };
 
+  // Cumulative journey distances in Westness Currency Feudal Law and Logistics.
+  const WESTNESS_NORTH_ROUTE_KM = new Map([
+    ['w-riverland', 0],
+    ['w-lumentia', 420],
+    ['w-wintergate', 420 + 1050],
+    ['w-blackfort', 420 + 1050 + 360],
+  ]);
+
   const state = {
     data: null,
     map: null,
@@ -552,6 +560,16 @@ import { atlasHash, parseAtlasHash, initDirectories } from './directories.js?v=a
       pxTotal += Math.hypot(b.lng - a.lng, b.lat - a.lat);
     }
     const km = Math.round(pxTotal * state.data.meta.kmPerPx);
+    const from = document.getElementById('measure-from').value;
+    const to = document.getElementById('measure-to').value;
+    const namedPair = Boolean(from && to && from !== to);
+    const routeDistance = Math.abs(WESTNESS_NORTH_ROUTE_KM.get(to) - WESTNESS_NORTH_ROUTE_KM.get(from));
+    const showCanon = namedPair && Number.isFinite(routeDistance);
+    const canon = document.getElementById('measure-canon');
+    canon.classList.toggle('hidden', !showCanon);
+    canon.textContent = showCanon ? `ระยะเดินทางสายเหนือ (Canon) ≈ ${routeDistance.toLocaleString('th-TH')} กม.` : '';
+    document.getElementById('measure-same-place').classList.toggle('hidden', !from || from !== to);
+    document.getElementById('measure-distance-label').textContent = namedPair ? 'ระยะเส้นตรงบนแผนที่' : 'ระยะตามจุดที่ปัก';
     document.getElementById('measure-km').textContent = km.toLocaleString('th-TH');
     document.getElementById('travel-foot').textContent = `${Math.max(0, Math.round(km / 30))} วัน`;
     document.getElementById('travel-army').textContent = `${Math.max(0, Math.round(km / 20))} วัน`;
@@ -561,32 +579,70 @@ import { atlasHash, parseAtlasHash, initDirectories } from './directories.js?v=a
 
   function redrawMeasure() {
     if (state.measureLine) state.map.removeLayer(state.measureLine);
+    state.measureLine = null;
     for (const dot of state.measureDots) state.map.removeLayer(dot);
     state.measureDots = [];
 
-    if (state.measurePoints.length > 0) {
+    if (state.measurePoints.length > 1) {
       state.measureLine = L.polyline(state.measurePoints, {
         color: '#f5cd62',
         weight: 3,
         dashArray: '8, 6',
+        interactive: false,
       }).addTo(state.map);
-      for (const pt of state.measurePoints) {
-        const dot = L.circleMarker(pt, {
-          radius: 5,
-          color: '#f5cd62',
-          fillColor: '#161b22',
-          fillOpacity: 1,
-          weight: 2,
-        }).addTo(state.map);
-        state.measureDots.push(dot);
-      }
+    }
+    for (const pt of state.measurePoints) {
+      const dot = L.circleMarker(pt, {
+        radius: 5,
+        color: '#f5cd62',
+        fillColor: '#161b22',
+        fillOpacity: 1,
+        weight: 2,
+        interactive: false,
+      }).addTo(state.map);
+      state.measureDots.push(dot);
     }
     updateMeasureUI();
   }
 
   function addMeasurePoint(latlng) {
+    clearMeasureEndpoints();
     state.measurePoints.push(latlng);
     redrawMeasure();
+  }
+
+  function clearMeasureEndpoints() {
+    document.getElementById('measure-from').value = '';
+    document.getElementById('measure-to').value = '';
+  }
+
+  function initMeasureEndpoints() {
+    const from = document.getElementById('measure-from');
+    const to = document.getElementById('measure-to');
+    const places = state.data.pins.filter(pin => pin.category !== 'continent')
+      .sort((a, b) => a.nameTh.localeCompare(b.nameTh, 'th'));
+    for (const select of [from, to]) {
+      select.add(new Option('เลือกสถานที่', ''));
+      for (const pin of places) {
+        const label = pin.nameEn ? `${pin.nameTh} (${pin.nameEn})` : pin.nameTh;
+        select.add(new Option(label, pin.id));
+      }
+      select.addEventListener('change', () => {
+        const ids = new Set([from.value, to.value]);
+        ids.delete('');
+        state.measurePoints = [...ids].map(id => state.markersById.get(id).getLatLng());
+        redrawMeasure();
+        if (state.measurePoints.length === 2) {
+          const panel = document.getElementById('measure-hud');
+          const leftPadding = window.matchMedia('(max-width: 620px)').matches ? 30 : panel.offsetWidth + 35;
+          state.map.fitBounds(L.latLngBounds(state.measurePoints), {
+            paddingTopLeft: [leftPadding, 70],
+            paddingBottomRight: [30, 100],
+            maxZoom: 3.5,
+          });
+        }
+      });
+    }
   }
 
   function toggleMeasure(forceState) {
@@ -782,13 +838,16 @@ import { atlasHash, parseAtlasHash, initDirectories } from './directories.js?v=a
     });
 
     // Measure
+    initMeasureEndpoints();
     document.getElementById('btn-measure').addEventListener('click', () => toggleMeasure());
     document.getElementById('btn-measure-close').addEventListener('click', () => toggleMeasure(false));
     document.getElementById('btn-measure-undo').addEventListener('click', () => {
+      clearMeasureEndpoints();
       state.measurePoints.pop();
       redrawMeasure();
     });
     document.getElementById('btn-measure-clear').addEventListener('click', () => {
+      clearMeasureEndpoints();
       state.measurePoints = [];
       redrawMeasure();
     });
@@ -874,7 +933,7 @@ import { atlasHash, parseAtlasHash, initDirectories } from './directories.js?v=a
       document.getElementById('directory-count').textContent = 'กำลังโหลดข้อมูล…';
     }
     loadStoredOverrides();
-    const res = await fetch('data/atlas-data.json?v=atlas-2026-12-08');
+    const res = await fetch('data/atlas-data.json?v=atlas-city-distance-1');
     if (!res.ok) throw new Error(`Atlas data: ${res.status}`);
     state.data = await res.json();
     document.getElementById('atlas-stats').textContent =

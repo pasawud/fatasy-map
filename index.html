@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+Thai:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <link rel="stylesheet" href="styles.css?v=atlas-portraits-1" />
+  <link rel="stylesheet" href="styles.css?v=atlas-city-distance-1" />
 </head>
 <body>
   <div id="app">
@@ -129,13 +129,22 @@
     </footer>
 
     <!-- Measure Distance HUD -->
-    <section id="measure-hud" class="floating-hud hidden" aria-live="polite">
+    <section id="measure-hud" class="floating-hud hidden" aria-label="เครื่องมือวัดระยะทาง">
       <div class="hud-header">
         <strong>เครื่องมือวัดระยะทาง</strong>
         <button id="btn-measure-close" class="icon-btn" title="ปิด">✕</button>
       </div>
-      <p class="hud-hint">คลิกบนแผนที่เพื่อปักจุดเส้นทาง (อ้างอิงสเกลเวสเนส 3,500 กม.)</p>
-      <div class="measure-total">ระยะทางรวม: <span id="measure-km">0</span> กม.</div>
+      <div class="measure-endpoints">
+        <label>ต้นทาง<select id="measure-from"></select></label>
+        <label>ปลายทาง<select id="measure-to"></select></label>
+      </div>
+      <p class="hud-hint">เลือกเมืองหรือสถานที่ หรือคลิกบนแผนที่เพื่อวัดตามจุดที่ปัก</p>
+      <div aria-live="polite">
+        <div class="measure-total"><span id="measure-distance-label">ระยะตามจุดที่ปัก</span> ≈ <span id="measure-km">0</span> กม.</div>
+        <div id="measure-canon" class="measure-total hidden"></div>
+        <div id="measure-same-place" class="hud-hint hidden">เลือกต้นทางและปลายทางคนละแห่ง</div>
+      </div>
+      <span class="hud-hint">เวลาโดยประมาณคำนวณจากระยะบนแผนที่</span>
       <div class="travel-grid">
         <div><span>เดินเท้า (30 กม./วัน)</span><strong id="travel-foot">0 วัน</strong></div>
         <div><span>กองทัพ/เกวียน (20 กม./วัน)</span><strong id="travel-army">0 วัน</strong></div>
@@ -221,6 +230,6 @@
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script type="module" src="app.js?v=atlas-2026-12-08"></script>
+  <script type="module" src="app.js?v=atlas-city-distance-1"></script>
 </body>
 </html>
