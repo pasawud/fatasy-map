@@ -186,7 +186,7 @@ export function initAtlasExplorer({ data, map, openLore, focusPin, locatePin, es
   }
 
   byId('timeline-event').addEventListener('click', openRecord);
-  for (const button of lensControls.querySelectorAll('button')) {
+  for (const button of lensControls.querySelectorAll('button[data-layer]')) {
     const key = button.dataset.layer;
     const count = (key === 'events' ? milestones : lists[key]).filter(record => record.pin).length;
     button.querySelector('small').textContent = count;

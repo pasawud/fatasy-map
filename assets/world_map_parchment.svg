@@ -66,18 +66,20 @@
 <line x1="24" y1="900" x2="2416" y2="900"/>
 <line x1="24" y1="1080" x2="2416" y2="1080"/>
 </g>
-<g fill="none" stroke="#6b4f32" stroke-width="1.3" stroke-dasharray="4,6" opacity="0.55">
-<path d="M 310 515 Q 375 495 465 445"/>
-<path d="M 310 615 Q 405 645 505 655"/>
-<path d="M 650 695 Q 785 735 905 715"/>
-<path d="M 1270 765 Q 1335 765 1385 745"/>
-<path d="M 2165 650 Q 2225 655 2275 635"/>
+<g fill="none" stroke="#e1e6d9" stroke-linejoin="round">
+<use href="#land-shapes" stroke-width="57" opacity="0.28"/>
+<use href="#land-shapes" stroke="#80aabc" stroke-width="55" opacity=".85"/>
+<use href="#land-shapes" stroke-width="45" opacity="0.38"/>
+<use href="#land-shapes" stroke="#80aabc" stroke-width="43" opacity=".85"/>
+<use href="#land-shapes" stroke-width="29" opacity="0.45"/>
+<use href="#land-shapes" stroke="#80aabc" stroke-width="27" opacity=".85"/>
 </g>
 <g filter="url(#shelf-soft)" fill="none" stroke-linejoin="round">
 <use href="#land-shapes" stroke="#679aa7" stroke-width="40" opacity=".24"/>
 <use href="#land-shapes" stroke="#b1d3d6" stroke-width="23" opacity=".38"/>
 <use href="#land-shapes" stroke="#d3e4d8" stroke-width="8" opacity=".62"/>
 </g>
+<use href="#land-shapes" fill="none" stroke="#e1e6d9" stroke-width="10.5" stroke-linejoin="round" opacity=".6"/>
 <use href="#land-shapes" fill="none" stroke="#f2e7d0" stroke-width="4.8" stroke-linejoin="round" opacity=".54"/><use href="#land-shapes" fill="#e3d7af" stroke="#766d56" stroke-width="1.8" stroke-linejoin="round"/><use href="#land-shapes" fill="#e3d7af"/>
 <use href="#land-miska" fill="#ddbc86"/>
 <use href="#land-donglan" fill="url(#donglan-lowlands)"/>

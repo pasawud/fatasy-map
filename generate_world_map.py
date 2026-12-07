@@ -24,7 +24,7 @@ PALETTES = {
         "shelf_2": "#3a6b88",
         "shelf_3": "#5b92ad",
         "graticule": "#36566e",
-        "trade_lane": "#b89652",
+        "sea_ink": "#a6c3c3",
         "coast_stroke": "#344449",
         "coast_inner": "#cbd2ac",
         "land_temperate": "#9d9d76",
@@ -55,7 +55,7 @@ PALETTES = {
         "shelf_2": "#b1d3d6",
         "shelf_3": "#d3e4d8",
         "graticule": "#7d99ab",
-        "trade_lane": "#6b4f32",
+        "sea_ink": "#e1e6d9",
         "coast_stroke": "#766d56",
         "coast_inner": "#f2e7d0",
         "land_temperate": "#e3d7af",
@@ -397,14 +397,12 @@ def build_svg(theme: str) -> str:
         out.append(f'<line x1="24" y1="{gy}" x2="{W - 24}" y2="{gy}"/>')
     out.append("</g>")
 
-    # Maritime Trade Lanes
-    out.append(f'<g fill="none" stroke="{pal["trade_lane"]}" stroke-width="1.3" stroke-dasharray="4,6" opacity="0.55">')
-    out.append('<path d="M 310 515 Q 375 495 465 445"/>')  # Narrow Sea: East Port -> Westharbor
-    out.append('<path d="M 310 615 Q 405 645 505 655"/>')  # Southern Narrow Sea
-    out.append('<path d="M 650 695 Q 785 735 905 715"/>')  # Medis Sea: Rosce -> Amard
-    out.append('<path d="M 1270 765 Q 1335 765 1385 745"/>')  # Miska-Iswa Strait
-    out.append('<path d="M 2165 650 Q 2225 655 2275 635"/>')  # Donglan -> Asahi
-    out.append("</g>")
+    # Engraved shelf lines follow the shoreline and sit behind the land fill.
+    out.append(f'<g fill="none" stroke="{pal["sea_ink"]}" stroke-linejoin="round">')
+    for width, opacity in ((57, .28), (45, .38), (29, .45)):
+        out.append(f'<use href="#land-shapes" stroke-width="{width}" opacity="{opacity}"/>')
+        out.append(f'<use href="#land-shapes" stroke="{pal["ocean_bg"][1]}" stroke-width="{width - 2}" opacity=".85"/>')
+    out.append('</g>')
 
     # Paint the shelves and shore first. The opaque land above them covers every
     # interior edge where two land shapes meet or overlap.
@@ -414,6 +412,8 @@ def build_svg(theme: str) -> str:
     ):
         out.append(f'<use href="#land-shapes" stroke="{color}" stroke-width="{width}" opacity="{opacity}"/>')
     out.append('</g>')
+    out.append(f'<use href="#land-shapes" fill="none" stroke="{pal["sea_ink"]}" '
+               'stroke-width="10.5" stroke-linejoin="round" opacity=".6"/>')
     out.append(
         f'<use href="#land-shapes" fill="none" stroke="{pal["coast_inner"]}" stroke-width="4.8" '
         'stroke-linejoin="round" opacity=".54"/>'

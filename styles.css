@@ -256,6 +256,27 @@ button:disabled { cursor: default; opacity: .46; }
 .hud-header, .drawer-header { justify-content: space-between; }
 .hud-hint, .editor-coords { color: var(--text-muted); font-size: 13px; }
 .measure-total { font-weight: 600; }
+.route-hud { width: min(386px, calc(100% - 38px)); border-top: 3px solid #926437; }
+.route-hud h2 { margin: 0; font: 700 17px/1.5 var(--font-serif); }
+.route-hud > label { display: block; margin-top: 10px; font-size: 12px; color: var(--text-muted); }
+#route-region { width: 100%; padding: 6px 8px; border: 1px solid var(--gold-border); border-radius: 4px; background: var(--bg-card); color: var(--text-main); }
+.route-key { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 11px; font-size: 12px; }
+.route-land { --route-ink: #9b441d; --route-dash: solid; }
+.route-water { --route-ink: #23766d; --route-dash: dashed; }
+.route-sea { --route-ink: #276c91; --route-dash: dotted; }
+.route-key > span::before { content: ''; display: inline-block; width: 15px; margin: 0 5px 3px 0; border-bottom: 2px var(--route-dash) var(--route-ink); }
+.route-list { margin-top: 10px; padding-top: 1px; border-top: 1px solid var(--gold-border); }
+.route-list details { border-bottom: 1px solid var(--gold-border); }
+.route-list summary { padding: 8px 6px 8px 9px; border-left: 3px var(--route-dash) var(--route-ink); cursor: pointer; font-size: 13px; font-weight: 600; }
+.route-list summary:hover, .route-list [open] summary { background: var(--bg-card); }
+.route-list summary small { display: block; padding-left: 14px; color: var(--route-ink); font-size: 12px; font-weight: 500; }
+.route-detail { padding: 2px 11px 10px; font-size: 12px; }
+.route-detail ul { padding-left: 16px; }
+.route-detail li { margin-block: 3px; }
+#btn-route-source { margin-top: 0; }
+@media (max-width: 830px) {
+  .route-hud { top: auto; bottom: var(--dock-clearance); max-height: min(320px, 38dvh); }
+}
 .measure-endpoints { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
 .measure-endpoints label { display: grid; gap: 4px; font-size: 13px; }
 .measure-endpoints select { width: 100%; padding: 5px; color: var(--text-main); background: var(--bg-card); border: 1px solid var(--gold-border); border-radius: 4px; font: inherit; }

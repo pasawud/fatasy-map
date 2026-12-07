@@ -1,6 +1,7 @@
-import { initAtlasExplorer } from './explorer.js?v=atlas-portraits-1';
+import { initAtlasExplorer } from './explorer.js?v=atlas-routes-1';
 import { initMapImage } from './map-image.js';
 import { atlasHash, parseAtlasHash, initDirectories } from './directories.js?v=atlas-portraits-1';
+import { initRoutes, routeDistanceLabel } from './routes.js?v=atlas-routes-1';
 
 (() => {
   'use strict';
@@ -19,14 +20,6 @@ import { atlasHash, parseAtlasHash, initDirectories } from './directories.js?v=a
     atlas: { asset: 'world_map_atlas.svg', label: 'ภูมิประเทศ', button: 'btn-style-atlas' },
     night: { asset: 'world_map_atlas.svg', label: 'กลางคืน', button: 'btn-night-mode' },
   };
-
-  // Cumulative journey distances in Westness Currency Feudal Law and Logistics.
-  const WESTNESS_NORTH_ROUTE_KM = new Map([
-    ['w-riverland', 0],
-    ['w-lumentia', 420],
-    ['w-wintergate', 420 + 1050],
-    ['w-blackfort', 420 + 1050 + 360],
-  ]);
 
   const state = {
     data: null,
@@ -50,6 +43,7 @@ import { atlasHash, parseAtlasHash, initDirectories } from './directories.js?v=a
     editorActive: false,
     pinOverrides: {},
     explorer: null,
+    routes: null,
     directory: null,
     section: 'map',
   };
@@ -460,7 +454,7 @@ import { atlasHash, parseAtlasHash, initDirectories } from './directories.js?v=a
       zoomControl: false,
     });
 
-    state.imageOverlay = L.imageOverlay('assets/world_map_parchment.svg', bounds).addTo(state.map);
+    state.imageOverlay = L.imageOverlay('assets/world_map_parchment.svg?v=atlas-routes-1', bounds).addTo(state.map);
     fitWorld();
 
     state.map.on('dragstart', () => {
@@ -510,7 +504,7 @@ import { atlasHash, parseAtlasHash, initDirectories } from './directories.js?v=a
 
   function setMapStyle(style) {
     const appearance = MAP_STYLES[style];
-    state.imageOverlay.setUrl(`assets/${appearance.asset}`);
+    state.imageOverlay.setUrl(`assets/${appearance.asset}?v=atlas-routes-1`);
     const map = document.getElementById('map');
     map.classList.toggle('terrain', style !== 'parchment');
     map.classList.toggle('night-filter', style === 'night');
@@ -563,11 +557,9 @@ import { atlasHash, parseAtlasHash, initDirectories } from './directories.js?v=a
     const from = document.getElementById('measure-from').value;
     const to = document.getElementById('measure-to').value;
     const namedPair = Boolean(from && to && from !== to);
-    const routeDistance = Math.abs(WESTNESS_NORTH_ROUTE_KM.get(to) - WESTNESS_NORTH_ROUTE_KM.get(from));
-    const showCanon = namedPair && Number.isFinite(routeDistance);
     const canon = document.getElementById('measure-canon');
-    canon.classList.toggle('hidden', !showCanon);
-    canon.textContent = showCanon ? `ระยะเดินทางสายเหนือ (Canon) ≈ ${routeDistance.toLocaleString('th-TH')} กม.` : '';
+    canon.textContent = routeDistanceLabel(state.data.routes ?? [], from, to);
+    canon.classList.toggle('hidden', !canon.textContent);
     document.getElementById('measure-same-place').classList.toggle('hidden', !from || from !== to);
     document.getElementById('measure-distance-label').textContent = namedPair ? 'ระยะเส้นตรงบนแผนที่' : 'ระยะตามจุดที่ปัก';
     document.getElementById('measure-km').textContent = km.toLocaleString('th-TH');
@@ -582,6 +574,8 @@ import { atlasHash, parseAtlasHash, initDirectories } from './directories.js?v=a
     state.measureLine = null;
     for (const dot of state.measureDots) state.map.removeLayer(dot);
     state.measureDots = [];
+
+    if (!state.measureActive) return;
 
     if (state.measurePoints.length > 1) {
       state.measureLine = L.polyline(state.measurePoints, {
@@ -652,6 +646,8 @@ import { atlasHash, parseAtlasHash, initDirectories } from './directories.js?v=a
     document.getElementById('measure-hud').classList.toggle('hidden', !state.measureActive);
     document.getElementById('map').style.cursor = state.measureActive ? 'crosshair' : '';
     if (state.measureActive && state.editorActive) toggleEditor(false);
+    if (state.measureActive) state.routes?.close();
+    redrawMeasure();
   }
 
   function toggleEditor(forceState) {
@@ -660,6 +656,7 @@ import { atlasHash, parseAtlasHash, initDirectories } from './directories.js?v=a
     document.getElementById('btn-edit-pins').setAttribute('aria-pressed', String(state.editorActive));
     document.getElementById('editor-hud').classList.toggle('hidden', !state.editorActive);
     if (state.editorActive && state.measureActive) toggleMeasure(false);
+    if (state.editorActive) state.routes?.close();
     refreshPinsVisibility();
   }
 
@@ -933,7 +930,7 @@ import { atlasHash, parseAtlasHash, initDirectories } from './directories.js?v=a
       document.getElementById('directory-count').textContent = 'กำลังโหลดข้อมูล…';
     }
     loadStoredOverrides();
-    const res = await fetch('data/atlas-data.json?v=atlas-city-distance-1');
+    const res = await fetch('data/atlas-data.json?v=atlas-routes-1');
     if (!res.ok) throw new Error(`Atlas data: ${res.status}`);
     state.data = await res.json();
     document.getElementById('atlas-stats').textContent =
@@ -948,6 +945,14 @@ import { atlasHash, parseAtlasHash, initDirectories } from './directories.js?v=a
       const { x, y } = getPinCoords(pin);
       return toLatLng(x, y);
     };
+    state.routes = initRoutes({
+      map: state.map, routes: state.data.routes ?? [], pins: state.data.pins, locatePin, openLore, escapeHtml,
+      onOpen: () => {
+        closeLore();
+        if (state.measureActive) toggleMeasure(false);
+        if (state.editorActive) toggleEditor(false);
+      },
+    });
     state.explorer = initAtlasExplorer({
       data: state.data,
       map: state.map,

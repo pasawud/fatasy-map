@@ -88,6 +88,80 @@ MAJOR_CAPITAL_IDS = {
     "jinglong",
 }
 
+ROUTE_ARTICLES = (
+    "ระบบเส้นทาง ถนน และการค้าโลก World Roads Trade Routes and Distance System",
+    "โครงข่ายถนนหลวงและระยะทางระหว่างเมืองทวีปเวสเนส Westness Trunk Roads and City Distances",
+)
+ROUTE_REGIONS = {
+    "3.2": "graceland", "3.3": "miska", "3.4": "iswa", "3.5": "nornis", "3.6": "donglan",
+}
+
+
+def route_text(value: str, lore: dict, link_index: dict) -> str:
+    def link_label(match: re.Match) -> str:
+        target, separator, label = match[1].replace("\\|", "|").partition("|")
+        if separator:
+            return label.strip()
+        entry = lore.get(link_index.get(target.lower(), {}).get("loreId"))
+        return entry["titleTh"] if entry else target.strip()
+
+    value = re.sub(r"\[\[([^\]]+)\]\]", link_label, value)
+    value = re.sub(r"<br\s*/?>", " · ", value).replace("`", "").replace("*", "")
+    return re.sub(r"\s+", " ", value).strip()
+
+
+def build_routes(lore: dict, link_index: dict) -> list[dict]:
+    routes = []
+    for index, stem in enumerate(ROUTE_ARTICLES):
+        article = next((entry for entry in lore.values() if entry["stem"] == stem), None)
+        if not article or article["canonStatus"] != "canon":
+            continue
+        region = None
+        for line in article["bodyMarkdown"].splitlines():
+            if re.match(r"^#{2,3} ", line):
+                section = line.split()[1].rstrip(".")
+                if index == 1:
+                    region = "westness" if section in {"3.1", "3.2"} else None
+                else:
+                    region = "trade" if section == "4" else ROUTE_REGIONS.get(section)
+            if not region or not line.startswith("| **"):
+                continue
+            cells = split_markdown_table_row(line)
+            trade = region == "trade"
+            endpoints = cells[1] if trade else cells[0]
+            if "↔" not in endpoints or len(cells) < 5:
+                continue
+            sides = []
+            for side in endpoints.split("↔", 1):
+                sides.append([
+                    link_index.get(target.lower(), {}).get("pinId")
+                    for target in extract_wikilinks(side)
+                ])
+            distance = cells[2] if trade or region != "westness" else cells[1]
+            travel_type = "sea" if trade or cells[1].startswith("เดินเรือ") else "land"
+            if trade and "คาราวาน" in cells[0]:
+                travel_type = "land"
+            if {pin for side in sides for pin in side} == {"w-riverland", "w-lumentia"}:
+                travel_type = "water"
+            if trade:
+                details = cells[3:]
+            elif region == "westness":
+                details = [f"{label} {cell}" for label, cell in zip(("ม้าผลัด", "เดินเท้า / ทหารราบ", "เกวียน", "เรือ / เรเวน"), cells[2:]) if not cell.startswith("—")]
+            else:
+                details = [cells[1], *cells[3:]]
+            routes.append({
+                "region": region,
+                "type": travel_type,
+                "title": route_text(cells[0], lore, link_index),
+                "description": route_text(endpoints, lore, link_index) if trade else "",
+                "distance": route_text(distance.split("→", 1)[-1], lore, link_index),
+                "details": [route_text(cell, lore, link_index) for cell in details],
+                "source": article["id"],
+                "from": sorted({pin for pin in sides[0] if pin}),
+                "to": sorted({pin for pin in sides[1] if pin}),
+            })
+    return routes
+
 
 def slugify_id(text: str) -> str:
     cleaned = re.sub(r"[^\w\u0E00-\u0E7F-]+", "-", text.strip().lower())
@@ -573,6 +647,7 @@ def main() -> None:
         },
         "continents": CONTINENT_PRESETS,
         "pins": pins,
+        "routes": build_routes(lore_by_id, link_index),
         "lore": lore_by_id,
         "linkIndex": link_index,
     }
