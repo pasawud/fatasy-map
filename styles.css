@@ -923,6 +923,19 @@ body:has(#map-view.offstage) .lore-drawer { bottom: 14px; }
 .tree-roster > div { display: flex; align-items: center; gap: 6px; padding: 6px; border: 1px solid var(--gold-border); border-radius: 5px; }
 .tree-roster .tree-portrait { width: 29px; height: 29px; }
 
+.base-family-actions { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.base-family-actions nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.base-family-actions [aria-current="page"] { color: var(--paper); background: var(--gold-soft); border-color: var(--gold-soft); }
+.house-tree-index summary { font: 700 15px var(--font-serif); cursor: pointer; margin-bottom: 5px; }
+.base-family-scroll { max-height: min(65dvh, 760px); overflow: auto; background: var(--bg-panel); border: 1px solid var(--gold-border); border-radius: 8px; }
+.base-family-table { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 770px; text-align: left; font-size: 13px; }
+.base-family-table th, .base-family-table td { padding: 9px 12px; min-width: 113px; vertical-align: top; border-bottom: 1px solid var(--gold-border); }
+.base-family-table thead th { position: sticky; top: 0; z-index: 2; background: var(--bg-card); }
+.base-family-table tbody th { position: sticky; left: 0; background: var(--bg-panel); min-width: 145px; z-index: 1; }
+.base-family-table thead th:first-child { left: 0; z-index: 3; }
+.base-family-table tbody tr:nth-child(even) { background: var(--paper); }
+.base-family-table tbody tr:last-child > * { border-bottom: 0; }
+
 @media (max-width: 620px) {
   .character-row { grid-template-columns: 44px minmax(0, 1fr); }
   .character-initial { width: 41px; height: 53px; }

@@ -1,6 +1,6 @@
 import { initAtlasExplorer } from './explorer.js?v=atlas-routes-1';
 import { initMapImage } from './map-image.js';
-import { atlasHash, parseAtlasHash, initDirectories } from './directories.js?v=atlas-portraits-1';
+import { atlasHash, parseAtlasHash, initDirectories } from './directories.js?v=atlas-family-base-1';
 import { initRoutes, routeDistanceLabel } from './routes.js?v=atlas-routes-1';
 
 (() => {
@@ -930,6 +930,8 @@ import { initRoutes, routeDistanceLabel } from './routes.js?v=atlas-routes-1';
       document.getElementById('directory-count').textContent = 'กำลังโหลดข้อมูล…';
     }
     loadStoredOverrides();
+    const familyRequest = fetch('data/character-family-tree.json?v=atlas-family-base-1')
+      .then(response => response.ok ? response.json() : []).catch(() => []);
     const res = await fetch('data/atlas-data.json?v=atlas-routes-1');
     if (!res.ok) throw new Error(`Atlas data: ${res.status}`);
     state.data = await res.json();
@@ -962,7 +964,7 @@ import { initRoutes, routeDistanceLabel } from './routes.js?v=atlas-routes-1';
       escapeHtml,
       badge: canonBadgeHtml,
     });
-    state.directory = initDirectories({ data: state.data, escapeHtml, badge: canonBadgeHtml });
+    state.directory = initDirectories({ data: state.data, familyPeople: await familyRequest, escapeHtml, badge: canonBadgeHtml });
     initMapImage(world => {
       const { width, height } = state.data.meta;
       const mapElement = state.map.getContainer();
@@ -1006,6 +1008,7 @@ import { initRoutes, routeDistanceLabel } from './routes.js?v=atlas-routes-1';
         house: params.get('house') || '',
         era: params.get('era') || '',
         image: params.get('image') || '',
+        view: params.get('view') || '',
       });
       document.getElementById('atlas-pages').removeAttribute('aria-busy');
       if (changed && section === 'map') state.map.invalidateSize({ pan: false });

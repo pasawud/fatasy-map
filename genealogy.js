@@ -4,7 +4,9 @@ export const houseSlug = entry => (entry.titleEn || entry.id).toLowerCase()
 export const familyHref = (house, era = '') =>
   `#section=genealogy&house=${encodeURIComponent(houseSlug(house))}${era ? `&era=${encodeURIComponent(era)}` : ''}`;
 
-const RELATION_NAMES = { parents: 'บิดา / มารดา', children: 'บุตร', partners: 'คู่สมรส', kin: 'เครือญาติ' };
+const RELATION_NAMES = { parents: 'บิดา / มารดา', father: 'พ่อ', mother: 'แม่', children: 'บุตร', partners: 'คู่สมรส',
+  siblings: 'พี่น้อง', half_siblings: 'พี่น้องต่างพ่อหรือแม่', other_relatives: 'ญาติและความสัมพันธ์อื่น', kin: 'เครือญาติ' };
+const PARENT_ROLES = new Set(['parents', 'father', 'mother']);
 const NODE_WIDTH = 156;
 const NODE_HEIGHT = 126;
 const COLUMN_GAP = 24;
@@ -25,8 +27,8 @@ export function makeFamilyTree(roots, relations) {
       statements.push({ entry, kind, targets: relevant });
       for (const target of relevant) {
         people.set(target.id, target);
-        if (kind === 'kin') continue;
-        const edge = kind === 'parents' ? [target.id, entry.id] : [entry.id, target.id];
+        if (!PARENT_ROLES.has(kind) && kind !== 'children' && kind !== 'partners') continue;
+        const edge = PARENT_ROLES.has(kind) ? [target.id, entry.id] : [entry.id, target.id];
         if (kind === 'partners') edge.sort();
         const type = kind === 'partners' ? 'partners' : 'descent';
         connections.set(JSON.stringify([type, ...edge]), { from: edge[0], to: edge[1], type });

@@ -1,0 +1,53 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.hasProperty("family_houses")
+    - '!file.hasTag("template")'
+    - or:
+        - file.inFolder("ตัวละคร")
+        - file.inFolder("นิยาย/02 - ตัวละคร")
+properties:
+  file.name:
+    displayName: ตัวละคร
+  note.family_father:
+    displayName: พ่อ
+  note.family_mother:
+    displayName: แม่
+  note.family_spouses:
+    displayName: คู่สมรส
+  note.family_children:
+    displayName: ลูก
+  note.family_siblings:
+    displayName: พี่น้อง
+  note.family_half_siblings:
+    displayName: พี่น้องต่างพ่อหรือแม่
+  note.family_other_relatives:
+    displayName: ญาติและความสัมพันธ์อื่น
+  note.family_houses:
+    displayName: ตระกูลที่เกี่ยวข้อง
+views:
+  - type: table
+    name: พ่อแม่ คู่สมรส และลูก
+    order:
+      - file.name
+      - family_father
+      - family_mother
+      - family_spouses
+      - family_children
+      - family_houses
+    sort:
+      - property: family_children
+        direction: DESC
+      - property: family_mother
+        direction: ASC
+  - type: table
+    name: พี่น้องและญาติ
+    order:
+      - file.name
+      - family_siblings
+      - family_half_siblings
+      - family_other_relatives
+      - family_houses
+    sort:
+      - property: file.name
+        direction: ASC

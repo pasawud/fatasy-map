@@ -1,0 +1,6072 @@
+[
+  {
+    "stem": "คอร์วาส ผู้ดื่มโลหิตมังกรคนแรก Korvas the First Blood-Drinker",
+    "titleTh": "คอร์วาส ผู้ดื่มโลหิตมังกรคนแรก",
+    "titleEn": "Korvas the First Blood-Drinker",
+    "era": "ยุคราชันย์มังกร",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
+    "stem": "ฟลอริสซา Florissa",
+    "titleTh": "ฟลอริสซา",
+    "titleEn": "Florissa",
+    "era": "ยุคราชันย์มังกร",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
+    "stem": "มหาปุโรหิตกราคุส High Clergyman Grakus",
+    "titleTh": "มหาปุโรหิตกราคุส",
+    "titleEn": "High Clergyman Grakus",
+    "era": "ยุคราชันย์มังกร",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
+    "stem": "มังกรคลั่งเบล Bayle the Dread",
+    "titleTh": "มังกรคลั่งเบล",
+    "titleEn": "Bayle the Dread",
+    "era": "ยุคราชันย์มังกร",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
+    "stem": "ราชามังกรวาลคารักซ์ Dragon King Valkarax",
+    "titleTh": "ราชามังกรวาลคารักซ์",
+    "titleEn": "Dragon King Valkarax",
+    "era": "ยุคราชันย์มังกร",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
+    "stem": "อาชูร์ สุรวาล Ashur Suraval",
+    "titleTh": "อาชูร์ สุรวาล",
+    "titleEn": "Ashur Suraval",
+    "era": "ยุคราชันย์มังกร",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [
+        {
+          "target": "เรวา สุรวาล Reva Suraval",
+          "label": "ทายาทสายตรง เรวา"
+        },
+        {
+          "target": "สุริยันต์ สุรวาล Suriyan Suraval",
+          "label": "ทายาท สุริยันต์"
+        },
+        {
+          "target": "คาเลน สุรวาล Kaelen Suraval",
+          "label": "ทายาทสายตรง คาเลน"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ตระกูลผู้ปกครองตระกูลแรกแห่งเวสเนส First Ruling Clan of Westness",
+          "label": "ตระกูลสุรวาล"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "เรวา สุรวาล Reva Suraval",
+    "titleTh": "เรวา สุรวาล",
+    "titleEn": "Reva Suraval",
+    "era": "ยุคราชันย์มังกร",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [
+        {
+          "target": "อาชูร์ สุรวาล Ashur Suraval",
+          "label": "ปฐมบรรพชน อาชูร์"
+        },
+        {
+          "target": "พระแม่สุรวาล ปทุมขาว Lady Suraval the First",
+          "label": "ทายาท พระแม่สุรวาล"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ตระกูลผู้ปกครองตระกูลแรกแห่งเวสเนส First Ruling Clan of Westness",
+          "label": "ตระกูลสุรวาล"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "เอรัก ทัล Erak Thal",
+    "titleTh": "เอรัก ทัล",
+    "titleEn": "Erak Thal",
+    "era": "ยุคราชันย์มังกร",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
+    "stem": "บรัมการ์ สถาปนิกแห่งสภาแรก Bramgar Architect of the First Concord",
+    "titleTh": "บรัมการ์ สถาปนิกแห่งสภาแรก",
+    "titleEn": "Bramgar Architect of the First Concord",
+    "era": "ยุคผู้วิเศษทั้ง 5",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
+    "stem": "กษัตริย์ออลดริก แวลเด้น ที่ 1 King Aldric I Valden",
+    "titleTh": "กษัตริย์ออลดริก แวลเด้น ที่ 1",
+    "titleEn": "King Aldric I Valden",
+    "era": "ยุคผู้วิเศษทั้ง 5",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ขุนพลวาลเด้น General Valden",
+          "label": "ขุนพลวาลเด้น"
+        }
+      ],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [
+        {
+          "target": "กษัตริย์เอ็ดมุนด์ แวลเด้น ที่ 4 King Edmund IV Valden",
+          "label": "ทายาทสายตรง เอ็ดมุนด์ที่ 4"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ราชวงศ์แวลเด้น House Valden",
+          "label": "แวลเด้น"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "ขุนพลวาลเด้น General Valden",
+    "titleTh": "ขุนพลวาลเด้น",
+    "titleEn": "General Valden",
+    "era": "ยุคผู้วิเศษทั้ง 5",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [
+        {
+          "target": "กษัตริย์ออลดริก แวลเด้น ที่ 1 King Aldric I Valden",
+          "label": "ออลดริกที่ 1"
+        }
+      ],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [
+        {
+          "target": "พระแม่สุรวาล ปทุมขาว Lady Suraval the First",
+          "label": "นายเหนือหัว/ต้นเค้า สุรวาล"
+        },
+        {
+          "target": "กษัตริย์เอ็ดมุนด์ แวลเด้น ที่ 4 King Edmund IV Valden",
+          "label": "ทายาทสายตรง เอ็ดมุนด์ที่ 4"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ราชวงศ์แวลเด้น House Valden",
+          "label": "แวลเด้น"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "จอมทัพลูคาริอุส Marshal Lucarius",
+    "titleTh": "จอมทัพลูคาริอุส",
+    "titleEn": "Marshal Lucarius",
+    "era": "ยุคผู้วิเศษทั้ง 5",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [
+        {
+          "target": "ลูเซีย Lucia",
+          "label": "ผู้สืบทอดนามจักรวรรดิ ลูเซีย"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ราชวงศ์ลูคาเรีย House Lucaria",
+          "label": "ลูคาเรีย"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "บัณฑิตหลินจง Scholar Lin Zhong",
+    "titleTh": "บัณฑิตหลินจง",
+    "titleEn": "Scholar Lin Zhong",
+    "era": "ยุคผู้วิเศษทั้ง 5",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [
+        {
+          "target": "บรัมการ์ สถาปนิกแห่งสภาแรก Bramgar Architect of the First Concord",
+          "label": "สหายร่วมอุดมการณ์ บรัมการ์"
+        }
+      ],
+      "houses": []
+    }
+  },
+  {
+    "stem": "ผู้อาวุโสพฤกษา อีเลียส Elder Treefolk Elias",
+    "titleTh": "ผู้อาวุโสพฤกษา อีเลียส",
+    "titleEn": "Elder Treefolk Elias",
+    "era": "ยุคผู้วิเศษทั้ง 5",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
+    "stem": "มาเทลา Matela",
+    "titleTh": "มาเทลา",
+    "titleEn": "Matela",
+    "era": "ยุคผู้วิเศษทั้ง 5",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [
+        {
+          "target": "อาคาเชียสแห่งหอศิลา Acacius of the Stone-Spire",
+          "label": "อดีตอาจารย์ อาคาเชียส"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ชนเผ่ามาเทล The Martel Tribe",
+          "label": "ชนเผ่ามาเทล"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "สุริยันต์ สุรวาล Suriyan Suraval",
+    "titleTh": "สุริยันต์ สุรวาล",
+    "titleEn": "Suriyan Suraval",
+    "era": "ยุคผู้วิเศษทั้ง 5",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [
+        {
+          "target": "พระแม่สุรวาล ปทุมขาว Lady Suraval the First",
+          "label": "บรรพชน พระแม่สุรวาล"
+        },
+        {
+          "target": "อาชูร์ สุรวาล Ashur Suraval",
+          "label": "ปฐมบรรพชน อาชูร์"
+        },
+        {
+          "target": "วาเรน สุรวาล Varen Suraval",
+          "label": "ทายาทสายตรง วาเรน"
+        },
+        {
+          "target": "คาเลน สุรวาล Kaelen Suraval",
+          "label": "ทายาทสายตรง คาเลน"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ตระกูลผู้ปกครองตระกูลแรกแห่งเวสเนส First Ruling Clan of Westness",
+          "label": "ตระกูลสุรวาล"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "อันลัลและเซเรน Anlal and Seren",
+    "titleTh": "อันลัลและเซเรน",
+    "titleEn": "Anlal and Seren",
+    "era": "ยุคผู้วิเศษทั้ง 5",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [
+        {
+          "target": "อาคาเชียสแห่งหอศิลา Acacius of the Stone-Spire",
+          "label": "อดีตอาจารย์ อาคาเชียส"
+        }
+      ],
+      "houses": []
+    }
+  },
+  {
+    "stem": "ฮาลิกแห่งเหมืองลึก Halik of the Deep-Forge",
+    "titleTh": "ฮาลิกแห่งเหมืองลึก",
+    "titleEn": "Halik of the Deep-Forge",
+    "era": "ยุคผู้วิเศษทั้ง 5",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [
+        {
+          "target": "เวสเปอร์ ผู้เดินข้ามเถ้าถ่าน Vesper the Ash-Walker",
+          "label": "อดีตสหาย เวสเปอร์"
+        }
+      ],
+      "houses": []
+    }
+  },
+  {
+    "stem": "เสี่ยวหลิน Xiao Lin",
+    "titleTh": "เสี่ยวหลิน",
+    "titleEn": "Xiao Lin",
+    "era": "ยุคผู้วิเศษทั้ง 5",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [
+        {
+          "target": "พระแม่สุรวาล ปทุมขาว Lady Suraval the First",
+          "label": "อาจารย์ พระแม่สุรวาล"
+        }
+      ],
+      "houses": []
+    }
+  },
+  {
+    "stem": "โครเวนและลิเลีย Crowen and Lilia",
+    "titleTh": "โครเวนและลิเลีย",
+    "titleEn": "Crowen and Lilia",
+    "era": "ยุคผู้วิเศษทั้ง 5",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [
+        {
+          "target": "อาคาเชียสแห่งหอศิลา Acacius of the Stone-Spire",
+          "label": "นายเหนือหัว อาคาเชียส"
+        }
+      ],
+      "houses": []
+    }
+  },
+  {
+    "stem": "พระแม่สุรวาล ปทุมขาว Lady Suraval the First",
+    "titleTh": "พระแม่สุรวาล ปทุมขาว",
+    "titleEn": "Lady Suraval the First",
+    "era": "ยุคผู้วิเศษทั้ง 5",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [
+        {
+          "target": "เรวา สุรวาล Reva Suraval",
+          "label": "บรรพชน เรวา"
+        },
+        {
+          "target": "สุริยันต์ สุรวาล Suriyan Suraval",
+          "label": "ทายาทสายตรง สุริยันต์"
+        },
+        {
+          "target": "ขุนพลวาลเด้น General Valden",
+          "label": "อดีตขุนพลคู่ใจ วาลเด้น"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ตระกูลผู้ปกครองตระกูลแรกแห่งเวสเนส First Ruling Clan of Westness",
+          "label": "ตระกูลสุรวาล"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "ออเรเลียแห่งวิมานนิรันดร์ Aurelia of the Eternal Garden",
+    "titleTh": "ออเรเลียแห่งวิมานนิรันดร์",
+    "titleEn": "Aurelia of the Eternal Garden",
+    "era": "ยุคผู้วิเศษทั้ง 5",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
+    "stem": "อาคาเชียสแห่งหอศิลา Acacius of the Stone-Spire",
+    "titleTh": "อาคาเชียสแห่งหอศิลา",
+    "titleEn": "Acacius of the Stone-Spire",
+    "era": "ยุคผู้วิเศษทั้ง 5",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
+    "stem": "เวสเปอร์ ผู้เดินข้ามเถ้าถ่าน Vesper the Ash-Walker",
+    "titleTh": "เวสเปอร์ ผู้เดินข้ามเถ้าถ่าน",
+    "titleEn": "Vesper the Ash-Walker",
+    "era": "ยุคผู้วิเศษทั้ง 5",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
+    "stem": "คาริคและซาอิด โอรสโอเมน Kariq and Zaid the Omen Princes",
+    "titleTh": "คาริคและซาอิด — โอรสโอเมน",
+    "titleEn": "Kariq and Zaid — The Omen Princes",
+    "era": "ยุคสามอารยธรรมและบัญญัติศักดิ์สิทธิ์",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "เจ้าชายแห่งทะเลทราย Divine Lord of Miska",
+          "label": "ซาฮีร์ อัล-มาร์ซุค"
+        }
+      ],
+      "mother": [
+        {
+          "target": "อีลูเมีย Illumia",
+          "label": "อีลูเมีย"
+        }
+      ],
+      "spouses": [],
+      "children": [],
+      "siblings": [
+        {
+          "target": "เทริส อัล-มาร์ซุค ทายาทแห่งแสง Theris al-Marzuq Heir of Lumentia",
+          "label": "เทริส"
+        }
+      ],
+      "half_siblings": [
+        {
+          "target": "ไซรัสและไลอาห์ ฝาแฝดต้องคำสาป Cyrus and Lyah the Cursed Twins",
+          "label": "ไซรัสและไลอาห์"
+        },
+        {
+          "target": "ลูเซีย Lucia",
+          "label": "ลูเซีย"
+        },
+        {
+          "target": "เซเลน่า ลูคาเรีย Selena Lucaria",
+          "label": "เซเลน่า"
+        },
+        {
+          "target": "ลูคัส ลูคาเรีย Lucas Lucaria",
+          "label": "ลูคัส"
+        },
+        {
+          "target": "ไอลีน ลูคาเรีย Aileen Lucaria",
+          "label": "ไอลีน"
+        }
+      ],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ชนเผ่ามาเทล The Martel Tribe",
+          "label": "ชนเผ่ามาเทล"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "มัลโคร์ ผู้เฝ้าสุสานหิมะ Malcor Warden of the Frost-Crypt",
+    "titleTh": "มัลโคร์ ผู้เฝ้าสุสานหิมะ",
+    "titleEn": "Malcor, Warden of the Frost-Crypt",
+    "era": "ยุคสามอารยธรรมและบัญญัติศักดิ์สิทธิ์",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
+    "stem": "เจ้าหญิงแห่งดวงจันทร์เต็มดวง ราชินีลูนาเรีย Princess Lunaria of the Full Moon",
+    "titleTh": "เจ้าหญิงแห่งดวงจันทร์เต็มดวง ราชินีลูนาเรีย",
+    "titleEn": "Princess Lunaria of the Full Moon",
+    "era": "ยุคสามอารยธรรมและบัญญัติศักดิ์สิทธิ์",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [
+        {
+          "target": "ลูเซีย Lucia",
+          "label": "ลูเซีย"
+        },
+        {
+          "target": "เซเลน่า ลูคาเรีย Selena Lucaria",
+          "label": "เซเลน่า"
+        },
+        {
+          "target": "ลูคัส ลูคาเรีย Lucas Lucaria",
+          "label": "ลูคัส"
+        },
+        {
+          "target": "ไอลีน ลูคาเรีย Aileen Lucaria",
+          "label": "ไอลีน"
+        }
+      ],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [
+        {
+          "target": "เจ้าชายแห่งทะเลทราย Divine Lord of Miska",
+          "label": "คู่สัมพันธ์และบิดาของทายาท ซาฮีร์ อัล-มาร์ซุค"
+        }
+      ],
+      "houses": [
+        {
+          "target": "อารยธรรมแห่งดวงจันทร์ Lunar Civilization",
+          "label": "อารยธรรมแห่งดวงจันทร์"
+        },
+        {
+          "target": "ราชวงศ์ลูคาเรีย House Lucaria",
+          "label": "ลูคาเรีย"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "เซราฟิเอล แห่งโล่แสงอรุณ Seraphiel of the Dawn-Shield",
+    "titleTh": "เซราฟิเอล แห่งโล่แสงอรุณ",
+    "titleEn": "Seraphiel of the Dawn-Shield",
+    "era": "ยุคสามอารยธรรมและบัญญัติศักดิ์สิทธิ์",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
+    "stem": "เทริส อัล-มาร์ซุค ทายาทแห่งแสง Theris al-Marzuq Heir of Lumentia",
+    "titleTh": "เทริส อัล-มาร์ซุค — ทายาทแห่งแสง",
+    "titleEn": "Theris al-Marzuq — Heir of Lumentia",
+    "era": "ยุคสามอารยธรรมและบัญญัติศักดิ์สิทธิ์",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "เจ้าชายแห่งทะเลทราย Divine Lord of Miska",
+          "label": "ซาฮีร์ อัล-มาร์ซุค"
+        }
+      ],
+      "mother": [
+        {
+          "target": "อีลูเมีย Illumia",
+          "label": "อีลูเมีย"
+        }
+      ],
+      "spouses": [],
+      "children": [],
+      "siblings": [
+        {
+          "target": "คาริคและซาอิด โอรสโอเมน Kariq and Zaid the Omen Princes",
+          "label": "คาริคและซาอิด"
+        }
+      ],
+      "half_siblings": [
+        {
+          "target": "ไซรัสและไลอาห์ ฝาแฝดต้องคำสาป Cyrus and Lyah the Cursed Twins",
+          "label": "ไซรัสและไลอาห์"
+        },
+        {
+          "target": "ลูเซีย Lucia",
+          "label": "ลูเซีย"
+        },
+        {
+          "target": "เซเลน่า ลูคาเรีย Selena Lucaria",
+          "label": "เซเลน่า"
+        },
+        {
+          "target": "ลูคัส ลูคาเรีย Lucas Lucaria",
+          "label": "ลูคัส"
+        },
+        {
+          "target": "ไอลีน ลูคาเรีย Aileen Lucaria",
+          "label": "ไอลีน"
+        }
+      ],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ชนเผ่ามาเทล The Martel Tribe",
+          "label": "ชนเผ่ามาเทล"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "เสวียนหมิง จักรพรรดิกระบี่เมฆา Xuanming of the Cloud-Edge",
+    "titleTh": "เสวียนหมิง จักรพรรดิกระบี่เมฆา",
+    "titleEn": "Xuanming of the Cloud-Edge",
+    "era": "ยุคสามอารยธรรมและบัญญัติศักดิ์สิทธิ์",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
+    "stem": "แม่ทัพกิเดียน แห่งหอกแสง Commander Gideon of the Sun-Spear",
+    "titleTh": "แม่ทัพกิเดียน แห่งหอกแสง",
+    "titleEn": "Commander Gideon of the Sun-Spear",
+    "era": "ยุคสามอารยธรรมและบัญญัติศักดิ์สิทธิ์",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [
+        {
+          "target": "ไซรัสและไลอาห์ ฝาแฝดต้องคำสาป Cyrus and Lyah the Cursed Twins",
+          "label": "ไซรัสและไลอาห์"
+        }
+      ],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [
+        {
+          "target": "อีลูเมีย Illumia",
+          "label": "คู่สัมพันธ์ลับ อีลูเมีย"
+        }
+      ],
+      "houses": []
+    }
+  },
+  {
+    "stem": "ซอลทาร์ จอมมารแห่งขุมนรกที่สี่ Zoltar Sovereign of the Fourth Pit",
+    "titleTh": "ซอลทาร์ จอมมารแห่งขุมนรกที่สี่",
+    "titleEn": "Zoltar, Sovereign of the Fourth Pit",
+    "era": "ยุคจันทรศักราชตอนต้น",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
+    "stem": "ลูคัส ลูคาเรีย Lucas Lucaria",
+    "titleTh": "ลูคัส ลูคาเรีย",
+    "titleEn": "Lucas Lucaria",
+    "era": "ยุคจันทรศักราชตอนต้น",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "เจ้าชายแห่งทะเลทราย Divine Lord of Miska",
+          "label": "ซาฮีร์ อัล-มาร์ซุค"
+        }
+      ],
+      "mother": [
+        {
+          "target": "เจ้าหญิงแห่งดวงจันทร์เต็มดวง ราชินีลูนาเรีย Princess Lunaria of the Full Moon",
+          "label": "ราชินีลูนาเรีย"
+        }
+      ],
+      "spouses": [],
+      "children": [],
+      "siblings": [
+        {
+          "target": "ลูเซีย Lucia",
+          "label": "ลูเซีย"
+        },
+        {
+          "target": "เซเลน่า ลูคาเรีย Selena Lucaria",
+          "label": "เซเลน่า"
+        },
+        {
+          "target": "ไอลีน ลูคาเรีย Aileen Lucaria",
+          "label": "ไอลีน"
+        }
+      ],
+      "half_siblings": [
+        {
+          "target": "คาริคและซาอิด โอรสโอเมน Kariq and Zaid the Omen Princes",
+          "label": "คาริคและซาอิด"
+        },
+        {
+          "target": "เทริส อัล-มาร์ซุค ทายาทแห่งแสง Theris al-Marzuq Heir of Lumentia",
+          "label": "เทริส"
+        }
+      ],
+      "other_relatives": [
+        {
+          "target": "จักรพรรดิออร์เรน ลูคาเรีย ที่ 4 Emperor Orren IV Lucaria",
+          "label": "ทายาทสายลูคาเรีย ออร์เรนที่ 4"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ราชวงศ์ลูคาเรีย House Lucaria",
+          "label": "ลูคาเรีย"
+        },
+        {
+          "target": "อารยธรรมแห่งดวงจันทร์ Lunar Civilization",
+          "label": "อารยธรรมแห่งดวงจันทร์"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "ลูเซีย Lucia",
+    "titleTh": "ลูเซีย",
+    "titleEn": "Lucia",
+    "era": "ยุคจันทรศักราชตอนต้น",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "เจ้าชายแห่งทะเลทราย Divine Lord of Miska",
+          "label": "ซาฮีร์ อัล-มาร์ซุค"
+        }
+      ],
+      "mother": [
+        {
+          "target": "เจ้าหญิงแห่งดวงจันทร์เต็มดวง ราชินีลูนาเรีย Princess Lunaria of the Full Moon",
+          "label": "ราชินีลูนาเรีย"
+        }
+      ],
+      "spouses": [],
+      "children": [],
+      "siblings": [
+        {
+          "target": "เซเลน่า ลูคาเรีย Selena Lucaria",
+          "label": "เซเลน่า"
+        },
+        {
+          "target": "ลูคัส ลูคาเรีย Lucas Lucaria",
+          "label": "ลูคัส"
+        },
+        {
+          "target": "ไอลีน ลูคาเรีย Aileen Lucaria",
+          "label": "ไอลีน"
+        }
+      ],
+      "half_siblings": [
+        {
+          "target": "คาริคและซาอิด โอรสโอเมน Kariq and Zaid the Omen Princes",
+          "label": "คาริคและซาอิด"
+        },
+        {
+          "target": "เทริส อัล-มาร์ซุค ทายาทแห่งแสง Theris al-Marzuq Heir of Lumentia",
+          "label": "เทริส"
+        }
+      ],
+      "other_relatives": [
+        {
+          "target": "จักรพรรดิออร์เรน ลูคาเรีย ที่ 4 Emperor Orren IV Lucaria",
+          "label": "ทายาทสายลูคาเรีย ออร์เรนที่ 4"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ราชวงศ์ลูคาเรีย House Lucaria",
+          "label": "ลูคาเรีย"
+        },
+        {
+          "target": "อารยธรรมแห่งดวงจันทร์ Lunar Civilization",
+          "label": "อารยธรรมแห่งดวงจันทร์"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "อาร์คเมจเวสทาเรีย แห่งหอคอยทมิฬ Archmage Vestaria of the Obsidian Spire",
+    "titleTh": "อาร์คเมจเวสทาเรีย แห่งหอคอยทมิฬ",
+    "titleEn": "Archmage Vestaria of the Obsidian Spire",
+    "era": "ยุคจันทรศักราชตอนต้น",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
+    "stem": "เซเลน่า ลูคาเรีย Selena Lucaria",
+    "titleTh": "เซเลน่า ลูคาเรีย",
+    "titleEn": "Selena Lucaria",
+    "era": "ยุคจันทรศักราชตอนต้น",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "เจ้าชายแห่งทะเลทราย Divine Lord of Miska",
+          "label": "ซาฮีร์ อัล-มาร์ซุค"
+        }
+      ],
+      "mother": [
+        {
+          "target": "เจ้าหญิงแห่งดวงจันทร์เต็มดวง ราชินีลูนาเรีย Princess Lunaria of the Full Moon",
+          "label": "ราชินีลูนาเรีย"
+        }
+      ],
+      "spouses": [],
+      "children": [],
+      "siblings": [
+        {
+          "target": "ลูเซีย Lucia",
+          "label": "ลูเซีย"
+        },
+        {
+          "target": "ลูคัส ลูคาเรีย Lucas Lucaria",
+          "label": "ลูคัส"
+        },
+        {
+          "target": "ไอลีน ลูคาเรีย Aileen Lucaria",
+          "label": "ไอลีน"
+        }
+      ],
+      "half_siblings": [
+        {
+          "target": "คาริคและซาอิด โอรสโอเมน Kariq and Zaid the Omen Princes",
+          "label": "คาริคและซาอิด"
+        },
+        {
+          "target": "เทริส อัล-มาร์ซุค ทายาทแห่งแสง Theris al-Marzuq Heir of Lumentia",
+          "label": "เทริส"
+        }
+      ],
+      "other_relatives": [
+        {
+          "target": "จักรพรรดิออร์เรน ลูคาเรีย ที่ 4 Emperor Orren IV Lucaria",
+          "label": "ทายาทสายลูคาเรีย ออร์เรนที่ 4"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ราชวงศ์ลูคาเรีย House Lucaria",
+          "label": "ลูคาเรีย"
+        },
+        {
+          "target": "อารยธรรมแห่งดวงจันทร์ Lunar Civilization",
+          "label": "อารยธรรมแห่งดวงจันทร์"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "ไซรัสและไลอาห์ ฝาแฝดต้องคำสาป Cyrus and Lyah the Cursed Twins",
+    "titleTh": "ไซรัสและไลอาห์ — ฝาแฝดต้องคำสาป",
+    "titleEn": "Cyrus and Lyah — The Cursed Twins",
+    "era": "ยุคจันทรศักราชตอนต้น",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "แม่ทัพกิเดียน แห่งหอกแสง Commander Gideon of the Sun-Spear",
+          "label": "กิเดียน"
+        }
+      ],
+      "mother": [
+        {
+          "target": "อีลูเมีย Illumia",
+          "label": "อีลูเมีย"
+        }
+      ],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [
+        {
+          "target": "คาริคและซาอิด โอรสโอเมน Kariq and Zaid the Omen Princes",
+          "label": "คาริคและซาอิด"
+        },
+        {
+          "target": "เทริส อัล-มาร์ซุค ทายาทแห่งแสง Theris al-Marzuq Heir of Lumentia",
+          "label": "เทริส"
+        }
+      ],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ชนเผ่ามาเทล The Martel Tribe",
+          "label": "ชนเผ่ามาเทล"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "ไอลีน ลูคาเรีย Aileen Lucaria",
+    "titleTh": "ไอลีน ลูคาเรีย",
+    "titleEn": "Aileen Lucaria",
+    "era": "ยุคจันทรศักราชตอนต้น",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "เจ้าชายแห่งทะเลทราย Divine Lord of Miska",
+          "label": "ซาฮีร์ อัล-มาร์ซุค"
+        }
+      ],
+      "mother": [
+        {
+          "target": "เจ้าหญิงแห่งดวงจันทร์เต็มดวง ราชินีลูนาเรีย Princess Lunaria of the Full Moon",
+          "label": "ราชินีลูนาเรีย"
+        }
+      ],
+      "spouses": [],
+      "children": [],
+      "siblings": [
+        {
+          "target": "ลูเซีย Lucia",
+          "label": "ลูเซีย"
+        },
+        {
+          "target": "เซเลน่า ลูคาเรีย Selena Lucaria",
+          "label": "เซเลน่า"
+        },
+        {
+          "target": "ลูคัส ลูคาเรีย Lucas Lucaria",
+          "label": "ลูคัส"
+        }
+      ],
+      "half_siblings": [
+        {
+          "target": "คาริคและซาอิด โอรสโอเมน Kariq and Zaid the Omen Princes",
+          "label": "คาริคและซาอิด"
+        },
+        {
+          "target": "เทริส อัล-มาร์ซุค ทายาทแห่งแสง Theris al-Marzuq Heir of Lumentia",
+          "label": "เทริส"
+        }
+      ],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ราชวงศ์ลูคาเรีย House Lucaria",
+          "label": "ลูคาเรีย"
+        },
+        {
+          "target": "อารยธรรมแห่งดวงจันทร์ Lunar Civilization",
+          "label": "อารยธรรมแห่งดวงจันทร์"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "กษัตริย์เอ็ดมุนด์ แวลเด้น ที่ 3 King Edmund III Valden",
+    "titleTh": "กษัตริย์เอ็ดมุนด์ แวลเด้น ที่ 3",
+    "titleEn": "King Edmund III Valden",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "proposal",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [
+        {
+          "target": "กษัตริย์เอ็ดมุนด์ แวลเด้น ที่ 4 King Edmund IV Valden",
+          "label": "เอ็ดมุนด์ที่ 4"
+        },
+        {
+          "target": "อัลเดน แวลเด้น Alden Valden",
+          "label": "อัลเดน"
+        }
+      ],
+      "siblings": [
+        {
+          "target": "ลอร์ดมอร์แกน แวลเด้น Lord Morgan Valden",
+          "label": "มอร์แกน"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [
+        {
+          "target": "ขุนพลวาลเด้น General Valden",
+          "label": "ต้นตระกูล ขุนพลวาลเด้น"
+        },
+        {
+          "target": "กษัตริย์ออลดริก แวลเด้น ที่ 1 King Aldric I Valden",
+          "label": "ปฐมกษัตริย์ ออลดริกที่ 1"
+        },
+        {
+          "target": "ลอร์ดการ์ริก แวลเด้น Lord Garrick Valden",
+          "label": "หลานชาย การ์ริก"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ราชวงศ์แวลเด้น House Valden",
+          "label": "แวลเด้น"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "กษัตริย์เอ็ดมุนด์ แวลเด้น ที่ 4 King Edmund IV Valden",
+    "titleTh": "กษัตริย์เอ็ดมุนด์ แวลเด้น ที่ 4",
+    "titleEn": "King Edmund IV Valden",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "กษัตริย์เอ็ดมุนด์ แวลเด้น ที่ 3 King Edmund III Valden",
+          "label": "เอ็ดมุนด์ที่ 3"
+        }
+      ],
+      "mother": [],
+      "spouses": [
+        {
+          "target": "พระราชินีอิซาเบลลา ลอว์เรนซ์-แวลเด้น Queen Consort Isabella Laurence-Valden",
+          "label": "อิซาเบลลา"
+        }
+      ],
+      "children": [
+        {
+          "target": "เจ้าชายแคสเปียน แวลเด้น Prince Caspian Valden",
+          "label": "แคสเปียน"
+        },
+        {
+          "target": "เจ้าหญิงเอลีอาเนอร์ แวลเด้น Princess Elianor Valden",
+          "label": "เอลีอาเนอร์"
+        },
+        {
+          "target": "ดาเรียน ริเวอร์ส Darian Rivers",
+          "label": "ดาเรียน"
+        }
+      ],
+      "siblings": [
+        {
+          "target": "อัลเดน แวลเด้น Alden Valden",
+          "label": "อัลเดน"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [
+        {
+          "target": "มารา เกรย์วอเตอร์ Mara Greywater",
+          "label": "อดีตคนรัก มารา"
+        },
+        {
+          "target": "ลอร์ดการ์ริก แวลเด้น Lord Garrick Valden",
+          "label": "ลูกพี่ลูกน้องสายรอง การ์ริก"
+        },
+        {
+          "target": "กษัตริย์ออลดริก แวลเด้น ที่ 1 King Aldric I Valden",
+          "label": "ปฐมกษัตริย์ ออลดริกที่ 1"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ราชวงศ์แวลเด้น House Valden",
+          "label": "แวลเด้น"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "กอร์ม ฟรอสต์ Gorm Frost",
+    "titleTh": "กอร์ม ฟรอสต์",
+    "titleEn": "Gorm Frost",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดทอร์ริก แอชวูด Lord Torric Ashwood",
+          "label": "ทอร์ริก"
+        }
+      ],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [
+        {
+          "target": "เอ็ดการ์ แอชวูด Edgar Ashwood",
+          "label": "เอ็ดการ์"
+        },
+        {
+          "target": "โรแวน แอชวูด Rowan Ashwood",
+          "label": "โรแวน"
+        },
+        {
+          "target": "ซิกนี แอชวูด Signy Ashwood",
+          "label": "ซิกนี"
+        }
+      ],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลแอชวูด House Ashwood",
+          "label": "แอชวูด"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "กัปตันมาร์โก เดอ ลูว์ Captain Marco de Luv",
+    "titleTh": "กัปตันมาร์โก เดอ ลูว์",
+    "titleEn": "Captain Marco de Luv",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "สันนิบาตนครรัฐรอส The Roscean League",
+          "label": "สันนิบาตรอส"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "กัลยาณี วาริกา Kalyani Varika",
+    "titleTh": "กัลยาณี วาริกา",
+    "titleEn": "Kalyani Varika",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
+    "stem": "คลารา แวลเด้น Clara Valden",
+    "titleTh": "คลารา แวลเด้น",
+    "titleEn": "Clara Valden",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดการ์ริก แวลเด้น Lord Garrick Valden",
+          "label": "การ์ริก"
+        }
+      ],
+      "mother": [
+        {
+          "target": "เลดี้เฮเลน ไฮคลิฟฟ์-แวลเด้น Lady Helen Highcliff-Valden",
+          "label": "เฮเลน"
+        }
+      ],
+      "spouses": [],
+      "children": [],
+      "siblings": [
+        {
+          "target": "วาเลเรียน แวลเด้น Valerian Valden",
+          "label": "วาเลเรียน"
+        }
+      ],
+      "half_siblings": [
+        {
+          "target": "เอลวิน แวลเด้น Elwin Valden",
+          "label": "เอลวิน"
+        }
+      ],
+      "other_relatives": [
+        {
+          "target": "ลอร์ดกอดวิน ไฮคลิฟฟ์ Lord Godwin Highcliff",
+          "label": "ลุงฝั่งแม่ กอดวิน"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ราชวงศ์แวลเด้น House Valden",
+          "label": "แวลเด้น"
+        },
+        {
+          "target": "ตระกูลไฮคลิฟฟ์ House Highcliff",
+          "label": "ไฮคลิฟฟ์"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "คลาริสซา ฮอลโลว์เวล Clarissa Hollowell",
+    "titleTh": "คลาริสซา ฮอลโลว์เวล",
+    "titleEn": "Clarissa Hollowell",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดลีอันเดอร์ แห่งสแตมป์ฟอร์ด Lord Leander of Stampford",
+          "label": "ลีอันเดอร์"
+        }
+      ],
+      "mother": [
+        {
+          "target": "เลดี้ออเดรย์ ฮอลโลว์เวล Lady Audrey Hollowell",
+          "label": "ออเดรย์"
+        }
+      ],
+      "spouses": [],
+      "children": [],
+      "siblings": [
+        {
+          "target": "จูเลียส ฮอลโลว์เวล Julius Hollowell",
+          "label": "จูเลียส"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลฮอลโลว์เวล House Hollowell",
+          "label": "ฮอลโลว์เวล"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "คอร์วิน มาร์ช Corwin Marsh",
+    "titleTh": "คอร์วิน มาร์ช",
+    "titleEn": "Corwin Marsh",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
+    "stem": "คัลเลน มอร์ริแกน Cullen Morrigan",
+    "titleTh": "คัลเลน มอร์ริแกน",
+    "titleEn": "Cullen Morrigan",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ดักลาส มอร์ริแกน Douglas Morrigan",
+          "label": "ดักลาส"
+        }
+      ],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [
+        {
+          "target": "โบรัน มอร์ริแกน Boran Morrigan",
+          "label": "โบรัน"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลมอร์ริแกน House Morrigan",
+          "label": "มอร์ริแกน"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "คาซึฮะ แห่งตระกูลคุโรอิชิ Lady Kazuha of Clan Kuroishi",
+    "titleTh": "คาซึฮะ แห่งตระกูลคุโรอิชิ",
+    "titleEn": "Lady Kazuha of Clan Kuroishi",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "สมาพันธ์ตระกูลนักรบแห่งหมู่เกาะอาซาฮิ Asahi Warrior Clans",
+          "label": "สมาพันธ์อาซาฮิ"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "คาสซิอา ลอว์เรนซ์ Cassia Laurence",
+    "titleTh": "คาสซิอา ลอว์เรนซ์",
+    "titleEn": "Cassia Laurence",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดมาร์คัส ลอว์เรนซ์ Lord Marcus Laurence",
+          "label": "มาร์คัส"
+        }
+      ],
+      "mother": [
+        {
+          "target": "เลดี้ออเดรีย แห่งลัดโลว์ Lady Audrea of Ludlow",
+          "label": "ออเดรีย"
+        }
+      ],
+      "spouses": [],
+      "children": [],
+      "siblings": [
+        {
+          "target": "จูเลียน ลอว์เรนซ์ Julian Laurence",
+          "label": "จูเลียน"
+        },
+        {
+          "target": "เลดี้วิเวียน ลอว์เรนซ์ Lady Vivienne Laurence",
+          "label": "วิเวียน"
+        }
+      ],
+      "half_siblings": [
+        {
+          "target": "เซบาสเตียน ไทด์ Sebastian Tide",
+          "label": "เซบาสเตียน"
+        }
+      ],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลลอว์เรนซ์ House Laurence",
+          "label": "ลอว์เรนซ์"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "คาเงฮิโระ แห่งคมดาบอาซาฮิ Kagehiro of the Asahi Blade",
+    "titleTh": "คาเงฮิโระ แห่งคมดาบอาซาฮิ",
+    "titleEn": "Kagehiro of the Asahi Blade",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "สมาพันธ์ตระกูลนักรบแห่งหมู่เกาะอาซาฮิ Asahi Warrior Clans",
+          "label": "สมาพันธ์อาซาฮิ"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "คาเลน สุรวาล Kaelen Suraval",
+    "titleTh": "คาเลน สุรวาล",
+    "titleEn": "Kaelen Suraval",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "วาเรน สุรวาล Varen Suraval",
+          "label": "วาเรน"
+        }
+      ],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [
+        {
+          "target": "สุริยันต์ สุรวาล Suriyan Suraval",
+          "label": "บรรพชน สุริยันต์"
+        },
+        {
+          "target": "อาชูร์ สุรวาล Ashur Suraval",
+          "label": "ปฐมบรรพชน อาชูร์"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ตระกูลผู้ปกครองตระกูลแรกแห่งเวสเนส First Ruling Clan of Westness",
+          "label": "ตระกูลสุรวาล"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "คาเอลลัน มูนบอร์น Kaellan Moonborn",
+    "titleTh": "คาเอลลัน มูนบอร์น",
+    "titleEn": "Kaellan Moonborn",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "จักรพรรดิออร์เรน ลูคาเรีย ที่ 4 Emperor Orren IV Lucaria",
+          "label": "ออร์เรนที่ 4"
+        }
+      ],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [
+        {
+          "target": "เจ้าชายวาเลอเรียน ลูคาเรีย Crown Prince Valerian Lucaria",
+          "label": "วาเลอเรียน"
+        },
+        {
+          "target": "เจ้าชายคาซิเมียร์ ลูคาเรีย Prince Casimir Lucaria",
+          "label": "คาซิเมียร์"
+        },
+        {
+          "target": "เจ้าหญิงเซเรฟินา ลูคาเรีย Princess Serefina Lucaria",
+          "label": "เซเรฟินา"
+        }
+      ],
+      "other_relatives": [
+        {
+          "target": "อาร์คแคนทอร์ลูซิแอน ลูคาเรีย Arch-Cantor Lucian Lucaria",
+          "label": "อาลูซิแอน (ข่าวลือสายเลือด)"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ราชวงศ์ลูคาเรีย House Lucaria",
+          "label": "ลูคาเรีย"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "คีแรน มอร์ริแกน Kieran Morrigan",
+    "titleTh": "คีแรน มอร์ริแกน",
+    "titleEn": "Kieran Morrigan",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดแบรนน็อก มอร์ริแกน Lord Brannoc Morrigan",
+          "label": "แบรนน็อก"
+        }
+      ],
+      "mother": [
+        {
+          "target": "เลดี้ฟิโอนา ฮอลโลว์เวล-มอร์ริแกน Lady Fiona Hollowell-Morrigan",
+          "label": "ฟิโอนา"
+        }
+      ],
+      "spouses": [],
+      "children": [],
+      "siblings": [
+        {
+          "target": "มาฟ มอร์ริแกน Maeve Morrigan",
+          "label": "มาฟ"
+        },
+        {
+          "target": "โรนัน มอร์ริแกน Ronan Morrigan",
+          "label": "โรนัน"
+        }
+      ],
+      "half_siblings": [
+        {
+          "target": "เกว็น มิสต์ Gwen Mist",
+          "label": "เกว็น"
+        }
+      ],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลมอร์ริแกน House Morrigan",
+          "label": "มอร์ริแกน"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "จักรพรรดินีเซเลสทีน แห่งเวสต์ฮาร์เบอร์ Empress Celestine of Westharbor",
+    "titleTh": "จักรพรรดินีเซเลสทีน แห่งเวสต์ฮาร์เบอร์",
+    "titleEn": "Empress Celestine of Westharbor",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [
+        {
+          "target": "จักรพรรดิออร์เรน ลูคาเรีย ที่ 4 Emperor Orren IV Lucaria",
+          "label": "ออร์เรนที่ 4"
+        }
+      ],
+      "children": [
+        {
+          "target": "เจ้าชายวาเลอเรียน ลูคาเรีย Crown Prince Valerian Lucaria",
+          "label": "วาเลอเรียน"
+        },
+        {
+          "target": "เจ้าชายคาซิเมียร์ ลูคาเรีย Prince Casimir Lucaria",
+          "label": "คาซิเมียร์"
+        },
+        {
+          "target": "เจ้าหญิงเซเรฟินา ลูคาเรีย Princess Serefina Lucaria",
+          "label": "เซเรฟินา"
+        }
+      ],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ราชวงศ์ลูคาเรีย House Lucaria",
+          "label": "ลูคาเรีย"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "จักรพรรดิออร์เรน ลูคาเรีย ที่ 3 Emperor Orren III Lucaria",
+    "titleTh": "จักรพรรดิออร์เรน ลูคาเรีย ที่ 3",
+    "titleEn": "Emperor Orren III Lucaria",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "proposal",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [
+        {
+          "target": "จักรพรรดิออร์เรน ลูคาเรีย ที่ 4 Emperor Orren IV Lucaria",
+          "label": "ออร์เรนที่ 4"
+        },
+        {
+          "target": "อาร์คแคนทอร์ลูซิแอน ลูคาเรีย Arch-Cantor Lucian Lucaria",
+          "label": "ลูซิแอน"
+        }
+      ],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ราชวงศ์ลูคาเรีย House Lucaria",
+          "label": "ลูคาเรีย"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "จักรพรรดิออร์เรน ลูคาเรีย ที่ 4 Emperor Orren IV Lucaria",
+    "titleTh": "จักรพรรดิออร์เรน ลูคาเรีย ที่ 4",
+    "titleEn": "Emperor Orren IV Lucaria",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "จักรพรรดิออร์เรน ลูคาเรีย ที่ 3 Emperor Orren III Lucaria",
+          "label": "ออร์เรนที่ 3"
+        }
+      ],
+      "mother": [],
+      "spouses": [
+        {
+          "target": "จักรพรรดินีเซเลสทีน แห่งเวสต์ฮาร์เบอร์ Empress Celestine of Westharbor",
+          "label": "เซเลสทีน"
+        }
+      ],
+      "children": [
+        {
+          "target": "เจ้าชายวาเลอเรียน ลูคาเรีย Crown Prince Valerian Lucaria",
+          "label": "วาเลอเรียน"
+        },
+        {
+          "target": "เจ้าชายคาซิเมียร์ ลูคาเรีย Prince Casimir Lucaria",
+          "label": "คาซิเมียร์"
+        },
+        {
+          "target": "เจ้าหญิงเซเรฟินา ลูคาเรีย Princess Serefina Lucaria",
+          "label": "เซเรฟินา"
+        },
+        {
+          "target": "คาเอลลัน มูนบอร์น Kaellan Moonborn",
+          "label": "คาเอลลัน"
+        }
+      ],
+      "siblings": [
+        {
+          "target": "อาร์คแคนทอร์ลูซิแอน ลูคาเรีย Arch-Cantor Lucian Lucaria",
+          "label": "ลูซิแอน"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [
+        {
+          "target": "เซเลน่า ลูคาเรีย Selena Lucaria",
+          "label": "บรรพชน เซเลน่า"
+        },
+        {
+          "target": "ลูคัส ลูคาเรีย Lucas Lucaria",
+          "label": "บรรพชน ลูคัส"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ราชวงศ์ลูคาเรีย House Lucaria",
+          "label": "ลูคาเรีย"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "จูเลียน คลิฟฟ์ Julian Cliff",
+    "titleTh": "จูเลียน คลิฟฟ์",
+    "titleEn": "Julian Cliff",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดกอดวิน ไฮคลิฟฟ์ Lord Godwin Highcliff",
+          "label": "กอดวิน"
+        }
+      ],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [
+        {
+          "target": "เซอร์กาเรธ ไฮคลิฟฟ์ Ser Gareth Highcliff",
+          "label": "กาเรธ"
+        },
+        {
+          "target": "โรซาลินด์ ไฮคลิฟฟ์ Rosalind Highcliff",
+          "label": "โรซาลินด์"
+        },
+        {
+          "target": "ธีโอ ไฮคลิฟฟ์ Theo Highcliff",
+          "label": "ธีโอ"
+        }
+      ],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลไฮคลิฟฟ์ House Highcliff",
+          "label": "ไฮคลิฟฟ์"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "จูเลียน ลอว์เรนซ์ Julian Laurence",
+    "titleTh": "จูเลียน ลอว์เรนซ์",
+    "titleEn": "Julian Laurence",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดมาร์คัส ลอว์เรนซ์ Lord Marcus Laurence",
+          "label": "มาร์คัส"
+        }
+      ],
+      "mother": [
+        {
+          "target": "เลดี้ออเดรีย แห่งลัดโลว์ Lady Audrea of Ludlow",
+          "label": "ออเดรีย"
+        }
+      ],
+      "spouses": [],
+      "children": [],
+      "siblings": [
+        {
+          "target": "เลดี้วิเวียน ลอว์เรนซ์ Lady Vivienne Laurence",
+          "label": "วิเวียน"
+        },
+        {
+          "target": "คาสซิอา ลอว์เรนซ์ Cassia Laurence",
+          "label": "คาสซิอา"
+        }
+      ],
+      "half_siblings": [
+        {
+          "target": "เซบาสเตียน ไทด์ Sebastian Tide",
+          "label": "เซบาสเตียน"
+        }
+      ],
+      "other_relatives": [
+        {
+          "target": "เลดี้เซลินา แห่งเวสต์ฮาร์เบอร์ Lady Selina of Westharbor",
+          "label": "ย่าเซลินา"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ตระกูลลอว์เรนซ์ House Laurence",
+          "label": "ลอว์เรนซ์"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "จูเลียส ฮอลโลว์เวล Julius Hollowell",
+    "titleTh": "จูเลียส ฮอลโลว์เวล",
+    "titleEn": "Julius Hollowell",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดลีอันเดอร์ แห่งสแตมป์ฟอร์ด Lord Leander of Stampford",
+          "label": "ลีอันเดอร์"
+        }
+      ],
+      "mother": [
+        {
+          "target": "เลดี้ออเดรย์ ฮอลโลว์เวล Lady Audrey Hollowell",
+          "label": "ออเดรย์"
+        }
+      ],
+      "spouses": [],
+      "children": [],
+      "siblings": [
+        {
+          "target": "คลาริสซา ฮอลโลว์เวล Clarissa Hollowell",
+          "label": "คลาริสซา"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [
+        {
+          "target": "มาดามเบียทริซ ฮอลโลว์เวล Lady Beatrice Hollowell",
+          "label": "ย่าเบียทริซ"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ตระกูลฮอลโลว์เวล House Hollowell",
+          "label": "ฮอลโลว์เวล"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "จ่าคอลล์ Sergeant Coll",
+    "titleTh": "จ่าคอลล์",
+    "titleEn": "Sergeant Coll",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
+    "stem": "ซาราห์ บินต์ คาลิด Zarah bint Khalid",
+    "titleTh": "ซาราห์ บินต์ คาลิด",
+    "titleEn": "Zarah bint Khalid",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "สหพันธ์ชนเผ่าทะเลทรายแดง Red-Dune Nomads",
+          "label": "สหพันธ์ทะเลทรายแดง"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "ซิกนี แอชวูด Signy Ashwood",
+    "titleTh": "ซิกนี แอชวูด",
+    "titleEn": "Signy Ashwood",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดทอร์ริก แอชวูด Lord Torric Ashwood",
+          "label": "ทอร์ริก"
+        }
+      ],
+      "mother": [
+        {
+          "target": "เลดี้ไอริส ไฮคลิฟฟ์-แอชวูด Lady Iris Highcliff-Ashwood",
+          "label": "ไอริส"
+        }
+      ],
+      "spouses": [],
+      "children": [],
+      "siblings": [
+        {
+          "target": "เอ็ดการ์ แอชวูด Edgar Ashwood",
+          "label": "เอ็ดการ์"
+        },
+        {
+          "target": "โรแวน แอชวูด Rowan Ashwood",
+          "label": "โรแวน"
+        }
+      ],
+      "half_siblings": [
+        {
+          "target": "กอร์ม ฟรอสต์ Gorm Frost",
+          "label": "กอร์ม"
+        }
+      ],
+      "other_relatives": [
+        {
+          "target": "เลดี้มาร์กา แห่งตระกูลมอร์ริแกน Lady Marga Morrigan-Ashwood",
+          "label": "ย่ามาร์กา"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ตระกูลแอชวูด House Ashwood",
+          "label": "แอชวูด"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "ดักลาส มอร์ริแกน Douglas Morrigan",
+    "titleTh": "ดักลาส มอร์ริแกน",
+    "titleEn": "Douglas Morrigan",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [
+        {
+          "target": "คัลเลน มอร์ริแกน Cullen Morrigan",
+          "label": "คัลเลน"
+        },
+        {
+          "target": "โบรัน มอร์ริแกน Boran Morrigan",
+          "label": "โบรัน"
+        }
+      ],
+      "siblings": [
+        {
+          "target": "ลอร์ดคอลัม มอร์ริแกน Lord Callum Morrigan",
+          "label": "คอลัม"
+        },
+        {
+          "target": "เลดี้มาร์กา แห่งตระกูลมอร์ริแกน Lady Marga Morrigan-Ashwood",
+          "label": "มาร์กา"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [
+        {
+          "target": "ลอร์ดแบรนน็อก มอร์ริแกน Lord Brannoc Morrigan",
+          "label": "หลานชาย แบรนน็อก"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ตระกูลมอร์ริแกน House Morrigan",
+          "label": "มอร์ริแกน"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "ดาเรียน ริเวอร์ส Darian Rivers",
+    "titleTh": "ดาเรียน ริเวอร์ส",
+    "titleEn": "Darian Rivers",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "กษัตริย์เอ็ดมุนด์ แวลเด้น ที่ 4 King Edmund IV Valden",
+          "label": "เอ็ดมุนด์ที่ 4"
+        }
+      ],
+      "mother": [
+        {
+          "target": "มารา เกรย์วอเตอร์ Mara Greywater",
+          "label": "มารา"
+        }
+      ],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [
+        {
+          "target": "เจ้าชายแคสเปียน แวลเด้น Prince Caspian Valden",
+          "label": "แคสเปียน"
+        },
+        {
+          "target": "เจ้าหญิงเอลีอาเนอร์ แวลเด้น Princess Elianor Valden",
+          "label": "เอลีอาเนอร์"
+        }
+      ],
+      "other_relatives": [
+        {
+          "target": "วาเลเรียน แวลเด้น Valerian Valden",
+          "label": "ลูกพี่ลูกน้องสายรอง วาเลเรียน"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ราชวงศ์แวลเด้น House Valden",
+          "label": "แวลเด้น"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "ทอมัส เกรย์สโตน Thomas Greystone",
+    "titleTh": "ทอมัส เกรย์สโตน",
+    "titleEn": "Thomas Greystone",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
+    "stem": "ทอร์ควิล มอร์ริแกน Torquil Morrigan",
+    "titleTh": "ทอร์ควิล มอร์ริแกน",
+    "titleEn": "Torquil Morrigan",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดคอลัม มอร์ริแกน Lord Callum Morrigan",
+          "label": "คอลัม"
+        }
+      ],
+      "mother": [
+        {
+          "target": "เลดี้มอร่าห์ แห่งตระกูลย่อยดาร์กมัวร์ Lady Moragh of Clan Darkmoor",
+          "label": "มอร่าห์"
+        }
+      ],
+      "spouses": [],
+      "children": [],
+      "siblings": [
+        {
+          "target": "ลอร์ดแบรนน็อก มอร์ริแกน Lord Brannoc Morrigan",
+          "label": "แบรนน็อก"
+        },
+        {
+          "target": "ไอโอนา มอร์ริแกน Iona Morrigan",
+          "label": "ไอโอนา"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลมอร์ริแกน House Morrigan",
+          "label": "มอร์ริแกน"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "ทอร์สติน แอชวูด Torstein Ashwood",
+    "titleTh": "ทอร์สติน แอชวูด",
+    "titleEn": "Torstein Ashwood",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "เบรนนัน แอชวูด Brennan Ashwood",
+          "label": "เบรนนัน"
+        }
+      ],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลแอชวูด House Ashwood",
+          "label": "แอชวูด"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "ธีโอ ไฮคลิฟฟ์ Theo Highcliff",
+    "titleTh": "ธีโอ ไฮคลิฟฟ์",
+    "titleEn": "Theo Highcliff",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดกอดวิน ไฮคลิฟฟ์ Lord Godwin Highcliff",
+          "label": "กอดวิน"
+        }
+      ],
+      "mother": [
+        {
+          "target": "เลดี้มาร์กาเรต แห่งสโตนไฮม์ Lady Margaret of Stoneheim",
+          "label": "มาร์กาเรต"
+        }
+      ],
+      "spouses": [],
+      "children": [],
+      "siblings": [
+        {
+          "target": "เซอร์กาเรธ ไฮคลิฟฟ์ Ser Gareth Highcliff",
+          "label": "กาเรธ"
+        },
+        {
+          "target": "โรซาลินด์ ไฮคลิฟฟ์ Rosalind Highcliff",
+          "label": "โรซาลินด์"
+        }
+      ],
+      "half_siblings": [
+        {
+          "target": "จูเลียน คลิฟฟ์ Julian Cliff",
+          "label": "จูเลียน คลิฟฟ์"
+        }
+      ],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลไฮคลิฟฟ์ House Highcliff",
+          "label": "ไฮคลิฟฟ์"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "นาซิม อัลฮาดาร์ Nazim al-Hadar",
+    "titleTh": "นาซิม อัลฮาดาร์",
+    "titleEn": "Nazim al-Hadar",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
+    "stem": "นาซีร์ อิบนุ ทาริก Nasir ibn Tariq",
+    "titleTh": "นาซีร์ อิบนุ ทาริก",
+    "titleEn": "Nasir ibn Tariq",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
+    "stem": "บราเธอร์ฮอลต์ Brother Holt",
+    "titleTh": "บราเธอร์ฮอลต์",
+    "titleEn": "Brother Holt",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
+    "stem": "พระราชินีอิซาเบลลา ลอว์เรนซ์-แวลเด้น Queen Consort Isabella Laurence-Valden",
+    "titleTh": "พระราชินีอิซาเบลลา ลอว์เรนซ์-แวลเด้น",
+    "titleEn": "Queen Consort Isabella Laurence-Valden",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดทิเบอริอุส ลอว์เรนซ์ Lord Tiberius Laurence",
+          "label": "ทิเบอริอุส"
+        }
+      ],
+      "mother": [
+        {
+          "target": "เลดี้เซลินา แห่งเวสต์ฮาร์เบอร์ Lady Selina of Westharbor",
+          "label": "เซลินา"
+        }
+      ],
+      "spouses": [
+        {
+          "target": "กษัตริย์เอ็ดมุนด์ แวลเด้น ที่ 4 King Edmund IV Valden",
+          "label": "เอ็ดมุนด์ที่ 4"
+        }
+      ],
+      "children": [
+        {
+          "target": "เจ้าชายแคสเปียน แวลเด้น Prince Caspian Valden",
+          "label": "แคสเปียน"
+        },
+        {
+          "target": "เจ้าหญิงเอลีอาเนอร์ แวลเด้น Princess Elianor Valden",
+          "label": "เอลีอาเนอร์"
+        }
+      ],
+      "siblings": [
+        {
+          "target": "ลอร์ดมาร์คัส ลอว์เรนซ์ Lord Marcus Laurence",
+          "label": "มาร์คัส"
+        },
+        {
+          "target": "วิกเตอร์ ลอว์เรนซ์ Victor Laurence",
+          "label": "วิกเตอร์"
+        },
+        {
+          "target": "เอเลนอร์ ลอว์เรนซ์ Eleanor Laurence",
+          "label": "เอเลนอร์"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลลอว์เรนซ์ House Laurence",
+          "label": "ลอว์เรนซ์"
+        },
+        {
+          "target": "ราชวงศ์แวลเด้น House Valden",
+          "label": "แวลเด้น"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "มหาสังฆราชกัสปาร์ เรนซ์ High Prelate Gaspar Rence",
+    "titleTh": "มหาสังฆราชกัสปาร์ เรนซ์",
+    "titleEn": "High Prelate Gaspar Rence",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
+    "stem": "มัลกอธ ผู้ประกาศเถ้าเยือกแข็ง Malgoth the Pale Herald",
+    "titleTh": "มัลกอธ ผู้ประกาศเถ้าเยือกแข็ง",
+    "titleEn": "Malgoth, The Pale Herald",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
+    "stem": "มาจิสเตอร์โครเนล ฮอลโลว์เวล Magister Cornel Hollowell",
+    "titleTh": "มาจิสเตอร์โครเนล ฮอลโลว์เวล",
+    "titleEn": "Magister Cornel Hollowell",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [
+        {
+          "target": "ลอร์ดอัลบัส ฮอลโลว์เวล Lord Albus Hollowell",
+          "label": "อัลบัส"
+        },
+        {
+          "target": "เลดี้เฮเลนา แห่งฮอลโลว์เวล Lady Helena Hollowell-Highcliff",
+          "label": "เฮเลนา"
+        },
+        {
+          "target": "ลอร์ดอาเทอร์ ฮอลโลว์เวล Lord Arthur Hollowell",
+          "label": "อาเทอร์"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [
+        {
+          "target": "เลดี้ออเดรย์ ฮอลโลว์เวล Lady Audrey Hollowell",
+          "label": "หลานสาว ออเดรย์"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ตระกูลฮอลโลว์เวล House Hollowell",
+          "label": "ฮอลโลว์เวล"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "มาดามเบียทริซ ฮอลโลว์เวล Lady Beatrice Hollowell",
+    "titleTh": "มาดามเบียทริซ ฮอลโลว์เวล",
+    "titleEn": "Lady Beatrice Hollowell",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [
+        {
+          "target": "ลอร์ดอัลบัส ฮอลโลว์เวล Lord Albus Hollowell",
+          "label": "อัลบัส"
+        }
+      ],
+      "children": [
+        {
+          "target": "ลอร์ดเลโอนาร์ด ฮอลโลว์เวล Lord Leonard Hollowell",
+          "label": "เลโอนาร์ด"
+        },
+        {
+          "target": "เลดี้ออเดรย์ ฮอลโลว์เวล Lady Audrey Hollowell",
+          "label": "ออเดรย์"
+        },
+        {
+          "target": "เซดริก ฮอลโลว์เวล Cedric Hollowell",
+          "label": "เซดริก"
+        },
+        {
+          "target": "อีดิธ ฮอลโลว์เวล Edith Hollowell",
+          "label": "อีดิธ"
+        }
+      ],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [
+        {
+          "target": "จูเลียส ฮอลโลว์เวล Julius Hollowell",
+          "label": "หลานชาย จูเลียส"
+        },
+        {
+          "target": "คลาริสซา ฮอลโลว์เวล Clarissa Hollowell",
+          "label": "หลานสาว คลาริสซา"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ตระกูลฮอลโลว์เวล House Hollowell",
+          "label": "ฮอลโลว์เวล"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "มาฟ มอร์ริแกน Maeve Morrigan",
+    "titleTh": "มาฟ มอร์ริแกน",
+    "titleEn": "Maeve Morrigan",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดแบรนน็อก มอร์ริแกน Lord Brannoc Morrigan",
+          "label": "แบรนน็อก"
+        }
+      ],
+      "mother": [
+        {
+          "target": "เลดี้ฟิโอนา ฮอลโลว์เวล-มอร์ริแกน Lady Fiona Hollowell-Morrigan",
+          "label": "ฟิโอนา"
+        }
+      ],
+      "spouses": [],
+      "children": [],
+      "siblings": [
+        {
+          "target": "คีแรน มอร์ริแกน Kieran Morrigan",
+          "label": "คีแรน"
+        },
+        {
+          "target": "โรนัน มอร์ริแกน Ronan Morrigan",
+          "label": "โรนัน"
+        }
+      ],
+      "half_siblings": [
+        {
+          "target": "เกว็น มิสต์ Gwen Mist",
+          "label": "เกว็น"
+        }
+      ],
+      "other_relatives": [
+        {
+          "target": "ลอร์ดคอลัม มอร์ริแกน Lord Callum Morrigan",
+          "label": "ปู่คอลัม"
+        },
+        {
+          "target": "เลดี้มอร่าห์ แห่งตระกูลย่อยดาร์กมัวร์ Lady Moragh of Clan Darkmoor",
+          "label": "ย่ามอร่าห์"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ตระกูลมอร์ริแกน House Morrigan",
+          "label": "มอร์ริแกน"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "มารา เกรย์วอเตอร์ Mara Greywater",
+    "titleTh": "มารา เกรย์วอเตอร์",
+    "titleEn": "Mara Greywater",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [
+        {
+          "target": "ดาเรียน ริเวอร์ส Darian Rivers",
+          "label": "ดาเรียน"
+        }
+      ],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [
+        {
+          "target": "กษัตริย์เอ็ดมุนด์ แวลเด้น ที่ 4 King Edmund IV Valden",
+          "label": "อดีตคนรัก เอ็ดมุนด์ที่ 4"
+        }
+      ],
+      "houses": []
+    }
+  },
+  {
+    "stem": "มาร์แชลโรแลนด์ ไฮคลิฟฟ์ Marshal Roland Highcliff",
+    "titleTh": "มาร์แชลโรแลนด์ ไฮคลิฟฟ์",
+    "titleEn": "Marshal Roland Highcliff",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [
+        {
+          "target": "เอเดรียน ไฮคลิฟฟ์ Adrian Highcliff",
+          "label": "เอเดรียน"
+        }
+      ],
+      "siblings": [
+        {
+          "target": "ลอร์ดเบเนดิกต์ ไฮคลิฟฟ์ Lord Benedict Highcliff",
+          "label": "เบเนดิกต์"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลไฮคลิฟฟ์ House Highcliff",
+          "label": "ไฮคลิฟฟ์"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "มิรา ฮอลโลว์เวล Mira Hollowell",
+    "titleTh": "มิรา ฮอลโลว์เวล",
+    "titleEn": "Mira Hollowell",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดอาเทอร์ ฮอลโลว์เวล Lord Arthur Hollowell",
+          "label": "อาเทอร์"
+        }
+      ],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [
+        {
+          "target": "เลดี้ฟิโอนา ฮอลโลว์เวล-มอร์ริแกน Lady Fiona Hollowell-Morrigan",
+          "label": "ฟิโอนา"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลฮอลโลว์เวล House Hollowell",
+          "label": "ฮอลโลว์เวล"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "รวิ มัตสัน Ravi Matsan",
+    "titleTh": "รวิ มัตสัน",
+    "titleEn": "Ravi Matsan",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
+    "stem": "ลอร์ดกอดวิน ไฮคลิฟฟ์ Lord Godwin Highcliff",
+    "titleTh": "ลอร์ดกอดวิน ไฮคลิฟฟ์",
+    "titleEn": "Lord Godwin Highcliff",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดเบเนดิกต์ ไฮคลิฟฟ์ Lord Benedict Highcliff",
+          "label": "เบเนดิกต์"
+        }
+      ],
+      "mother": [
+        {
+          "target": "เลดี้เฮเลนา แห่งฮอลโลว์เวล Lady Helena Hollowell-Highcliff",
+          "label": "เฮเลนา"
+        }
+      ],
+      "spouses": [
+        {
+          "target": "เลดี้มาร์กาเรต แห่งสโตนไฮม์ Lady Margaret of Stoneheim",
+          "label": "มาร์กาเรต"
+        }
+      ],
+      "children": [
+        {
+          "target": "เซอร์กาเรธ ไฮคลิฟฟ์ Ser Gareth Highcliff",
+          "label": "กาเรธ"
+        },
+        {
+          "target": "โรซาลินด์ ไฮคลิฟฟ์ Rosalind Highcliff",
+          "label": "โรซาลินด์"
+        },
+        {
+          "target": "ธีโอ ไฮคลิฟฟ์ Theo Highcliff",
+          "label": "ธีโอ"
+        },
+        {
+          "target": "จูเลียน คลิฟฟ์ Julian Cliff",
+          "label": "จูเลียน คลิฟฟ์"
+        }
+      ],
+      "siblings": [
+        {
+          "target": "เลดี้ไอริส ไฮคลิฟฟ์-แอชวูด Lady Iris Highcliff-Ashwood",
+          "label": "ไอริส"
+        },
+        {
+          "target": "เซอร์ริชาร์ด ไฮคลิฟฟ์ Ser Richard Highcliff",
+          "label": "เซอร์ริชาร์ด"
+        },
+        {
+          "target": "เลดี้เฮเลน ไฮคลิฟฟ์-แวลเด้น Lady Helen Highcliff-Valden",
+          "label": "เฮเลน"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลไฮคลิฟฟ์ House Highcliff",
+          "label": "ไฮคลิฟฟ์"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "ลอร์ดการ์ริก แวลเด้น Lord Garrick Valden",
+    "titleTh": "ลอร์ดการ์ริก แวลเด้น",
+    "titleEn": "Lord Garrick Valden",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดมอร์แกน แวลเด้น Lord Morgan Valden",
+          "label": "มอร์แกน"
+        }
+      ],
+      "mother": [],
+      "spouses": [
+        {
+          "target": "เลดี้เฮเลน ไฮคลิฟฟ์-แวลเด้น Lady Helen Highcliff-Valden",
+          "label": "เฮเลน"
+        }
+      ],
+      "children": [
+        {
+          "target": "เอลวิน แวลเด้น Elwin Valden",
+          "label": "เอลวิน"
+        },
+        {
+          "target": "คลารา แวลเด้น Clara Valden",
+          "label": "คลารา"
+        },
+        {
+          "target": "วาเลเรียน แวลเด้น Valerian Valden",
+          "label": "วาเลเรียน"
+        }
+      ],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [
+        {
+          "target": "กษัตริย์เอ็ดมุนด์ แวลเด้น ที่ 4 King Edmund IV Valden",
+          "label": "ลูกพี่ลูกน้อง เอ็ดมุนด์ที่ 4"
+        },
+        {
+          "target": "อัลเดน แวลเด้น Alden Valden",
+          "label": "ลูกพี่ลูกน้อง อัลเดน"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ราชวงศ์แวลเด้น House Valden",
+          "label": "แวลเด้น"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "ลอร์ดกาเรธ คอร์เวน Lord Gareth Corven",
+    "titleTh": "ลอร์ดกาเรธ คอร์เวน",
+    "titleEn": "Lord Gareth Corven",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "proposal",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [
+        {
+          "target": "เลดี้แอนน์ คอร์เวน Lady Anne Corven",
+          "label": "แอนน์ คอร์เวน"
+        }
+      ],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "อีสต์พอร์ต East Port",
+          "label": "ตระกูลคอร์เวน"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "ลอร์ดคอลัม มอร์ริแกน Lord Callum Morrigan",
+    "titleTh": "ลอร์ดคอลัม มอร์ริแกน",
+    "titleEn": "Lord Callum Morrigan",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [
+        {
+          "target": "เลดี้มอร่าห์ แห่งตระกูลย่อยดาร์กมัวร์ Lady Moragh of Clan Darkmoor",
+          "label": "มอร่าห์"
+        }
+      ],
+      "children": [
+        {
+          "target": "ลอร์ดแบรนน็อก มอร์ริแกน Lord Brannoc Morrigan",
+          "label": "แบรนน็อก"
+        },
+        {
+          "target": "ทอร์ควิล มอร์ริแกน Torquil Morrigan",
+          "label": "ทอร์ควิล"
+        },
+        {
+          "target": "ไอโอนา มอร์ริแกน Iona Morrigan",
+          "label": "ไอโอนา"
+        }
+      ],
+      "siblings": [
+        {
+          "target": "เลดี้มาร์กา แห่งตระกูลมอร์ริแกน Lady Marga Morrigan-Ashwood",
+          "label": "มาร์กา"
+        },
+        {
+          "target": "ดักลาส มอร์ริแกน Douglas Morrigan",
+          "label": "ดักลาส"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลมอร์ริแกน House Morrigan",
+          "label": "มอร์ริแกน"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "ลอร์ดทอร์ริก แอชวูด Lord Torric Ashwood",
+    "titleTh": "ลอร์ดทอร์ริก แอชวูด",
+    "titleEn": "Lord Torric Ashwood",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดฮาร์แลน แอชวูด Lord Harlan Ashwood",
+          "label": "ฮาร์แลน"
+        }
+      ],
+      "mother": [
+        {
+          "target": "เลดี้มาร์กา แห่งตระกูลมอร์ริแกน Lady Marga Morrigan-Ashwood",
+          "label": "มาร์กา"
+        }
+      ],
+      "spouses": [
+        {
+          "target": "เลดี้ไอริส ไฮคลิฟฟ์-แอชวูด Lady Iris Highcliff-Ashwood",
+          "label": "ไอริส"
+        }
+      ],
+      "children": [
+        {
+          "target": "เอ็ดการ์ แอชวูด Edgar Ashwood",
+          "label": "เอ็ดการ์"
+        },
+        {
+          "target": "โรแวน แอชวูด Rowan Ashwood",
+          "label": "โรแวน"
+        },
+        {
+          "target": "ซิกนี แอชวูด Signy Ashwood",
+          "label": "ซิกนี"
+        },
+        {
+          "target": "กอร์ม ฟรอสต์ Gorm Frost",
+          "label": "กอร์ม"
+        }
+      ],
+      "siblings": [
+        {
+          "target": "เบรนนัน แอชวูด Brennan Ashwood",
+          "label": "เบรนนัน"
+        },
+        {
+          "target": "เฟรยา แอชวูด Freya Ashwood",
+          "label": "เฟรยา"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [
+        {
+          "target": "ฮาลวอร์ แอชวูด Halvor Ashwood",
+          "label": "อาฮาลวอร์"
+        },
+        {
+          "target": "ลอร์ดแบรนน็อก มอร์ริแกน Lord Brannoc Morrigan",
+          "label": "ลูกพี่ลูกน้อง แบรนน็อก"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ตระกูลแอชวูด House Ashwood",
+          "label": "แอชวูด"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "ลอร์ดทิเบอริอุส ลอว์เรนซ์ Lord Tiberius Laurence",
+    "titleTh": "ลอร์ดทิเบอริอุส ลอว์เรนซ์",
+    "titleEn": "Lord Tiberius Laurence",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [
+        {
+          "target": "เลดี้เซลินา แห่งเวสต์ฮาร์เบอร์ Lady Selina of Westharbor",
+          "label": "เซลินา"
+        }
+      ],
+      "children": [
+        {
+          "target": "ลอร์ดมาร์คัส ลอว์เรนซ์ Lord Marcus Laurence",
+          "label": "มาร์คัส"
+        },
+        {
+          "target": "พระราชินีอิซาเบลลา ลอว์เรนซ์-แวลเด้น Queen Consort Isabella Laurence-Valden",
+          "label": "อิซาเบลลา"
+        },
+        {
+          "target": "วิกเตอร์ ลอว์เรนซ์ Victor Laurence",
+          "label": "วิกเตอร์"
+        },
+        {
+          "target": "เอเลนอร์ ลอว์เรนซ์ Eleanor Laurence",
+          "label": "เอเลนอร์"
+        }
+      ],
+      "siblings": [
+        {
+          "target": "ลูคัส ลอว์เรนซ์ Lucas Laurence",
+          "label": "ลูคัส"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลลอว์เรนซ์ House Laurence",
+          "label": "ลอว์เรนซ์"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "ลอร์ดมอร์แกน แวลเด้น Lord Morgan Valden",
+    "titleTh": "ลอร์ดมอร์แกน แวลเด้น",
+    "titleEn": "Lord Morgan Valden",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "proposal",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [
+        {
+          "target": "ลอร์ดการ์ริก แวลเด้น Lord Garrick Valden",
+          "label": "การ์ริก"
+        }
+      ],
+      "siblings": [
+        {
+          "target": "กษัตริย์เอ็ดมุนด์ แวลเด้น ที่ 3 King Edmund III Valden",
+          "label": "เอ็ดมุนด์ที่ 3"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [
+        {
+          "target": "กษัตริย์เอ็ดมุนด์ แวลเด้น ที่ 4 King Edmund IV Valden",
+          "label": "หลานชาย เอ็ดมุนด์ที่ 4"
+        },
+        {
+          "target": "อัลเดน แวลเด้น Alden Valden",
+          "label": "หลานชาย อัลเดน"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ราชวงศ์แวลเด้น House Valden",
+          "label": "แวลเด้น"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "ลอร์ดมาร์คัส ลอว์เรนซ์ Lord Marcus Laurence",
+    "titleTh": "ลอร์ดมาร์คัส ลอว์เรนซ์",
+    "titleEn": "Lord Marcus Laurence",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดทิเบอริอุส ลอว์เรนซ์ Lord Tiberius Laurence",
+          "label": "ทิเบอริอุส"
+        }
+      ],
+      "mother": [
+        {
+          "target": "เลดี้เซลินา แห่งเวสต์ฮาร์เบอร์ Lady Selina of Westharbor",
+          "label": "เซลินา"
+        }
+      ],
+      "spouses": [
+        {
+          "target": "เลดี้ออเดรีย แห่งลัดโลว์ Lady Audrea of Ludlow",
+          "label": "ออเดรีย"
+        }
+      ],
+      "children": [
+        {
+          "target": "จูเลียน ลอว์เรนซ์ Julian Laurence",
+          "label": "จูเลียน"
+        },
+        {
+          "target": "เลดี้วิเวียน ลอว์เรนซ์ Lady Vivienne Laurence",
+          "label": "วิเวียน"
+        },
+        {
+          "target": "คาสซิอา ลอว์เรนซ์ Cassia Laurence",
+          "label": "คาสซิอา"
+        },
+        {
+          "target": "เซบาสเตียน ไทด์ Sebastian Tide",
+          "label": "เซบาสเตียน"
+        }
+      ],
+      "siblings": [
+        {
+          "target": "พระราชินีอิซาเบลลา ลอว์เรนซ์-แวลเด้น Queen Consort Isabella Laurence-Valden",
+          "label": "อิซาเบลลา"
+        },
+        {
+          "target": "วิกเตอร์ ลอว์เรนซ์ Victor Laurence",
+          "label": "วิกเตอร์"
+        },
+        {
+          "target": "เอเลนอร์ ลอว์เรนซ์ Eleanor Laurence",
+          "label": "เอเลนอร์"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [
+        {
+          "target": "เจ้าชายแคสเปียน แวลเด้น Prince Caspian Valden",
+          "label": "หลานชาย แคสเปียน"
+        },
+        {
+          "target": "เจ้าหญิงเอลีอาเนอร์ แวลเด้น Princess Elianor Valden",
+          "label": "หลานสาว เอลีอาเนอร์"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ตระกูลลอว์เรนซ์ House Laurence",
+          "label": "ลอว์เรนซ์"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "ลอร์ดลีอันเดอร์ แห่งสแตมป์ฟอร์ด Lord Leander of Stampford",
+    "titleTh": "ลอร์ดลีอันเดอร์ แห่งสแตมป์ฟอร์ด",
+    "titleEn": "Lord Leander of Stampford",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [
+        {
+          "target": "เลดี้ออเดรย์ ฮอลโลว์เวล Lady Audrey Hollowell",
+          "label": "ออเดรย์"
+        }
+      ],
+      "children": [
+        {
+          "target": "คลาริสซา ฮอลโลว์เวล Clarissa Hollowell",
+          "label": "คลาริสซา"
+        },
+        {
+          "target": "จูเลียส ฮอลโลว์เวล Julius Hollowell",
+          "label": "จูเลียส"
+        }
+      ],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลฮอลโลว์เวล House Hollowell",
+          "label": "ฮอลโลว์เวล"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "ลอร์ดอัลบัส ฮอลโลว์เวล Lord Albus Hollowell",
+    "titleTh": "ลอร์ดอัลบัส ฮอลโลว์เวล",
+    "titleEn": "Lord Albus Hollowell",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [
+        {
+          "target": "มาดามเบียทริซ ฮอลโลว์เวล Lady Beatrice Hollowell",
+          "label": "เบียทริซ"
+        }
+      ],
+      "children": [
+        {
+          "target": "ลอร์ดเลโอนาร์ด ฮอลโลว์เวล Lord Leonard Hollowell",
+          "label": "เลโอนาร์ด"
+        },
+        {
+          "target": "เลดี้ออเดรย์ ฮอลโลว์เวล Lady Audrey Hollowell",
+          "label": "ออเดรย์"
+        },
+        {
+          "target": "เซดริก ฮอลโลว์เวล Cedric Hollowell",
+          "label": "เซดริก"
+        },
+        {
+          "target": "อีดิธ ฮอลโลว์เวล Edith Hollowell",
+          "label": "อีดิธ"
+        }
+      ],
+      "siblings": [
+        {
+          "target": "เลดี้เฮเลนา แห่งฮอลโลว์เวล Lady Helena Hollowell-Highcliff",
+          "label": "เฮเลนา"
+        },
+        {
+          "target": "ลอร์ดอาเทอร์ ฮอลโลว์เวล Lord Arthur Hollowell",
+          "label": "อาเทอร์"
+        },
+        {
+          "target": "มาจิสเตอร์โครเนล ฮอลโลว์เวล Magister Cornel Hollowell",
+          "label": "โครเนล"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลฮอลโลว์เวล House Hollowell",
+          "label": "ฮอลโลว์เวล"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "ลอร์ดอาเทอร์ ฮอลโลว์เวล Lord Arthur Hollowell",
+    "titleTh": "ลอร์ดอาเทอร์ ฮอลโลว์เวล",
+    "titleEn": "Lord Arthur Hollowell",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "proposal",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [
+        {
+          "target": "มิรา ฮอลโลว์เวล Mira Hollowell",
+          "label": "มิรา"
+        },
+        {
+          "target": "เลดี้ฟิโอนา ฮอลโลว์เวล-มอร์ริแกน Lady Fiona Hollowell-Morrigan",
+          "label": "ฟิโอนา"
+        }
+      ],
+      "siblings": [
+        {
+          "target": "ลอร์ดอัลบัส ฮอลโลว์เวล Lord Albus Hollowell",
+          "label": "อัลบัส"
+        },
+        {
+          "target": "เลดี้เฮเลนา แห่งฮอลโลว์เวล Lady Helena Hollowell-Highcliff",
+          "label": "เฮเลนา"
+        },
+        {
+          "target": "มาจิสเตอร์โครเนล ฮอลโลว์เวล Magister Cornel Hollowell",
+          "label": "โครเนล"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [
+        {
+          "target": "เลดี้ออเดรย์ ฮอลโลว์เวล Lady Audrey Hollowell",
+          "label": "หลานสาว ออเดรย์"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ตระกูลฮอลโลว์เวล House Hollowell",
+          "label": "ฮอลโลว์เวล"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "ลอร์ดฮาร์แลน แอชวูด Lord Harlan Ashwood",
+    "titleTh": "ลอร์ดฮาร์แลน แอชวูด",
+    "titleEn": "Lord Harlan Ashwood",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [
+        {
+          "target": "เลดี้มาร์กา แห่งตระกูลมอร์ริแกน Lady Marga Morrigan-Ashwood",
+          "label": "มาร์กา"
+        }
+      ],
+      "children": [
+        {
+          "target": "ลอร์ดทอร์ริก แอชวูด Lord Torric Ashwood",
+          "label": "ทอร์ริก"
+        },
+        {
+          "target": "เบรนนัน แอชวูด Brennan Ashwood",
+          "label": "เบรนนัน"
+        },
+        {
+          "target": "เฟรยา แอชวูด Freya Ashwood",
+          "label": "เฟรยา"
+        }
+      ],
+      "siblings": [
+        {
+          "target": "ฮาลวอร์ แอชวูด Halvor Ashwood",
+          "label": "ฮาลวอร์"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลแอชวูด House Ashwood",
+          "label": "แอชวูด"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "ลอร์ดเบเนดิกต์ ไฮคลิฟฟ์ Lord Benedict Highcliff",
+    "titleTh": "ลอร์ดเบเนดิกต์ ไฮคลิฟฟ์",
+    "titleEn": "Lord Benedict Highcliff",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [
+        {
+          "target": "เลดี้เฮเลนา แห่งฮอลโลว์เวล Lady Helena Hollowell-Highcliff",
+          "label": "เฮเลนา"
+        }
+      ],
+      "children": [
+        {
+          "target": "ลอร์ดกอดวิน ไฮคลิฟฟ์ Lord Godwin Highcliff",
+          "label": "กอดวิน"
+        },
+        {
+          "target": "เลดี้ไอริส ไฮคลิฟฟ์-แอชวูด Lady Iris Highcliff-Ashwood",
+          "label": "ไอริส"
+        },
+        {
+          "target": "เซอร์ริชาร์ด ไฮคลิฟฟ์ Ser Richard Highcliff",
+          "label": "เซอร์ริชาร์ด"
+        },
+        {
+          "target": "เลดี้เฮเลน ไฮคลิฟฟ์-แวลเด้น Lady Helen Highcliff-Valden",
+          "label": "เฮเลน"
+        }
+      ],
+      "siblings": [
+        {
+          "target": "มาร์แชลโรแลนด์ ไฮคลิฟฟ์ Marshal Roland Highcliff",
+          "label": "โรแลนด์"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลไฮคลิฟฟ์ House Highcliff",
+          "label": "ไฮคลิฟฟ์"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "ลอร์ดเลโอนาร์ด ฮอลโลว์เวล Lord Leonard Hollowell",
+    "titleTh": "ลอร์ดเลโอนาร์ด ฮอลโลว์เวล",
+    "titleEn": "Lord Leonard Hollowell",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "proposal",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดอัลบัส ฮอลโลว์เวล Lord Albus Hollowell",
+          "label": "อัลบัส"
+        }
+      ],
+      "mother": [
+        {
+          "target": "มาดามเบียทริซ ฮอลโลว์เวล Lady Beatrice Hollowell",
+          "label": "เบียทริซ"
+        }
+      ],
+      "spouses": [],
+      "children": [
+        {
+          "target": "เลดี้คาสซานดรา ฮอลโลว์เวล-แวลเด้น Lady Cassandra Hollowell-Valden",
+          "label": "คาสซานดรา"
+        }
+      ],
+      "siblings": [
+        {
+          "target": "เลดี้ออเดรย์ ฮอลโลว์เวล Lady Audrey Hollowell",
+          "label": "ออเดรย์"
+        },
+        {
+          "target": "เซดริก ฮอลโลว์เวล Cedric Hollowell",
+          "label": "เซดริก"
+        },
+        {
+          "target": "อีดิธ ฮอลโลว์เวล Edith Hollowell",
+          "label": "อีดิธ"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลฮอลโลว์เวล House Hollowell",
+          "label": "ฮอลโลว์เวล"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "ลอร์ดแบรนน็อก มอร์ริแกน Lord Brannoc Morrigan",
+    "titleTh": "ลอร์ดแบรนน็อก มอร์ริแกน",
+    "titleEn": "Lord Brannoc Morrigan",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดคอลัม มอร์ริแกน Lord Callum Morrigan",
+          "label": "คอลัม"
+        }
+      ],
+      "mother": [
+        {
+          "target": "เลดี้มอร่าห์ แห่งตระกูลย่อยดาร์กมัวร์ Lady Moragh of Clan Darkmoor",
+          "label": "มอร่าห์"
+        }
+      ],
+      "spouses": [
+        {
+          "target": "เลดี้ฟิโอนา ฮอลโลว์เวล-มอร์ริแกน Lady Fiona Hollowell-Morrigan",
+          "label": "ฟิโอนา"
+        }
+      ],
+      "children": [
+        {
+          "target": "คีแรน มอร์ริแกน Kieran Morrigan",
+          "label": "คีแรน"
+        },
+        {
+          "target": "มาฟ มอร์ริแกน Maeve Morrigan",
+          "label": "มาฟ"
+        },
+        {
+          "target": "โรนัน มอร์ริแกน Ronan Morrigan",
+          "label": "โรนัน"
+        },
+        {
+          "target": "เกว็น มิสต์ Gwen Mist",
+          "label": "เกว็น"
+        }
+      ],
+      "siblings": [
+        {
+          "target": "ทอร์ควิล มอร์ริแกน Torquil Morrigan",
+          "label": "ทอร์ควิล"
+        },
+        {
+          "target": "ไอโอนา มอร์ริแกน Iona Morrigan",
+          "label": "ไอโอนา"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [
+        {
+          "target": "เลดี้มาร์กา แห่งตระกูลมอร์ริแกน Lady Marga Morrigan-Ashwood",
+          "label": "ป้ามาร์กา"
+        },
+        {
+          "target": "ลอร์ดทอร์ริก แอชวูด Lord Torric Ashwood",
+          "label": "ลูกพี่ลูกน้อง ทอร์ริก"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ตระกูลมอร์ริแกน House Morrigan",
+          "label": "มอร์ริแกน"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "ลูคัส ลอว์เรนซ์ Lucas Laurence",
+    "titleTh": "ลูคัส ลอว์เรนซ์",
+    "titleEn": "Lucas Laurence",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [
+        {
+          "target": "เนรา ลอว์เรนซ์ Nera Laurence",
+          "label": "เนรา"
+        }
+      ],
+      "siblings": [
+        {
+          "target": "ลอร์ดทิเบอริอุส ลอว์เรนซ์ Lord Tiberius Laurence",
+          "label": "ทิเบอริอุส"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลลอว์เรนซ์ House Laurence",
+          "label": "ลอว์เรนซ์"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "วาเรน สุรวาล Varen Suraval",
+    "titleTh": "วาเรน สุรวาล",
+    "titleEn": "Varen Suraval",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "proposal",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [
+        {
+          "target": "คาเลน สุรวาล Kaelen Suraval",
+          "label": "คาเลน"
+        }
+      ],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [
+        {
+          "target": "สุริยันต์ สุรวาล Suriyan Suraval",
+          "label": "บรรพชน สุริยันต์"
+        },
+        {
+          "target": "อาชูร์ สุรวาล Ashur Suraval",
+          "label": "ปฐมบรรพชน อาชูร์"
+        },
+        {
+          "target": "เรวา สุรวาล Reva Suraval",
+          "label": "บรรพชน เรวา"
+        },
+        {
+          "target": "พระแม่สุรวาล ปทุมขาว Lady Suraval the First",
+          "label": "บรรพชน พระแม่สุรวาล"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ตระกูลผู้ปกครองตระกูลแรกแห่งเวสเนส First Ruling Clan of Westness",
+          "label": "ตระกูลสุรวาล"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "วาเลเรียน แวลเด้น Valerian Valden",
+    "titleTh": "วาเลเรียน แวลเด้น",
+    "titleEn": "Valerian Valden",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดการ์ริก แวลเด้น Lord Garrick Valden",
+          "label": "การ์ริก"
+        }
+      ],
+      "mother": [
+        {
+          "target": "เลดี้เฮเลน ไฮคลิฟฟ์-แวลเด้น Lady Helen Highcliff-Valden",
+          "label": "เฮเลน"
+        }
+      ],
+      "spouses": [],
+      "children": [],
+      "siblings": [
+        {
+          "target": "คลารา แวลเด้น Clara Valden",
+          "label": "คลารา"
+        }
+      ],
+      "half_siblings": [
+        {
+          "target": "เอลวิน แวลเด้น Elwin Valden",
+          "label": "เอลวิน"
+        }
+      ],
+      "other_relatives": [
+        {
+          "target": "ดาเรียน ริเวอร์ส Darian Rivers",
+          "label": "ลูกพี่ลูกน้องสายหลัก ดาเรียน"
+        },
+        {
+          "target": "เจ้าชายแคสเปียน แวลเด้น Prince Caspian Valden",
+          "label": "ลูกพี่ลูกน้องสายหลัก แคสเปียน"
+        },
+        {
+          "target": "ลอร์ดกอดวิน ไฮคลิฟฟ์ Lord Godwin Highcliff",
+          "label": "ลุงฝั่งแม่ กอดวิน"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ราชวงศ์แวลเด้น House Valden",
+          "label": "แวลเด้น"
+        },
+        {
+          "target": "ตระกูลไฮคลิฟฟ์ House Highcliff",
+          "label": "ไฮคลิฟฟ์"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "วิกเตอร์ ลอว์เรนซ์ Victor Laurence",
+    "titleTh": "วิกเตอร์ ลอว์เรนซ์",
+    "titleEn": "Victor Laurence",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดทิเบอริอุส ลอว์เรนซ์ Lord Tiberius Laurence",
+          "label": "ทิเบอริอุส"
+        }
+      ],
+      "mother": [
+        {
+          "target": "เลดี้เซลินา แห่งเวสต์ฮาร์เบอร์ Lady Selina of Westharbor",
+          "label": "เซลินา"
+        }
+      ],
+      "spouses": [],
+      "children": [],
+      "siblings": [
+        {
+          "target": "ลอร์ดมาร์คัส ลอว์เรนซ์ Lord Marcus Laurence",
+          "label": "มาร์คัส"
+        },
+        {
+          "target": "พระราชินีอิซาเบลลา ลอว์เรนซ์-แวลเด้น Queen Consort Isabella Laurence-Valden",
+          "label": "อิซาเบลลา"
+        },
+        {
+          "target": "เอเลนอร์ ลอว์เรนซ์ Eleanor Laurence",
+          "label": "เอเลนอร์"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลลอว์เรนซ์ House Laurence",
+          "label": "ลอว์เรนซ์"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "สะฟียะฮ์ บินต์รามิล Safiyah bint Ramil",
+    "titleTh": "สะฟียะฮ์ บินต์รามิล",
+    "titleEn": "Safiyah bint Ramil",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
+    "stem": "หลินซู่เหยา Lin Suyao",
+    "titleTh": "หลินซู่เหยา",
+    "titleEn": "Lin Suyao",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
+    "stem": "อัลเดน แวลเด้น Alden Valden",
+    "titleTh": "อัลเดน แวลเด้น",
+    "titleEn": "Alden Valden",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "กษัตริย์เอ็ดมุนด์ แวลเด้น ที่ 3 King Edmund III Valden",
+          "label": "เอ็ดมุนด์ที่ 3"
+        }
+      ],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [
+        {
+          "target": "กษัตริย์เอ็ดมุนด์ แวลเด้น ที่ 4 King Edmund IV Valden",
+          "label": "เอ็ดมุนด์ที่ 4"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [
+        {
+          "target": "ลอร์ดการ์ริก แวลเด้น Lord Garrick Valden",
+          "label": "ลูกพี่ลูกน้องสายรอง การ์ริก"
+        },
+        {
+          "target": "เจ้าชายแคสเปียน แวลเด้น Prince Caspian Valden",
+          "label": "หลานชาย แคสเปียน"
+        },
+        {
+          "target": "เจ้าหญิงเอลีอาเนอร์ แวลเด้น Princess Elianor Valden",
+          "label": "หลานสาว เอลีอาเนอร์"
+        },
+        {
+          "target": "ดาเรียน ริเวอร์ส Darian Rivers",
+          "label": "หลานชายนอกสมรส ดาเรียน"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ราชวงศ์แวลเด้น House Valden",
+          "label": "แวลเด้น"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "อาร์คแคนทอร์ลูซิแอน ลูคาเรีย Arch-Cantor Lucian Lucaria",
+    "titleTh": "อาร์คแคนทอร์ลูซิแอน ลูคาเรีย",
+    "titleEn": "Arch-Cantor Lucian Lucaria",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "จักรพรรดิออร์เรน ลูคาเรีย ที่ 3 Emperor Orren III Lucaria",
+          "label": "ออร์เรนที่ 3"
+        }
+      ],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [
+        {
+          "target": "จักรพรรดิออร์เรน ลูคาเรีย ที่ 4 Emperor Orren IV Lucaria",
+          "label": "ออร์เรนที่ 4"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ราชวงศ์ลูคาเรีย House Lucaria",
+          "label": "ลูคาเรีย"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "อาร์เดน เวลล์ Arden Vell",
+    "titleTh": "อาร์เดน เวลล์",
+    "titleEn": "Arden Vell",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
+    "stem": "อิซาเบลลา ฟอน วัลเดน Isabella von Walden",
+    "titleTh": "อิซาเบลลา ฟอน วัลเดน",
+    "titleEn": "Isabella von Walden",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
+    "stem": "อีดิธ ฮอลโลว์เวล Edith Hollowell",
+    "titleTh": "อีดิธ ฮอลโลว์เวล",
+    "titleEn": "Edith Hollowell",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดอัลบัส ฮอลโลว์เวล Lord Albus Hollowell",
+          "label": "อัลบัส"
+        }
+      ],
+      "mother": [
+        {
+          "target": "มาดามเบียทริซ ฮอลโลว์เวล Lady Beatrice Hollowell",
+          "label": "เบียทริซ"
+        }
+      ],
+      "spouses": [],
+      "children": [],
+      "siblings": [
+        {
+          "target": "ลอร์ดเลโอนาร์ด ฮอลโลว์เวล Lord Leonard Hollowell",
+          "label": "เลโอนาร์ด"
+        },
+        {
+          "target": "เลดี้ออเดรย์ ฮอลโลว์เวล Lady Audrey Hollowell",
+          "label": "ออเดรย์"
+        },
+        {
+          "target": "เซดริก ฮอลโลว์เวล Cedric Hollowell",
+          "label": "เซดริก"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลฮอลโลว์เวล House Hollowell",
+          "label": "ฮอลโลว์เวล"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "ฮาลวอร์ แอชวูด Halvor Ashwood",
+    "titleTh": "ฮาลวอร์ แอชวูด",
+    "titleEn": "Halvor Ashwood",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [
+        {
+          "target": "เซรีน แอชวูด Seren Ashwood",
+          "label": "เซรีน"
+        }
+      ],
+      "siblings": [
+        {
+          "target": "ลอร์ดฮาร์แลน แอชวูด Lord Harlan Ashwood",
+          "label": "ฮาร์แลน"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [
+        {
+          "target": "ลอร์ดทอร์ริก แอชวูด Lord Torric Ashwood",
+          "label": "หลานชาย ทอร์ริก"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ตระกูลแอชวูด House Ashwood",
+          "label": "แอชวูด"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "เกว็น มิสต์ Gwen Mist",
+    "titleTh": "เกว็น มิสต์",
+    "titleEn": "Gwen Mist",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดแบรนน็อก มอร์ริแกน Lord Brannoc Morrigan",
+          "label": "แบรนน็อก"
+        }
+      ],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [
+        {
+          "target": "คีแรน มอร์ริแกน Kieran Morrigan",
+          "label": "คีแรน"
+        },
+        {
+          "target": "มาฟ มอร์ริแกน Maeve Morrigan",
+          "label": "มาฟ"
+        },
+        {
+          "target": "โรนัน มอร์ริแกน Ronan Morrigan",
+          "label": "โรนัน"
+        }
+      ],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลมอร์ริแกน House Morrigan",
+          "label": "มอร์ริแกน"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "เจ้าชายคาซิเมียร์ ลูคาเรีย Prince Casimir Lucaria",
+    "titleTh": "เจ้าชายคาซิเมียร์ ลูคาเรีย",
+    "titleEn": "Prince Casimir Lucaria",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "จักรพรรดิออร์เรน ลูคาเรีย ที่ 4 Emperor Orren IV Lucaria",
+          "label": "ออร์เรนที่ 4"
+        }
+      ],
+      "mother": [
+        {
+          "target": "จักรพรรดินีเซเลสทีน แห่งเวสต์ฮาร์เบอร์ Empress Celestine of Westharbor",
+          "label": "เซเลสทีน"
+        }
+      ],
+      "spouses": [],
+      "children": [
+        {
+          "target": "เจ้าชายโดเรียน ลูคาเรีย Prince Dorian Lucaria",
+          "label": "โดเรียน"
+        }
+      ],
+      "siblings": [
+        {
+          "target": "เจ้าชายวาเลอเรียน ลูคาเรีย Crown Prince Valerian Lucaria",
+          "label": "วาเลอเรียน"
+        },
+        {
+          "target": "เจ้าหญิงเซเรฟินา ลูคาเรีย Princess Serefina Lucaria",
+          "label": "เซเรฟินา"
+        }
+      ],
+      "half_siblings": [
+        {
+          "target": "คาเอลลัน มูนบอร์น Kaellan Moonborn",
+          "label": "คาเอลลัน"
+        }
+      ],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ราชวงศ์ลูคาเรีย House Lucaria",
+          "label": "ลูคาเรีย"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "เจ้าชายวาเลอเรียน ลูคาเรีย Crown Prince Valerian Lucaria",
+    "titleTh": "เจ้าชายวาเลอเรียน ลูคาเรีย",
+    "titleEn": "Crown Prince Valerian Lucaria",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "จักรพรรดิออร์เรน ลูคาเรีย ที่ 4 Emperor Orren IV Lucaria",
+          "label": "ออร์เรนที่ 4"
+        }
+      ],
+      "mother": [
+        {
+          "target": "จักรพรรดินีเซเลสทีน แห่งเวสต์ฮาร์เบอร์ Empress Celestine of Westharbor",
+          "label": "เซเลสทีน"
+        }
+      ],
+      "spouses": [
+        {
+          "target": "เจ้าหญิงคาทารินา แห่งรอสเซีย Princess Katarina of Roscea",
+          "label": "คาทารินา"
+        }
+      ],
+      "children": [
+        {
+          "target": "เจ้าชายเซบาสเตียน ลูคาเรีย Prince Sebastian Lucaria",
+          "label": "เซบาสเตียน"
+        },
+        {
+          "target": "เจ้าหญิงเอโลอีส ลูคาเรีย Princess Eloise Lucaria",
+          "label": "เอโลอีส"
+        },
+        {
+          "target": "เจ้าหญิงมีอาเรีย ลูคาเรีย Princess Miaria Lucaria",
+          "label": "มีอาเรีย"
+        }
+      ],
+      "siblings": [
+        {
+          "target": "เจ้าชายคาซิเมียร์ ลูคาเรีย Prince Casimir Lucaria",
+          "label": "คาซิเมียร์"
+        },
+        {
+          "target": "เจ้าหญิงเซเรฟินา ลูคาเรีย Princess Serefina Lucaria",
+          "label": "เซเรฟินา"
+        }
+      ],
+      "half_siblings": [
+        {
+          "target": "คาเอลลัน มูนบอร์น Kaellan Moonborn",
+          "label": "คาเอลลัน"
+        }
+      ],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ราชวงศ์ลูคาเรีย House Lucaria",
+          "label": "ลูคาเรีย"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "เจ้าชายเซบาสเตียน ลูคาเรีย Prince Sebastian Lucaria",
+    "titleTh": "เจ้าชายเซบาสเตียน ลูคาเรีย",
+    "titleEn": "Prince Sebastian Lucaria",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "เจ้าชายวาเลอเรียน ลูคาเรีย Crown Prince Valerian Lucaria",
+          "label": "วาเลอเรียน"
+        }
+      ],
+      "mother": [
+        {
+          "target": "เจ้าหญิงคาทารินา แห่งรอสเซีย Princess Katarina of Roscea",
+          "label": "คาทารินา"
+        }
+      ],
+      "spouses": [],
+      "children": [],
+      "siblings": [
+        {
+          "target": "เจ้าหญิงเอโลอีส ลูคาเรีย Princess Eloise Lucaria",
+          "label": "เอโลอีส"
+        },
+        {
+          "target": "เจ้าหญิงมีอาเรีย ลูคาเรีย Princess Miaria Lucaria",
+          "label": "มีอาเรีย"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ราชวงศ์ลูคาเรีย House Lucaria",
+          "label": "ลูคาเรีย"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "เจ้าชายเอ็ดวิน แวลเด้น Prince Edwin Valden",
+    "titleTh": "เจ้าชายเอ็ดวิน แวลเด้น",
+    "titleEn": "Prince Edwin Valden",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "เจ้าชายแคสเปียน แวลเด้น Prince Caspian Valden",
+          "label": "แคสเปียน"
+        }
+      ],
+      "mother": [
+        {
+          "target": "เลดี้คาสซานดรา ฮอลโลว์เวล-แวลเด้น Lady Cassandra Hollowell-Valden",
+          "label": "คาสซานดรา"
+        }
+      ],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ราชวงศ์แวลเด้น House Valden",
+          "label": "แวลเด้น"
+        },
+        {
+          "target": "ตระกูลฮอลโลว์เวล House Hollowell",
+          "label": "ฮอลโลว์เวล"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "เจ้าชายแคสเปียน แวลเด้น Prince Caspian Valden",
+    "titleTh": "เจ้าชายแคสเปียน แวลเด้น",
+    "titleEn": "Prince Caspian Valden",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "กษัตริย์เอ็ดมุนด์ แวลเด้น ที่ 4 King Edmund IV Valden",
+          "label": "เอ็ดมุนด์ที่ 4"
+        }
+      ],
+      "mother": [
+        {
+          "target": "พระราชินีอิซาเบลลา ลอว์เรนซ์-แวลเด้น Queen Consort Isabella Laurence-Valden",
+          "label": "อิซาเบลลา"
+        }
+      ],
+      "spouses": [
+        {
+          "target": "เลดี้คาสซานดรา ฮอลโลว์เวล-แวลเด้น Lady Cassandra Hollowell-Valden",
+          "label": "คาสซานดรา"
+        },
+        {
+          "target": "เลดี้แอนน์ คอร์เวน Lady Anne Corven",
+          "label": "แอนน์ คอร์เวน"
+        }
+      ],
+      "children": [
+        {
+          "target": "เจ้าชายเอ็ดวิน แวลเด้น Prince Edwin Valden",
+          "label": "เอ็ดวิน"
+        }
+      ],
+      "siblings": [
+        {
+          "target": "เจ้าหญิงเอลีอาเนอร์ แวลเด้น Princess Elianor Valden",
+          "label": "เอลีอาเนอร์"
+        }
+      ],
+      "half_siblings": [
+        {
+          "target": "ดาเรียน ริเวอร์ส Darian Rivers",
+          "label": "ดาเรียน"
+        }
+      ],
+      "other_relatives": [
+        {
+          "target": "ลอร์ดมาร์คัส ลอว์เรนซ์ Lord Marcus Laurence",
+          "label": "ลุงมาร์คัส"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ราชวงศ์แวลเด้น House Valden",
+          "label": "แวลเด้น"
+        },
+        {
+          "target": "ตระกูลลอว์เรนซ์ House Laurence",
+          "label": "ลอว์เรนซ์"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "เจ้าชายโดเรียน ลูคาเรีย Prince Dorian Lucaria",
+    "titleTh": "เจ้าชายโดเรียน ลูคาเรีย",
+    "titleEn": "Prince Dorian Lucaria",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "เจ้าชายคาซิเมียร์ ลูคาเรีย Prince Casimir Lucaria",
+          "label": "คาซิเมียร์"
+        }
+      ],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ราชวงศ์ลูคาเรีย House Lucaria",
+          "label": "ลูคาเรีย"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "เจ้าหญิงคาทารินา แห่งรอสเซีย Princess Katarina of Roscea",
+    "titleTh": "เจ้าหญิงคาทารินา แห่งรอสเซีย",
+    "titleEn": "Princess Katarina of Roscea",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [
+        {
+          "target": "เจ้าชายวาเลอเรียน ลูคาเรีย Crown Prince Valerian Lucaria",
+          "label": "วาเลอเรียน"
+        }
+      ],
+      "children": [
+        {
+          "target": "เจ้าชายเซบาสเตียน ลูคาเรีย Prince Sebastian Lucaria",
+          "label": "เซบาสเตียน"
+        },
+        {
+          "target": "เจ้าหญิงเอโลอีส ลูคาเรีย Princess Eloise Lucaria",
+          "label": "เอโลอีส"
+        },
+        {
+          "target": "เจ้าหญิงมีอาเรีย ลูคาเรีย Princess Miaria Lucaria",
+          "label": "มีอาเรีย"
+        }
+      ],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "สันนิบาตนครรัฐรอส The Roscean League",
+          "label": "สันนิบาตรอส"
+        },
+        {
+          "target": "ราชวงศ์ลูคาเรีย House Lucaria",
+          "label": "ลูคาเรีย"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "เจ้าหญิงมีอาเรีย ลูคาเรีย Princess Miaria Lucaria",
+    "titleTh": "เจ้าหญิงมีอาเรีย ลูคาเรีย",
+    "titleEn": "Princess Miaria Lucaria",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "เจ้าชายวาเลอเรียน ลูคาเรีย Crown Prince Valerian Lucaria",
+          "label": "วาเลอเรียน"
+        }
+      ],
+      "mother": [
+        {
+          "target": "เจ้าหญิงคาทารินา แห่งรอสเซีย Princess Katarina of Roscea",
+          "label": "คาทารินา"
+        }
+      ],
+      "spouses": [],
+      "children": [],
+      "siblings": [
+        {
+          "target": "เจ้าชายเซบาสเตียน ลูคาเรีย Prince Sebastian Lucaria",
+          "label": "เซบาสเตียน"
+        },
+        {
+          "target": "เจ้าหญิงเอโลอีส ลูคาเรีย Princess Eloise Lucaria",
+          "label": "เอโลอีส"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ราชวงศ์ลูคาเรีย House Lucaria",
+          "label": "ลูคาเรีย"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "เจ้าหญิงเซเรฟินา ลูคาเรีย Princess Serefina Lucaria",
+    "titleTh": "เจ้าหญิงเซเรฟินา ลูคาเรีย",
+    "titleEn": "Princess Serefina Lucaria",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "จักรพรรดิออร์เรน ลูคาเรีย ที่ 4 Emperor Orren IV Lucaria",
+          "label": "ออร์เรนที่ 4"
+        }
+      ],
+      "mother": [
+        {
+          "target": "จักรพรรดินีเซเลสทีน แห่งเวสต์ฮาร์เบอร์ Empress Celestine of Westharbor",
+          "label": "เซเลสทีน"
+        }
+      ],
+      "spouses": [],
+      "children": [],
+      "siblings": [
+        {
+          "target": "เจ้าชายวาเลอเรียน ลูคาเรีย Crown Prince Valerian Lucaria",
+          "label": "วาเลอเรียน"
+        },
+        {
+          "target": "เจ้าชายคาซิเมียร์ ลูคาเรีย Prince Casimir Lucaria",
+          "label": "คาซิเมียร์"
+        }
+      ],
+      "half_siblings": [
+        {
+          "target": "คาเอลลัน มูนบอร์น Kaellan Moonborn",
+          "label": "คาเอลลัน"
+        }
+      ],
+      "other_relatives": [
+        {
+          "target": "ไลแอนดรา แห่งหอดูดาวนอก Lyandra of the Outer-Spire",
+          "label": "บุตรบุญธรรม ไลแอนดรา"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ราชวงศ์ลูคาเรีย House Lucaria",
+          "label": "ลูคาเรีย"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "เจ้าหญิงเอลีอาเนอร์ แวลเด้น Princess Elianor Valden",
+    "titleTh": "เจ้าหญิงเอลีอาเนอร์ แวลเด้น",
+    "titleEn": "Princess Elianor Valden",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "กษัตริย์เอ็ดมุนด์ แวลเด้น ที่ 4 King Edmund IV Valden",
+          "label": "เอ็ดมุนด์ที่ 4"
+        }
+      ],
+      "mother": [
+        {
+          "target": "พระราชินีอิซาเบลลา ลอว์เรนซ์-แวลเด้น Queen Consort Isabella Laurence-Valden",
+          "label": "อิซาเบลลา"
+        }
+      ],
+      "spouses": [
+        {
+          "target": "เซอร์ริชาร์ด ไฮคลิฟฟ์ Ser Richard Highcliff",
+          "label": "เซอร์ริชาร์ด"
+        }
+      ],
+      "children": [
+        {
+          "target": "ไลรา ไฮคลิฟฟ์-แวลเด้น Lyra Highcliff-Valden",
+          "label": "ไลรา ไฮคลิฟฟ์-แวลเด้น"
+        }
+      ],
+      "siblings": [
+        {
+          "target": "เจ้าชายแคสเปียน แวลเด้น Prince Caspian Valden",
+          "label": "แคสเปียน"
+        }
+      ],
+      "half_siblings": [
+        {
+          "target": "ดาเรียน ริเวอร์ส Darian Rivers",
+          "label": "ดาเรียน"
+        }
+      ],
+      "other_relatives": [
+        {
+          "target": "ลอร์ดมาร์คัส ลอว์เรนซ์ Lord Marcus Laurence",
+          "label": "ลุงมาร์คัส"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ราชวงศ์แวลเด้น House Valden",
+          "label": "แวลเด้น"
+        },
+        {
+          "target": "ตระกูลลอว์เรนซ์ House Laurence",
+          "label": "ลอว์เรนซ์"
+        },
+        {
+          "target": "ตระกูลไฮคลิฟฟ์ House Highcliff",
+          "label": "ไฮคลิฟฟ์"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "เจ้าหญิงเอโลอีส ลูคาเรีย Princess Eloise Lucaria",
+    "titleTh": "เจ้าหญิงเอโลอีส ลูคาเรีย",
+    "titleEn": "Princess Eloise Lucaria",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "เจ้าชายวาเลอเรียน ลูคาเรีย Crown Prince Valerian Lucaria",
+          "label": "วาเลอเรียน"
+        }
+      ],
+      "mother": [
+        {
+          "target": "เจ้าหญิงคาทารินา แห่งรอสเซีย Princess Katarina of Roscea",
+          "label": "คาทารินา"
+        }
+      ],
+      "spouses": [],
+      "children": [],
+      "siblings": [
+        {
+          "target": "เจ้าชายเซบาสเตียน ลูคาเรีย Prince Sebastian Lucaria",
+          "label": "เซบาสเตียน"
+        },
+        {
+          "target": "เจ้าหญิงมีอาเรีย ลูคาเรีย Princess Miaria Lucaria",
+          "label": "มีอาเรีย"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ราชวงศ์ลูคาเรีย House Lucaria",
+          "label": "ลูคาเรีย"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "เฉิน กวงเหวิน Chen Guangwen",
+    "titleTh": "เฉิน กวงเหวิน",
+    "titleEn": "Chen Guangwen",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
+    "stem": "เฉินเหวินไผ่ Chen Wenpai",
+    "titleTh": "เฉินเหวินไผ่",
+    "titleEn": "Chen Wenpai",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
+    "stem": "เซดริก ฮอลโลว์เวล Cedric Hollowell",
+    "titleTh": "เซดริก ฮอลโลว์เวล",
+    "titleEn": "Cedric Hollowell",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดอัลบัส ฮอลโลว์เวล Lord Albus Hollowell",
+          "label": "อัลบัส"
+        }
+      ],
+      "mother": [
+        {
+          "target": "มาดามเบียทริซ ฮอลโลว์เวล Lady Beatrice Hollowell",
+          "label": "เบียทริซ"
+        }
+      ],
+      "spouses": [],
+      "children": [
+        {
+          "target": "ไครอน สปายร์ Chiron Spire",
+          "label": "ไครอน"
+        }
+      ],
+      "siblings": [
+        {
+          "target": "ลอร์ดเลโอนาร์ด ฮอลโลว์เวล Lord Leonard Hollowell",
+          "label": "เลโอนาร์ด"
+        },
+        {
+          "target": "เลดี้ออเดรย์ ฮอลโลว์เวล Lady Audrey Hollowell",
+          "label": "ออเดรย์"
+        },
+        {
+          "target": "อีดิธ ฮอลโลว์เวล Edith Hollowell",
+          "label": "อีดิธ"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลฮอลโลว์เวล House Hollowell",
+          "label": "ฮอลโลว์เวล"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "เซบาสเตียน ไทด์ Sebastian Tide",
+    "titleTh": "เซบาสเตียน ไทด์",
+    "titleEn": "Sebastian Tide",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดมาร์คัส ลอว์เรนซ์ Lord Marcus Laurence",
+          "label": "มาร์คัส"
+        }
+      ],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [
+        {
+          "target": "จูเลียน ลอว์เรนซ์ Julian Laurence",
+          "label": "จูเลียน"
+        },
+        {
+          "target": "เลดี้วิเวียน ลอว์เรนซ์ Lady Vivienne Laurence",
+          "label": "วิเวียน"
+        },
+        {
+          "target": "คาสซิอา ลอว์เรนซ์ Cassia Laurence",
+          "label": "คาสซิอา"
+        }
+      ],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลลอว์เรนซ์ House Laurence",
+          "label": "ลอว์เรนซ์"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "เซรีน แอชวูด Seren Ashwood",
+    "titleTh": "เซรีน แอชวูด",
+    "titleEn": "Seren Ashwood",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ฮาลวอร์ แอชวูด Halvor Ashwood",
+          "label": "ฮาลวอร์"
+        }
+      ],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลแอชวูด House Ashwood",
+          "label": "แอชวูด"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "เซอร์กาเรธ ไฮคลิฟฟ์ Ser Gareth Highcliff",
+    "titleTh": "เซอร์กาเรธ ไฮคลิฟฟ์",
+    "titleEn": "Ser Gareth Highcliff",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดกอดวิน ไฮคลิฟฟ์ Lord Godwin Highcliff",
+          "label": "กอดวิน"
+        }
+      ],
+      "mother": [
+        {
+          "target": "เลดี้มาร์กาเรต แห่งสโตนไฮม์ Lady Margaret of Stoneheim",
+          "label": "มาร์กาเรต"
+        }
+      ],
+      "spouses": [],
+      "children": [],
+      "siblings": [
+        {
+          "target": "โรซาลินด์ ไฮคลิฟฟ์ Rosalind Highcliff",
+          "label": "โรซาลินด์"
+        },
+        {
+          "target": "ธีโอ ไฮคลิฟฟ์ Theo Highcliff",
+          "label": "ธีโอ"
+        }
+      ],
+      "half_siblings": [
+        {
+          "target": "จูเลียน คลิฟฟ์ Julian Cliff",
+          "label": "จูเลียน คลิฟฟ์"
+        }
+      ],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลไฮคลิฟฟ์ House Highcliff",
+          "label": "ไฮคลิฟฟ์"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "เซอร์ริชาร์ด ไฮคลิฟฟ์ Ser Richard Highcliff",
+    "titleTh": "เซอร์ริชาร์ด ไฮคลิฟฟ์",
+    "titleEn": "Ser Richard Highcliff",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดเบเนดิกต์ ไฮคลิฟฟ์ Lord Benedict Highcliff",
+          "label": "เบเนดิกต์"
+        }
+      ],
+      "mother": [
+        {
+          "target": "เลดี้เฮเลนา แห่งฮอลโลว์เวล Lady Helena Hollowell-Highcliff",
+          "label": "เฮเลนา"
+        }
+      ],
+      "spouses": [
+        {
+          "target": "เจ้าหญิงเอลีอาเนอร์ แวลเด้น Princess Elianor Valden",
+          "label": "เอลีอาเนอร์"
+        }
+      ],
+      "children": [
+        {
+          "target": "ไลรา ไฮคลิฟฟ์-แวลเด้น Lyra Highcliff-Valden",
+          "label": "ไลรา ไฮคลิฟฟ์-แวลเด้น"
+        }
+      ],
+      "siblings": [
+        {
+          "target": "ลอร์ดกอดวิน ไฮคลิฟฟ์ Lord Godwin Highcliff",
+          "label": "กอดวิน"
+        },
+        {
+          "target": "เลดี้ไอริส ไฮคลิฟฟ์-แอชวูด Lady Iris Highcliff-Ashwood",
+          "label": "ไอริส"
+        },
+        {
+          "target": "เลดี้เฮเลน ไฮคลิฟฟ์-แวลเด้น Lady Helen Highcliff-Valden",
+          "label": "เฮเลน"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลไฮคลิฟฟ์ House Highcliff",
+          "label": "ไฮคลิฟฟ์"
+        },
+        {
+          "target": "ราชวงศ์แวลเด้น House Valden",
+          "label": "แวลเด้น"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "เนรา ลอว์เรนซ์ Nera Laurence",
+    "titleTh": "เนรา ลอว์เรนซ์",
+    "titleEn": "Nera Laurence",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลูคัส ลอว์เรนซ์ Lucas Laurence",
+          "label": "ลูคัส"
+        }
+      ],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [
+        {
+          "target": "ลอร์ดมาร์คัส ลอว์เรนซ์ Lord Marcus Laurence",
+          "label": "ลูกพี่ลูกน้อง มาร์คัส"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ตระกูลลอว์เรนซ์ House Laurence",
+          "label": "ลอว์เรนซ์"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "เนสซา เฟน Nessa Fenn",
+    "titleTh": "เนสซา เฟน",
+    "titleEn": "Nessa Fenn",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
+    "stem": "เบรนนัน แอชวูด Brennan Ashwood",
+    "titleTh": "เบรนนัน แอชวูด",
+    "titleEn": "Brennan Ashwood",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดฮาร์แลน แอชวูด Lord Harlan Ashwood",
+          "label": "ฮาร์แลน"
+        }
+      ],
+      "mother": [
+        {
+          "target": "เลดี้มาร์กา แห่งตระกูลมอร์ริแกน Lady Marga Morrigan-Ashwood",
+          "label": "มาร์กา"
+        }
+      ],
+      "spouses": [],
+      "children": [
+        {
+          "target": "ทอร์สติน แอชวูด Torstein Ashwood",
+          "label": "ทอร์สติน"
+        }
+      ],
+      "siblings": [
+        {
+          "target": "ลอร์ดทอร์ริก แอชวูด Lord Torric Ashwood",
+          "label": "ทอร์ริก"
+        },
+        {
+          "target": "เฟรยา แอชวูด Freya Ashwood",
+          "label": "เฟรยา"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลแอชวูด House Ashwood",
+          "label": "แอชวูด"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "เฟรยา แอชวูด Freya Ashwood",
+    "titleTh": "เฟรยา แอชวูด",
+    "titleEn": "Freya Ashwood",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดฮาร์แลน แอชวูด Lord Harlan Ashwood",
+          "label": "ฮาร์แลน"
+        }
+      ],
+      "mother": [
+        {
+          "target": "เลดี้มาร์กา แห่งตระกูลมอร์ริแกน Lady Marga Morrigan-Ashwood",
+          "label": "มาร์กา"
+        }
+      ],
+      "spouses": [],
+      "children": [],
+      "siblings": [
+        {
+          "target": "ลอร์ดทอร์ริก แอชวูด Lord Torric Ashwood",
+          "label": "ทอร์ริก"
+        },
+        {
+          "target": "เบรนนัน แอชวูด Brennan Ashwood",
+          "label": "เบรนนัน"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลแอชวูด House Ashwood",
+          "label": "แอชวูด"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "เลดี้คาสซานดรา ฮอลโลว์เวล-แวลเด้น Lady Cassandra Hollowell-Valden",
+    "titleTh": "เลดี้คาสซานดรา ฮอลโลว์เวล-แวลเด้น",
+    "titleEn": "Lady Cassandra Hollowell-Valden",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดเลโอนาร์ด ฮอลโลว์เวล Lord Leonard Hollowell",
+          "label": "เลโอนาร์ด"
+        }
+      ],
+      "mother": [],
+      "spouses": [
+        {
+          "target": "เจ้าชายแคสเปียน แวลเด้น Prince Caspian Valden",
+          "label": "แคสเปียน"
+        }
+      ],
+      "children": [
+        {
+          "target": "เจ้าชายเอ็ดวิน แวลเด้น Prince Edwin Valden",
+          "label": "เอ็ดวิน"
+        }
+      ],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [
+        {
+          "target": "เลดี้ออเดรย์ ฮอลโลว์เวล Lady Audrey Hollowell",
+          "label": "ป้าออเดรย์"
+        },
+        {
+          "target": "อีดิธ ฮอลโลว์เวล Edith Hollowell",
+          "label": "ป้าอีดิธ"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ตระกูลฮอลโลว์เวล House Hollowell",
+          "label": "ฮอลโลว์เวล"
+        },
+        {
+          "target": "ราชวงศ์แวลเด้น House Valden",
+          "label": "แวลเด้น"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "เลดี้ฟิโอนา ฮอลโลว์เวล-มอร์ริแกน Lady Fiona Hollowell-Morrigan",
+    "titleTh": "เลดี้ฟิโอนา ฮอลโลว์เวล-มอร์ริแกน",
+    "titleEn": "Lady Fiona Hollowell-Morrigan",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดอาเทอร์ ฮอลโลว์เวล Lord Arthur Hollowell",
+          "label": "อาเทอร์"
+        }
+      ],
+      "mother": [],
+      "spouses": [
+        {
+          "target": "ลอร์ดแบรนน็อก มอร์ริแกน Lord Brannoc Morrigan",
+          "label": "แบรนน็อก"
+        }
+      ],
+      "children": [
+        {
+          "target": "คีแรน มอร์ริแกน Kieran Morrigan",
+          "label": "คีแรน"
+        },
+        {
+          "target": "มาฟ มอร์ริแกน Maeve Morrigan",
+          "label": "มาฟ"
+        },
+        {
+          "target": "โรนัน มอร์ริแกน Ronan Morrigan",
+          "label": "โรนัน"
+        }
+      ],
+      "siblings": [
+        {
+          "target": "มิรา ฮอลโลว์เวล Mira Hollowell",
+          "label": "มิรา"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลฮอลโลว์เวล House Hollowell",
+          "label": "ฮอลโลว์เวล"
+        },
+        {
+          "target": "ตระกูลมอร์ริแกน House Morrigan",
+          "label": "มอร์ริแกน"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "เลดี้มอร่าห์ แห่งตระกูลย่อยดาร์กมัวร์ Lady Moragh of Clan Darkmoor",
+    "titleTh": "เลดี้มอร่าห์ แห่งตระกูลย่อยดาร์กมัวร์",
+    "titleEn": "Lady Moragh of Clan Darkmoor",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [
+        {
+          "target": "ลอร์ดคอลัม มอร์ริแกน Lord Callum Morrigan",
+          "label": "คอลัม"
+        }
+      ],
+      "children": [
+        {
+          "target": "ลอร์ดแบรนน็อก มอร์ริแกน Lord Brannoc Morrigan",
+          "label": "แบรนน็อก"
+        },
+        {
+          "target": "ทอร์ควิล มอร์ริแกน Torquil Morrigan",
+          "label": "ทอร์ควิล"
+        },
+        {
+          "target": "ไอโอนา มอร์ริแกน Iona Morrigan",
+          "label": "ไอโอนา"
+        }
+      ],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลมอร์ริแกน House Morrigan",
+          "label": "มอร์ริแกน"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "เลดี้มาร์กา แห่งตระกูลมอร์ริแกน Lady Marga Morrigan-Ashwood",
+    "titleTh": "เลดี้มาร์กา แห่งตระกูลมอร์ริแกน",
+    "titleEn": "Lady Marga Morrigan-Ashwood",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [
+        {
+          "target": "ลอร์ดฮาร์แลน แอชวูด Lord Harlan Ashwood",
+          "label": "ฮาร์แลน"
+        }
+      ],
+      "children": [
+        {
+          "target": "ลอร์ดทอร์ริก แอชวูด Lord Torric Ashwood",
+          "label": "ทอร์ริก"
+        },
+        {
+          "target": "เบรนนัน แอชวูด Brennan Ashwood",
+          "label": "เบรนนัน"
+        },
+        {
+          "target": "เฟรยา แอชวูด Freya Ashwood",
+          "label": "เฟรยา"
+        }
+      ],
+      "siblings": [
+        {
+          "target": "ลอร์ดคอลัม มอร์ริแกน Lord Callum Morrigan",
+          "label": "คอลัม"
+        },
+        {
+          "target": "ดักลาส มอร์ริแกน Douglas Morrigan",
+          "label": "ดักลาส"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [
+        {
+          "target": "ซิกนี แอชวูด Signy Ashwood",
+          "label": "หลานสาว ซิกนี"
+        },
+        {
+          "target": "ลอร์ดแบรนน็อก มอร์ริแกน Lord Brannoc Morrigan",
+          "label": "หลานชาย แบรนน็อก"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ตระกูลมอร์ริแกน House Morrigan",
+          "label": "มอร์ริแกน"
+        },
+        {
+          "target": "ตระกูลแอชวูด House Ashwood",
+          "label": "แอชวูด"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "เลดี้มาร์กาเรต แห่งสโตนไฮม์ Lady Margaret of Stoneheim",
+    "titleTh": "เลดี้มาร์กาเรต แห่งสโตนไฮม์",
+    "titleEn": "Lady Margaret of Stoneheim",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [
+        {
+          "target": "ลอร์ดกอดวิน ไฮคลิฟฟ์ Lord Godwin Highcliff",
+          "label": "กอดวิน"
+        }
+      ],
+      "children": [
+        {
+          "target": "เซอร์กาเรธ ไฮคลิฟฟ์ Ser Gareth Highcliff",
+          "label": "กาเรธ"
+        },
+        {
+          "target": "โรซาลินด์ ไฮคลิฟฟ์ Rosalind Highcliff",
+          "label": "โรซาลินด์"
+        },
+        {
+          "target": "ธีโอ ไฮคลิฟฟ์ Theo Highcliff",
+          "label": "ธีโอ"
+        }
+      ],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลไฮคลิฟฟ์ House Highcliff",
+          "label": "ไฮคลิฟฟ์"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "เลดี้วิเวียน ลอว์เรนซ์ Lady Vivienne Laurence",
+    "titleTh": "เลดี้วิเวียน ลอว์เรนซ์",
+    "titleEn": "Lady Vivienne Laurence",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดมาร์คัส ลอว์เรนซ์ Lord Marcus Laurence",
+          "label": "มาร์คัส"
+        }
+      ],
+      "mother": [
+        {
+          "target": "เลดี้ออเดรีย แห่งลัดโลว์ Lady Audrea of Ludlow",
+          "label": "ออเดรีย"
+        }
+      ],
+      "spouses": [],
+      "children": [],
+      "siblings": [
+        {
+          "target": "จูเลียน ลอว์เรนซ์ Julian Laurence",
+          "label": "จูเลียน"
+        },
+        {
+          "target": "คาสซิอา ลอว์เรนซ์ Cassia Laurence",
+          "label": "คาสซิอา"
+        }
+      ],
+      "half_siblings": [
+        {
+          "target": "เซบาสเตียน ไทด์ Sebastian Tide",
+          "label": "เซบาสเตียน"
+        }
+      ],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลลอว์เรนซ์ House Laurence",
+          "label": "ลอว์เรนซ์"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "เลดี้ออเดรย์ ฮอลโลว์เวล Lady Audrey Hollowell",
+    "titleTh": "เลดี้ออเดรย์ ฮอลโลว์เวล",
+    "titleEn": "Lady Audrey Hollowell",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดอัลบัส ฮอลโลว์เวล Lord Albus Hollowell",
+          "label": "อัลบัส"
+        }
+      ],
+      "mother": [
+        {
+          "target": "มาดามเบียทริซ ฮอลโลว์เวล Lady Beatrice Hollowell",
+          "label": "เบียทริซ"
+        }
+      ],
+      "spouses": [
+        {
+          "target": "ลอร์ดลีอันเดอร์ แห่งสแตมป์ฟอร์ด Lord Leander of Stampford",
+          "label": "ลีอันเดอร์"
+        }
+      ],
+      "children": [
+        {
+          "target": "คลาริสซา ฮอลโลว์เวล Clarissa Hollowell",
+          "label": "คลาริสซา"
+        },
+        {
+          "target": "จูเลียส ฮอลโลว์เวล Julius Hollowell",
+          "label": "จูเลียส"
+        }
+      ],
+      "siblings": [
+        {
+          "target": "ลอร์ดเลโอนาร์ด ฮอลโลว์เวล Lord Leonard Hollowell",
+          "label": "เลโอนาร์ด"
+        },
+        {
+          "target": "เซดริก ฮอลโลว์เวล Cedric Hollowell",
+          "label": "เซดริก"
+        },
+        {
+          "target": "อีดิธ ฮอลโลว์เวล Edith Hollowell",
+          "label": "อีดิธ"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [
+        {
+          "target": "เลดี้คาสซานดรา ฮอลโลว์เวล-แวลเด้น Lady Cassandra Hollowell-Valden",
+          "label": "หลานสาว คาสซานดรา"
+        },
+        {
+          "target": "มาจิสเตอร์โครเนล ฮอลโลว์เวล Magister Cornel Hollowell",
+          "label": "อาโครเนล"
+        },
+        {
+          "target": "เลดี้เฮเลนา แห่งฮอลโลว์เวล Lady Helena Hollowell-Highcliff",
+          "label": "ป้าเฮเลนา"
+        },
+        {
+          "target": "ลอร์ดกอดวิน ไฮคลิฟฟ์ Lord Godwin Highcliff",
+          "label": "ลูกพี่ลูกน้อง กอดวิน"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ตระกูลฮอลโลว์เวล House Hollowell",
+          "label": "ฮอลโลว์เวล"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "เลดี้ออเดรีย แห่งลัดโลว์ Lady Audrea of Ludlow",
+    "titleTh": "เลดี้ออเดรีย แห่งลัดโลว์",
+    "titleEn": "Lady Audrea of Ludlow",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [
+        {
+          "target": "ลอร์ดมาร์คัส ลอว์เรนซ์ Lord Marcus Laurence",
+          "label": "มาร์คัส"
+        }
+      ],
+      "children": [
+        {
+          "target": "จูเลียน ลอว์เรนซ์ Julian Laurence",
+          "label": "จูเลียน"
+        },
+        {
+          "target": "เลดี้วิเวียน ลอว์เรนซ์ Lady Vivienne Laurence",
+          "label": "วิเวียน"
+        },
+        {
+          "target": "คาสซิอา ลอว์เรนซ์ Cassia Laurence",
+          "label": "คาสซิอา"
+        }
+      ],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลลอว์เรนซ์ House Laurence",
+          "label": "ลอว์เรนซ์"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "เลดี้เซลินา แห่งเวสต์ฮาร์เบอร์ Lady Selina of Westharbor",
+    "titleTh": "เลดี้เซลินา แห่งเวสต์ฮาร์เบอร์",
+    "titleEn": "Lady Selina of Westharbor",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [
+        {
+          "target": "ลอร์ดทิเบอริอุส ลอว์เรนซ์ Lord Tiberius Laurence",
+          "label": "ทิเบอริอุส"
+        }
+      ],
+      "children": [
+        {
+          "target": "ลอร์ดมาร์คัส ลอว์เรนซ์ Lord Marcus Laurence",
+          "label": "มาร์คัส"
+        },
+        {
+          "target": "พระราชินีอิซาเบลลา ลอว์เรนซ์-แวลเด้น Queen Consort Isabella Laurence-Valden",
+          "label": "อิซาเบลลา"
+        },
+        {
+          "target": "วิกเตอร์ ลอว์เรนซ์ Victor Laurence",
+          "label": "วิกเตอร์"
+        },
+        {
+          "target": "เอเลนอร์ ลอว์เรนซ์ Eleanor Laurence",
+          "label": "เอเลนอร์"
+        }
+      ],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [
+        {
+          "target": "จูเลียน ลอว์เรนซ์ Julian Laurence",
+          "label": "หลานชาย จูเลียน"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ตระกูลลอว์เรนซ์ House Laurence",
+          "label": "ลอว์เรนซ์"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "เลดี้เฮเลน ไฮคลิฟฟ์-แวลเด้น Lady Helen Highcliff-Valden",
+    "titleTh": "เลดี้เฮเลน ไฮคลิฟฟ์-แวลเด้น",
+    "titleEn": "Lady Helen Highcliff-Valden",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "proposal",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดเบเนดิกต์ ไฮคลิฟฟ์ Lord Benedict Highcliff",
+          "label": "เบเนดิกต์"
+        }
+      ],
+      "mother": [
+        {
+          "target": "เลดี้เฮเลนา แห่งฮอลโลว์เวล Lady Helena Hollowell-Highcliff",
+          "label": "เฮเลนา"
+        }
+      ],
+      "spouses": [
+        {
+          "target": "ลอร์ดการ์ริก แวลเด้น Lord Garrick Valden",
+          "label": "การ์ริก"
+        }
+      ],
+      "children": [
+        {
+          "target": "คลารา แวลเด้น Clara Valden",
+          "label": "คลารา"
+        },
+        {
+          "target": "วาเลเรียน แวลเด้น Valerian Valden",
+          "label": "วาเลเรียน"
+        }
+      ],
+      "siblings": [
+        {
+          "target": "ลอร์ดกอดวิน ไฮคลิฟฟ์ Lord Godwin Highcliff",
+          "label": "กอดวิน"
+        },
+        {
+          "target": "เลดี้ไอริส ไฮคลิฟฟ์-แอชวูด Lady Iris Highcliff-Ashwood",
+          "label": "ไอริส"
+        },
+        {
+          "target": "เซอร์ริชาร์ด ไฮคลิฟฟ์ Ser Richard Highcliff",
+          "label": "เซอร์ริชาร์ด"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [
+        {
+          "target": "เอลวิน แวลเด้น Elwin Valden",
+          "label": "ลูกเลี้ยง เอลวิน"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ตระกูลไฮคลิฟฟ์ House Highcliff",
+          "label": "ไฮคลิฟฟ์"
+        },
+        {
+          "target": "ราชวงศ์แวลเด้น House Valden",
+          "label": "แวลเด้น"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "เลดี้เฮเลนา แห่งฮอลโลว์เวล Lady Helena Hollowell-Highcliff",
+    "titleTh": "เลดี้เฮเลนา แห่งฮอลโลว์เวล",
+    "titleEn": "Lady Helena Hollowell-Highcliff",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [
+        {
+          "target": "ลอร์ดเบเนดิกต์ ไฮคลิฟฟ์ Lord Benedict Highcliff",
+          "label": "เบเนดิกต์"
+        }
+      ],
+      "children": [
+        {
+          "target": "ลอร์ดกอดวิน ไฮคลิฟฟ์ Lord Godwin Highcliff",
+          "label": "กอดวิน"
+        },
+        {
+          "target": "เลดี้ไอริส ไฮคลิฟฟ์-แอชวูด Lady Iris Highcliff-Ashwood",
+          "label": "ไอริส"
+        },
+        {
+          "target": "เซอร์ริชาร์ด ไฮคลิฟฟ์ Ser Richard Highcliff",
+          "label": "เซอร์ริชาร์ด"
+        },
+        {
+          "target": "เลดี้เฮเลน ไฮคลิฟฟ์-แวลเด้น Lady Helen Highcliff-Valden",
+          "label": "เฮเลน"
+        }
+      ],
+      "siblings": [
+        {
+          "target": "ลอร์ดอัลบัส ฮอลโลว์เวล Lord Albus Hollowell",
+          "label": "อัลบัส"
+        },
+        {
+          "target": "ลอร์ดอาเทอร์ ฮอลโลว์เวล Lord Arthur Hollowell",
+          "label": "อาเทอร์"
+        },
+        {
+          "target": "มาจิสเตอร์โครเนล ฮอลโลว์เวล Magister Cornel Hollowell",
+          "label": "โครเนล"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [
+        {
+          "target": "โรซาลินด์ ไฮคลิฟฟ์ Rosalind Highcliff",
+          "label": "หลานสาว โรซาลินด์"
+        },
+        {
+          "target": "เลดี้ออเดรย์ ฮอลโลว์เวล Lady Audrey Hollowell",
+          "label": "หลานสาว ออเดรย์"
+        },
+        {
+          "target": "ลอร์ดอัลบัส ฮอลโลว์เวล Lord Albus Hollowell",
+          "label": "พี่ชาย/น้องชาย อัลบัส"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ตระกูลฮอลโลว์เวล House Hollowell",
+          "label": "ฮอลโลว์เวล"
+        },
+        {
+          "target": "ตระกูลไฮคลิฟฟ์ House Highcliff",
+          "label": "ไฮคลิฟฟ์"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "เลดี้แอนน์ คอร์เวน Lady Anne Corven",
+    "titleTh": "เลดี้แอนน์ คอร์เวน",
+    "titleEn": "Lady Anne Corven",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดกาเรธ คอร์เวน Lord Gareth Corven",
+          "label": "กาเรธ คอร์เวน"
+        }
+      ],
+      "mother": [],
+      "spouses": [
+        {
+          "target": "เจ้าชายแคสเปียน แวลเด้น Prince Caspian Valden",
+          "label": "แคสเปียน"
+        }
+      ],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "อีสต์พอร์ต East Port",
+          "label": "ตระกูลคอร์เวน"
+        },
+        {
+          "target": "ราชวงศ์แวลเด้น House Valden",
+          "label": "แวลเด้น"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "เลดี้ไอริส ไฮคลิฟฟ์-แอชวูด Lady Iris Highcliff-Ashwood",
+    "titleTh": "เลดี้ไอริส ไฮคลิฟฟ์-แอชวูด",
+    "titleEn": "Lady Iris Highcliff-Ashwood",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดเบเนดิกต์ ไฮคลิฟฟ์ Lord Benedict Highcliff",
+          "label": "เบเนดิกต์"
+        }
+      ],
+      "mother": [
+        {
+          "target": "เลดี้เฮเลนา แห่งฮอลโลว์เวล Lady Helena Hollowell-Highcliff",
+          "label": "เฮเลนา"
+        }
+      ],
+      "spouses": [
+        {
+          "target": "ลอร์ดทอร์ริก แอชวูด Lord Torric Ashwood",
+          "label": "ทอร์ริก"
+        }
+      ],
+      "children": [
+        {
+          "target": "เอ็ดการ์ แอชวูด Edgar Ashwood",
+          "label": "เอ็ดการ์"
+        },
+        {
+          "target": "โรแวน แอชวูด Rowan Ashwood",
+          "label": "โรแวน"
+        },
+        {
+          "target": "ซิกนี แอชวูด Signy Ashwood",
+          "label": "ซิกนี"
+        }
+      ],
+      "siblings": [
+        {
+          "target": "ลอร์ดกอดวิน ไฮคลิฟฟ์ Lord Godwin Highcliff",
+          "label": "กอดวิน"
+        },
+        {
+          "target": "เซอร์ริชาร์ด ไฮคลิฟฟ์ Ser Richard Highcliff",
+          "label": "เซอร์ริชาร์ด"
+        },
+        {
+          "target": "เลดี้เฮเลน ไฮคลิฟฟ์-แวลเด้น Lady Helen Highcliff-Valden",
+          "label": "เฮเลน"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลไฮคลิฟฟ์ House Highcliff",
+          "label": "ไฮคลิฟฟ์"
+        },
+        {
+          "target": "ตระกูลแอชวูด House Ashwood",
+          "label": "แอชวูด"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "เอลวิน แวลเด้น Elwin Valden",
+    "titleTh": "เอลวิน แวลเด้น",
+    "titleEn": "Elwin Valden",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดการ์ริก แวลเด้น Lord Garrick Valden",
+          "label": "การ์ริก"
+        }
+      ],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [
+        {
+          "target": "คลารา แวลเด้น Clara Valden",
+          "label": "คลารา"
+        },
+        {
+          "target": "วาเลเรียน แวลเด้น Valerian Valden",
+          "label": "วาเลเรียน"
+        }
+      ],
+      "other_relatives": [
+        {
+          "target": "เลดี้เฮเลน ไฮคลิฟฟ์-แวลเด้น Lady Helen Highcliff-Valden",
+          "label": "แม่เลี้ยง เฮเลน"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ราชวงศ์แวลเด้น House Valden",
+          "label": "แวลเด้น"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "เอเดรียน ไฮคลิฟฟ์ Adrian Highcliff",
+    "titleTh": "เอเดรียน ไฮคลิฟฟ์",
+    "titleEn": "Adrian Highcliff",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "มาร์แชลโรแลนด์ ไฮคลิฟฟ์ Marshal Roland Highcliff",
+          "label": "โรแลนด์"
+        }
+      ],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [
+        {
+          "target": "ลอร์ดกอดวิน ไฮคลิฟฟ์ Lord Godwin Highcliff",
+          "label": "ลูกพี่ลูกน้อง กอดวิน"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ตระกูลไฮคลิฟฟ์ House Highcliff",
+          "label": "ไฮคลิฟฟ์"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "เอเลนอร์ ลอว์เรนซ์ Eleanor Laurence",
+    "titleTh": "เอเลนอร์ ลอว์เรนซ์",
+    "titleEn": "Eleanor Laurence",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดทิเบอริอุส ลอว์เรนซ์ Lord Tiberius Laurence",
+          "label": "ทิเบอริอุส"
+        }
+      ],
+      "mother": [
+        {
+          "target": "เลดี้เซลินา แห่งเวสต์ฮาร์เบอร์ Lady Selina of Westharbor",
+          "label": "เซลินา"
+        }
+      ],
+      "spouses": [],
+      "children": [],
+      "siblings": [
+        {
+          "target": "ลอร์ดมาร์คัส ลอว์เรนซ์ Lord Marcus Laurence",
+          "label": "มาร์คัส"
+        },
+        {
+          "target": "พระราชินีอิซาเบลลา ลอว์เรนซ์-แวลเด้น Queen Consort Isabella Laurence-Valden",
+          "label": "อิซาเบลลา"
+        },
+        {
+          "target": "วิกเตอร์ ลอว์เรนซ์ Victor Laurence",
+          "label": "วิกเตอร์"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลลอว์เรนซ์ House Laurence",
+          "label": "ลอว์เรนซ์"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "เอ็ดการ์ แอชวูด Edgar Ashwood",
+    "titleTh": "เอ็ดการ์ แอชวูด",
+    "titleEn": "Edgar Ashwood",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดทอร์ริก แอชวูด Lord Torric Ashwood",
+          "label": "ทอร์ริก"
+        }
+      ],
+      "mother": [
+        {
+          "target": "เลดี้ไอริส ไฮคลิฟฟ์-แอชวูด Lady Iris Highcliff-Ashwood",
+          "label": "ไอริส"
+        }
+      ],
+      "spouses": [],
+      "children": [],
+      "siblings": [
+        {
+          "target": "โรแวน แอชวูด Rowan Ashwood",
+          "label": "โรแวน"
+        },
+        {
+          "target": "ซิกนี แอชวูด Signy Ashwood",
+          "label": "ซิกนี"
+        }
+      ],
+      "half_siblings": [
+        {
+          "target": "กอร์ม ฟรอสต์ Gorm Frost",
+          "label": "กอร์ม"
+        }
+      ],
+      "other_relatives": [
+        {
+          "target": "ฮาลวอร์ แอชวูด Halvor Ashwood",
+          "label": "ปู่น้อย ฮาลวอร์"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ตระกูลแอชวูด House Ashwood",
+          "label": "แอชวูด"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "โบรัน มอร์ริแกน Boran Morrigan",
+    "titleTh": "โบรัน มอร์ริแกน",
+    "titleEn": "Boran Morrigan",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ดักลาส มอร์ริแกน Douglas Morrigan",
+          "label": "ดักลาส"
+        }
+      ],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [
+        {
+          "target": "คัลเลน มอร์ริแกน Cullen Morrigan",
+          "label": "คัลเลน"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลมอร์ริแกน House Morrigan",
+          "label": "มอร์ริแกน"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "โรซาลินด์ ไฮคลิฟฟ์ Rosalind Highcliff",
+    "titleTh": "โรซาลินด์ ไฮคลิฟฟ์",
+    "titleEn": "Rosalind Highcliff",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดกอดวิน ไฮคลิฟฟ์ Lord Godwin Highcliff",
+          "label": "กอดวิน"
+        }
+      ],
+      "mother": [
+        {
+          "target": "เลดี้มาร์กาเรต แห่งสโตนไฮม์ Lady Margaret of Stoneheim",
+          "label": "มาร์กาเรต"
+        }
+      ],
+      "spouses": [],
+      "children": [],
+      "siblings": [
+        {
+          "target": "เซอร์กาเรธ ไฮคลิฟฟ์ Ser Gareth Highcliff",
+          "label": "กาเรธ"
+        },
+        {
+          "target": "ธีโอ ไฮคลิฟฟ์ Theo Highcliff",
+          "label": "ธีโอ"
+        }
+      ],
+      "half_siblings": [
+        {
+          "target": "จูเลียน คลิฟฟ์ Julian Cliff",
+          "label": "จูเลียน คลิฟฟ์"
+        }
+      ],
+      "other_relatives": [
+        {
+          "target": "เลดี้เฮเลนา แห่งฮอลโลว์เวล Lady Helena Hollowell-Highcliff",
+          "label": "ย่าเฮเลนา"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ตระกูลไฮคลิฟฟ์ House Highcliff",
+          "label": "ไฮคลิฟฟ์"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "โรนัน มอร์ริแกน Ronan Morrigan",
+    "titleTh": "โรนัน มอร์ริแกน",
+    "titleEn": "Ronan Morrigan",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดแบรนน็อก มอร์ริแกน Lord Brannoc Morrigan",
+          "label": "แบรนน็อก"
+        }
+      ],
+      "mother": [
+        {
+          "target": "เลดี้ฟิโอนา ฮอลโลว์เวล-มอร์ริแกน Lady Fiona Hollowell-Morrigan",
+          "label": "ฟิโอนา"
+        }
+      ],
+      "spouses": [],
+      "children": [],
+      "siblings": [
+        {
+          "target": "คีแรน มอร์ริแกน Kieran Morrigan",
+          "label": "คีแรน"
+        },
+        {
+          "target": "มาฟ มอร์ริแกน Maeve Morrigan",
+          "label": "มาฟ"
+        }
+      ],
+      "half_siblings": [
+        {
+          "target": "เกว็น มิสต์ Gwen Mist",
+          "label": "เกว็น"
+        }
+      ],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลมอร์ริแกน House Morrigan",
+          "label": "มอร์ริแกน"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "โรแวน แอชวูด Rowan Ashwood",
+    "titleTh": "โรแวน แอชวูด",
+    "titleEn": "Rowan Ashwood",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดทอร์ริก แอชวูด Lord Torric Ashwood",
+          "label": "ทอร์ริก"
+        }
+      ],
+      "mother": [
+        {
+          "target": "เลดี้ไอริส ไฮคลิฟฟ์-แอชวูด Lady Iris Highcliff-Ashwood",
+          "label": "ไอริส"
+        }
+      ],
+      "spouses": [],
+      "children": [],
+      "siblings": [
+        {
+          "target": "เอ็ดการ์ แอชวูด Edgar Ashwood",
+          "label": "เอ็ดการ์"
+        },
+        {
+          "target": "ซิกนี แอชวูด Signy Ashwood",
+          "label": "ซิกนี"
+        }
+      ],
+      "half_siblings": [
+        {
+          "target": "กอร์ม ฟรอสต์ Gorm Frost",
+          "label": "กอร์ม"
+        }
+      ],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลแอชวูด House Ashwood",
+          "label": "แอชวูด"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "ไครอน สปายร์ Chiron Spire",
+    "titleTh": "ไครอน สปายร์",
+    "titleEn": "Chiron Spire",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "เซดริก ฮอลโลว์เวล Cedric Hollowell",
+          "label": "เซดริก"
+        }
+      ],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลฮอลโลว์เวล House Hollowell",
+          "label": "ฮอลโลว์เวล"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "ไลรา เอเลน่า Lyra Elena",
+    "titleTh": "ไลรา เอเลน่า",
+    "titleEn": "Lyra Elena",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
+    "stem": "ไลรา ไฮคลิฟฟ์-แวลเด้น Lyra Highcliff-Valden",
+    "titleTh": "ไลรา ไฮคลิฟฟ์-แวลเด้น",
+    "titleEn": "Lyra Highcliff-Valden",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "เซอร์ริชาร์ด ไฮคลิฟฟ์ Ser Richard Highcliff",
+          "label": "เซอร์ริชาร์ด"
+        }
+      ],
+      "mother": [
+        {
+          "target": "เจ้าหญิงเอลีอาเนอร์ แวลเด้น Princess Elianor Valden",
+          "label": "เอลีอาเนอร์"
+        }
+      ],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [
+        {
+          "target": "กษัตริย์เอ็ดมุนด์ แวลเด้น ที่ 4 King Edmund IV Valden",
+          "label": "ตาเอ็ดมุนด์ที่ 4"
+        },
+        {
+          "target": "พระราชินีอิซาเบลลา ลอว์เรนซ์-แวลเด้น Queen Consort Isabella Laurence-Valden",
+          "label": "ยายอิซาเบลลา"
+        },
+        {
+          "target": "ลอร์ดเบเนดิกต์ ไฮคลิฟฟ์ Lord Benedict Highcliff",
+          "label": "ปู่เบเนดิกต์"
+        },
+        {
+          "target": "เลดี้เฮเลนา แห่งฮอลโลว์เวล Lady Helena Hollowell-Highcliff",
+          "label": "ย่าเฮเลนา"
+        }
+      ],
+      "houses": [
+        {
+          "target": "ตระกูลไฮคลิฟฟ์ House Highcliff",
+          "label": "ไฮคลิฟฟ์"
+        },
+        {
+          "target": "ราชวงศ์แวลเด้น House Valden",
+          "label": "แวลเด้น"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "ไลแอนดรา แห่งหอดูดาวนอก Lyandra of the Outer-Spire",
+    "titleTh": "ไลแอนดรา แห่งหอดูดาวนอก",
+    "titleEn": "Lyandra of the Outer-Spire",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [
+        {
+          "target": "เจ้าหญิงเซเรฟินา ลูคาเรีย Princess Serefina Lucaria",
+          "label": "มารดาบุญธรรม เซเรฟินา"
+        }
+      ],
+      "houses": []
+    }
+  },
+  {
+    "stem": "ไอโอนา มอร์ริแกน Iona Morrigan",
+    "titleTh": "ไอโอนา มอร์ริแกน",
+    "titleEn": "Iona Morrigan",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดคอลัม มอร์ริแกน Lord Callum Morrigan",
+          "label": "คอลัม"
+        }
+      ],
+      "mother": [
+        {
+          "target": "เลดี้มอร่าห์ แห่งตระกูลย่อยดาร์กมัวร์ Lady Moragh of Clan Darkmoor",
+          "label": "มอร่าห์"
+        }
+      ],
+      "spouses": [],
+      "children": [],
+      "siblings": [
+        {
+          "target": "ลอร์ดแบรนน็อก มอร์ริแกน Lord Brannoc Morrigan",
+          "label": "แบรนน็อก"
+        },
+        {
+          "target": "ทอร์ควิล มอร์ริแกน Torquil Morrigan",
+          "label": "ทอร์ควิล"
+        }
+      ],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลมอร์ริแกน House Morrigan",
+          "label": "มอร์ริแกน"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "ผู้ไม่ยอมดับสูญ Undying",
+    "titleTh": "ผู้ไม่ยอมดับสูญ",
+    "titleEn": "Undying",
+    "era": "",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
+    "stem": "ลิชผู้รักษาคำสั่ง Lich",
+    "titleTh": "ลิชผู้รักษาคำสั่ง",
+    "titleEn": "Lich",
+    "era": "",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
+    "stem": "วอร์เรน Warren",
+    "titleTh": "วอร์เรน",
+    "titleEn": "Warren",
+    "era": "",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  }
+]

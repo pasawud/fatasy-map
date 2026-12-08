@@ -1,4 +1,4 @@
-import { familyHref, houseSlug, renderFamilyPage } from './genealogy.js?v=atlas-portraits-1';
+import { familyHref, houseSlug, renderFamilyPage } from './genealogy.js?v=atlas-family-base-1';
 import { isHouse } from './explorer.js?v=atlas-portraits-1';
 
 const PAGES = {
@@ -21,6 +21,14 @@ const LOCATION = /สถานที่|ที่ตั้ง|location/i;
 const ROLE = /อาชีพหรือบทบาท|occupation or role/i;
 const SIGIL = /ตราประจำตระกูล|\bsigil\b/i;
 const MOTTO = /คำขวัญ|\bmotto\b/i;
+const FAMILY_LABELS = {
+  father: 'พ่อ', mother: 'แม่', spouses: 'คู่สมรส', children: 'ลูก', siblings: 'พี่น้อง',
+  half_siblings: 'พี่น้องต่างพ่อหรือแม่', other_relatives: 'ญาติและความสัมพันธ์อื่น', houses: 'ตระกูลที่เกี่ยวข้อง',
+};
+const FAMILY_VIEWS = {
+  parents: ['พ่อแม่ คู่สมรส และลูก', ['father', 'mother', 'spouses', 'children', 'houses']],
+  kin: ['พี่น้องและญาติ', ['siblings', 'half_siblings', 'other_relatives', 'houses']],
+};
 
 const name = entry => entry.titleTh || entry.title;
 const field = (entry, pattern) => entry.infobox.find(row => pattern.test(row.label))?.value || '';
@@ -64,9 +72,15 @@ function eventYear(value) {
   return Number(date[1].replaceAll(',', '')) * (date[2].toUpperCase() === 'B.L.E.' ? -1 : 1);
 }
 
-export function buildDirectories(data) {
+export function buildDirectories(data, familyPeople = []) {
   const entries = Object.values(data.lore);
   const lookup = target => data.lore[data.linkIndex[target.split(/\\?\|/)[0].split('#')[0].trim().toLowerCase()]?.loreId];
+  const byStem = new Map(entries.map(entry => [entry.stem, entry]));
+  const baseEntries = new Map(familyPeople.map(person => [person.stem, byStem.get(person.stem) || {
+    ...person, id: `family:${person.stem}`, title: person.titleTh, infobox: [], baseOnly: true,
+  }]));
+  const familyTarget = target => byStem.get(target) || lookup(target) || baseEntries.get(target);
+  const byPerson = new Map(familyPeople.map(person => [baseEntries.get(person.stem).id, person]));
   const linked = value => [...new Set(Array.from(value.matchAll(LINK), match => lookup(match[1])).filter(Boolean))];
   const pins = new Map(data.pins.filter(pin => pin.loreId).map(pin => [pin.loreId, pin]));
   const continents = data.continents.filter(continent => continent.id !== 'world');
@@ -82,7 +96,10 @@ export function buildDirectories(data) {
   const houseIds = new Set(houses.map(entry => entry.id));
   const characters = ordinary.filter(entry => entry.folder === 'ตัวละคร' || entry.tags.includes('character')).sort(byName);
   const affiliation = new Map(characters.map(entry => [
-    entry.id, linked(field(entry, ALLEGIANCE)).filter(target => houseIds.has(target.id)),
+    entry.id, [...new Set([
+      ...linked(field(entry, ALLEGIANCE)),
+      ...(byPerson.get(entry.id)?.family.houses || []).map(link => familyTarget(link.target)),
+    ].filter(target => target && houseIds.has(target.id)))],
   ]));
   const members = new Map(houses.map(house => [house.id, characters.filter(person => affiliation.get(person.id).includes(house))]));
   const backward = new Map();
@@ -110,6 +127,10 @@ export function buildDirectories(data) {
     entry, facet: entry.path.split('/').find(part => /^\d+ - /.test(part))?.replace(/^\d+ - /, '') || 'ยุคสมัยไม่ระบุ',
     affiliations: affiliation.get(entry.id),
   }));
+  const familyRecords = familyPeople.map(person => ({
+    entry: baseEntries.get(person.stem), family: person.family,
+    facet: Object.keys(person.family).filter(key => person.family[key].length),
+  }));
 
   const relations = [];
   const relationTypes = [
@@ -118,7 +139,11 @@ export function buildDirectories(data) {
     [/^(?:พระราช|พระ|ราช)?(?:คู่สมรส|พระสวามี|สวามี|ชายา|มเหสี|สามี|ภรรยา)/, 'partners'],
     [/^(?:พระราช|พระ|ราช)?(?:ฝาแฝด|พี่(?:ชาย|สาว|น้อง)|น้อง(?:ชาย|สาว)|ลูกพี่ลูกน้อง|พระนัดดา|นัดดา|อนุชา|เชษฐา)/, 'kin'],
   ];
-  for (const { entry, affiliations } of characterRecords) {
+  const familyOnly = familyRecords.filter(({ entry }) => entry.baseOnly).map(({ entry, family }) => ({
+    entry, facet: entry.era || 'ยุคสมัยไม่ระบุ',
+    affiliations: [...new Set(family.houses.map(link => familyTarget(link.target)).filter(target => target && houseIds.has(target.id)))],
+  }));
+  for (const { entry, affiliations } of [...characterRecords, ...familyOnly]) {
     const groups = new Map();
     function add(type, target) {
       if (target && target !== entry) {
@@ -126,6 +151,15 @@ export function buildDirectories(data) {
         links.add(target);
         groups.set(type, links);
       }
+    }
+    const record = byPerson.get(entry.id);
+    if (record) {
+      for (const [key, targets] of Object.entries(record.family)) {
+        if (key === 'houses') continue;
+        for (const link of targets) add(key === 'spouses' ? 'partners' : key, familyTarget(link.target));
+      }
+      if (groups.size) relations.push({ entry, groups, affiliations, facet: [...groups.keys()] });
+      continue;
     }
     let inRelationships = false;
     for (const line of entry.bodyMarkdown.split('\n')) {
@@ -154,19 +188,21 @@ export function buildDirectories(data) {
     return { entry, date, year, era, locations, participants, pin, facet: year === null ? 'relative' : year < 0 ? 'before' : 'after' };
   }).sort((a, b) => (a.year ?? Infinity) - (b.year ?? Infinity) || byName(a.entry, b.entry));
   const chronicles = ordinary.filter(entry => entry.folder === 'ยุคสมัย').sort(byName);
-  return { data, placeRecords, houseRecords, characterRecords, relations, eventRecords, chronicles, backward, outgoing };
+  return { data, placeRecords, houseRecords, characterRecords, familyRecords, familyOnly, familyTarget,
+    relations, eventRecords, chronicles, backward, outgoing };
 }
 
-export function initDirectories({ data, escapeHtml, badge }) {
-  const model = buildDirectories(data);
-  const recordsFor = { places: model.placeRecords, houses: model.houseRecords, genealogy: model.relations,
+export function initDirectories({ data, familyPeople, escapeHtml, badge }) {
+  const model = buildDirectories(data, familyPeople);
+  const recordsFor = { places: model.placeRecords, houses: model.houseRecords,
+    genealogy: model.familyRecords.length ? model.familyRecords : model.relations,
     characters: model.characterRecords, events: model.eventRecords };
   const sectionFor = new Map();
   for (const section of ['places', 'houses', 'characters', 'events']) {
     for (const record of recordsFor[section]) sectionFor.set(record.entry.id, section);
   }
   const relatedKinds = ['places', 'houses', 'characters', 'events'];
-  const relationshipLabels = { parents: 'บิดา / มารดา', children: 'บุตร', partners: 'คู่สมรส', kin: 'เครือญาติ' };
+  const relationshipLabels = { parents: 'บิดา / มารดา', partners: 'คู่สมรส', kin: 'เครือญาติ', ...FAMILY_LABELS };
   const dateLabels = { before: 'ก่อนจันทรศักราช (B.L.E.)', after: 'จันทรศักราช (L.E.)', relative: 'วันเวลาอื่น' };
   const labelFacet = key => relationshipLabels[key] || dateLabels[key] || key;
   const el = id => document.getElementById(id);
@@ -182,10 +218,11 @@ export function initDirectories({ data, escapeHtml, badge }) {
   let current = 'map';
   let routeSignature = '';
   let selectedHouse = null;
+  let familyView = 'parents';
 
   const anchor = (href, text, cls = '') =>
     `<a class="${cls}" href="${escapeHtml(href)}">${escapeHtml(text)}</a>`;
-  const detail = (entry, label = name(entry)) => anchor(atlasHash(sectionFor.get(entry.id) || current, entry.id), label, 'directory-link');
+  const detail = (entry, label = name(entry)) => entry.baseOnly ? escapeHtml(label) : anchor(atlasHash(sectionFor.get(entry.id) || current, entry.id), label, 'directory-link');
   const mapLink = (entry, pin, label = 'ดูบนแผนที่') =>
     pin ? anchor(atlasHash('map', entry.id, pin.id), label, 'directory-action') : '';
   const crumbs = entries => [...new Set(entries)].map(entry => detail(entry)).join(' · ');
@@ -228,8 +265,27 @@ export function initDirectories({ data, escapeHtml, badge }) {
     },
     genealogy(records) {
       const available = model.houseRecords.map(record => record.entry).filter(isIndividualHouse);
-      return `<section class="house-tree-index"><h2>สายตระกูลตามตระกูล</h2><div>${available.map(entry =>
-        `<a href="${familyHref(entry)}">${portrait(entry, 'house-sigil', '♜')}<span>${escapeHtml(name(entry))}</span></a>`).join('')}</div></section>` + `<div class="family-grid">${records.map(({ entry, groups, affiliations }) => `<article class="family-card">
+      const houseIndex = `<details class="house-tree-index"><summary>เลือกดูผังตามตระกูล</summary><div>${available.map(entry =>
+        `<a href="${familyHref(entry)}">${portrait(entry, 'house-sigil', '♜')}<span>${escapeHtml(name(entry))}</span></a>`).join('')}</div></details>`;
+      if (model.familyRecords.length) {
+        const [caption, columns] = FAMILY_VIEWS[familyView];
+        const familyUrl = `#section=genealogy&view=${familyView}`;
+        const recordLink = (entry, label) => !entry || entry.baseOnly ? escapeHtml(label) :
+          anchor(`${familyUrl}&lore=${encodeURIComponent(entry.id)}`, label, 'directory-link');
+        const rows = [...records].sort((a, b) => (familyView === 'parents' ?
+          b.family.children.length - a.family.children.length || SORT.compare(a.family.mother[0]?.label || '', b.family.mother[0]?.label || '') : 0)
+          || byName(a.entry, b.entry));
+        return `<div class="base-family-actions"><nav aria-label="มุมมองผังเครือญาติ">${Object.entries(FAMILY_VIEWS).map(([key, [label]]) =>
+          `<a class="directory-action" href="#section=genealogy&view=${key}"${key === familyView ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
+          <a class="directory-action" download="Character Family Tree.base" href="data/character-family-tree.base">ดาวน์โหลดไฟล์ .base</a></div>
+          ${houseIndex}
+          <div class="base-family-scroll" tabindex="0" role="region" aria-label="${caption}">
+          <table class="base-family-table"><thead><tr><th scope="col">ตัวละคร</th>${columns.map(key => `<th scope="col">${FAMILY_LABELS[key]}</th>`).join('')}</tr></thead>
+          <tbody>${rows.map(({ entry, family }) => `<tr><th scope="row">${recordLink(entry, name(entry))}${subname(entry)}</th>${columns.map(key =>
+            `<td>${family[key].map(({ target, label }) => recordLink(model.familyTarget(target), label)).join('<br>') || '—'}</td>`).join('')}</tr>`).join('')}</tbody></table>
+          ${rows.length ? '' : '<p class="directory-empty">ไม่พบรายการที่ตรงกับการค้นหา</p>'}</div>`;
+      }
+      return houseIndex + `<div class="family-grid">${records.map(({ entry, groups, affiliations }) => `<article class="family-card">
         ${groups.has('parents') ? `<div class="family-level"><span>${relationshipLabels.parents}</span><div>${crumbs(groups.get('parents'))}</div></div><div class="family-stem" aria-hidden="true"></div>` : ''}
         <div class="family-subject">${headers(entry)}${badge(entry.canonStatus)}${affiliations.length ? `<p>${crumbs(affiliations)}</p>` : ''}</div>
         ${[...groups].filter(([type]) => type !== 'parents').map(([type, targets]) =>
@@ -256,7 +312,8 @@ export function initDirectories({ data, escapeHtml, badge }) {
     const related = [...(record.affiliations || []), ...(record.members || []), ...(record.locations || []),
       ...(record.participants || []), ...[...(record.groups?.values() || [])].flatMap(group => [...group])];
     const keywords = [name(entry), entry.titleEn, entry.stem, record.group, record.date, name(record.era || { title: '' }),
-      ...entry.infobox.map(row => stripMarkdown(row.value)), ...related.flatMap(item => [name(item), item.titleEn])].join(' ').toLocaleLowerCase();
+      ...entry.infobox.map(row => stripMarkdown(row.value)), ...related.flatMap(item => [name(item), item.titleEn]),
+      ...Object.values(record.family || {}).flatMap(links => links.flatMap(link => [link.label, link.target]))].join(' ').toLocaleLowerCase();
     return query.split(/\s+/).every(term => keywords.includes(term));
   }
 
@@ -271,7 +328,8 @@ export function initDirectories({ data, escapeHtml, badge }) {
       (!query || matches(record, query))
     ));
     el('directory-count').textContent = `${filtered.length} จาก ${all.length} รายการ`;
-    results.innerHTML = filtered.length ? views[current](filtered) : '<p class="directory-empty">ไม่พบรายการที่ตรงกับการค้นหา</p>';
+    results.innerHTML = filtered.length || (current === 'genealogy' && model.familyRecords.length)
+      ? views[current](filtered) : '<p class="directory-empty">ไม่พบรายการที่ตรงกับการค้นหา</p>';
     if (current === 'events' && !query && !facet.value && !status.value && model.chronicles.length) {
       results.insertAdjacentHTML('beforeend', `<details class="directory-chronicles"><summary>ยุคสมัยและพงศาวดาร</summary>
         <ul>${model.chronicles.map(entry => `<li>${detail(entry)}</li>`).join('')}</ul></details>`);
@@ -282,14 +340,15 @@ export function initDirectories({ data, escapeHtml, badge }) {
     return mode === 'missing' ? !entry.image : Boolean(entry.image);
   }
 
-  function show(section, { focus = false, query = null, house = '', era = '', image = '' } = {}) {
-    const signature = JSON.stringify([section, query, house, era, image]);
+  function show(section, { focus = false, query = null, house = '', era = '', image = '', view = '' } = {}) {
+    const signature = JSON.stringify([section, query, house, era, image, view]);
     if (signature === routeSignature) return false;
     routeSignature = signature;
     if (current !== 'map' && !selectedHouse) saved.set(current, {
       query: search.value, facet: facet.value, status: status.value, image: imageFilter.value, top: page.scrollTop,
     });
     selectedHouse = section === 'genealogy' && model.houseRecords.find(record => houseSlug(record.entry) === house);
+    familyView = view === 'kin' ? 'kin' : 'parents';
 
     current = section;
     page.classList.toggle('hidden', section === 'map');
@@ -311,11 +370,11 @@ export function initDirectories({ data, escapeHtml, badge }) {
         results.innerHTML = renderFamilyPage({
           house: family,
           era,
-          people: model.characterRecords.filter(person => person.affiliations.includes(family)),
+          people: [...model.characterRecords, ...model.familyOnly].filter(person => person.affiliations.includes(family)),
           relations: model.relations,
           portrait,
           escapeHtml,
-          detail: (entry, label = name(entry)) => anchor(
+          detail: (entry, label = name(entry)) => entry.baseOnly ? escapeHtml(label) : anchor(
             `${familyHref(family, era)}&lore=${encodeURIComponent(entry.id)}`, label, 'directory-link'
           ),
         });
