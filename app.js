@@ -1,6 +1,6 @@
 import { initAtlasExplorer } from './explorer.js?v=atlas-routes-1';
 import { initMapImage } from './map-image.js';
-import { atlasHash, parseAtlasHash, initDirectories } from './directories.js?v=atlas-family-tree-2';
+import { atlasHash, parseAtlasHash, initDirectories } from './directories.js?v=atlas-house-chart-1';
 import { initRoutes, routeDistanceLabel } from './routes.js?v=atlas-routes-1';
 
 (() => {

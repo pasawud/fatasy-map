@@ -1,4 +1,4 @@
-import { characterTreeHref, familyHref, houseSlug, renderCharacterTree, renderFamilyPage } from './genealogy.js?v=atlas-family-tree-2';
+import { characterTreeHref, familyHref, houseSlug, renderCharacterTree, renderFamilyPage } from './genealogy.js?v=atlas-house-chart-1';
 import { isHouse } from './explorer.js?v=atlas-portraits-1';
 
 const PAGES = {
@@ -222,6 +222,8 @@ export function initDirectories({ data, familyPeople, escapeHtml, badge }) {
   let familyView = 'tree';
   let familyPersonId = '';
   const familyById = new Map(model.familyRecords.map(record => [record.entry.id, record]));
+  const chartHouses = model.houseRecords.map(record => record.entry).filter(isIndividualHouse);
+  const chartHouseIds = new Set(chartHouses.map(entry => entry.id));
 
   const anchor = (href, text, cls = '') =>
     `<a class="${cls}" href="${escapeHtml(href)}">${escapeHtml(text)}</a>`;
@@ -233,6 +235,9 @@ export function initDirectories({ data, familyPeople, escapeHtml, badge }) {
   const subname = entry => entry.titleEn ? `<span class="directory-english">${escapeHtml(entry.titleEn)}</span>` : '';
   const headers = entry => `<h3>${detail(entry)}</h3>${subname(entry)}`;
   const houseLink = entry => anchor(familyHref(entry), 'ดูผังสายตระกูล', 'directory-action');
+  const familyHousePicker = currentHouse => `<label class="family-house-picker">ผังตามตระกูล
+    <select id="family-house-select"><option value="#section=genealogy">เลือกตระกูล</option>${chartHouses.map(house =>
+      `<option value="${escapeHtml(familyHref(house))}"${house === currentHouse ? ' selected' : ''}>${escapeHtml(name(house))}</option>`).join('')}</select></label>`;
   const portrait = (entry, cls, fallback = '') => entry.image
     ? `<img class="${cls}" src="${escapeHtml(entry.image)}" alt="" loading="lazy" decoding="async">`
     : `<span class="${cls} portrait-fallback" aria-hidden="true">${escapeHtml(fallback || (entry.titleEn || name(entry)).charAt(0))}</span>`;
@@ -267,9 +272,7 @@ export function initDirectories({ data, familyPeople, escapeHtml, badge }) {
       }).join('')}</div>`;
     },
     genealogy(records) {
-      const available = model.houseRecords.map(record => record.entry).filter(isIndividualHouse);
-      const houseIndex = `<details class="house-tree-index"><summary>เลือกดูผังตามตระกูล</summary><div>${available.map(entry =>
-        `<a href="${familyHref(entry)}">${portrait(entry, 'house-sigil', '♜')}<span>${escapeHtml(name(entry))}</span></a>`).join('')}</div></details>`;
+      const houseIndex = `<div class="family-index-toolbar">${familyHousePicker()}<a class="directory-action" href="#section=houses">ดูตระกูลทั้งหมด</a></div>`;
       if (model.familyRecords.length) {
         const [caption, columns] = FAMILY_VIEWS[familyView];
         const familyUrl = `#section=genealogy&view=${familyView}`;
@@ -285,8 +288,9 @@ export function initDirectories({ data, familyPeople, escapeHtml, badge }) {
             return !best || filled(record) > filled(best) ? record : best;
           }, null);
           if (!selected) return nav + houseIndex + '<p class="directory-empty">ไม่พบตัวละครที่ตรงกับการค้นหา</p>';
-          const renderRelative = ({ target, label }) => {
+          const renderRelative = ({ target, label }, key) => {
             const entry = model.familyTarget(target);
+            if (key === 'houses' && entry && chartHouseIds.has(entry.id)) return `<span>${anchor(familyHref(entry), label, 'directory-link')}</span>`;
             return `<span>${entry && familyById.has(entry.id) ?
               anchor(characterTreeHref(entry.id, true), label, 'directory-link') : recordLink(entry, label)}</span>`;
           };
@@ -393,11 +397,20 @@ export function initDirectories({ data, familyPeople, escapeHtml, badge }) {
         const family = selectedHouse.entry;
         results.innerHTML = renderFamilyPage({
           house: family,
+          houses: familyHousePicker(family),
           era,
           people: [...model.characterRecords, ...model.familyOnly].filter(person => person.affiliations.includes(family)),
           relations: model.relations,
           portrait,
           escapeHtml,
+          profile: entry => {
+            const record = familyById.get(entry.id);
+            const character = record ? anchor(characterTreeHref(entry.id, true), name(entry), 'directory-link')
+              : entry.baseOnly ? escapeHtml(name(entry)) : anchor(`${familyHref(family, era)}&lore=${encodeURIComponent(entry.id)}`, name(entry), 'directory-link');
+            const gaps = record ? ['father', 'mother'].filter(role => !record.family[role].length) : [];
+            return `<div>${character}${gaps.length ? `<small class="house-profile-unknown">${gaps.map(role =>
+              `<span title="family_${role}">${FAMILY_LABELS[role]} ?</span>`).join(' · ')}</small>` : ''}</div>`;
+          },
           detail: (entry, label = name(entry)) => entry.baseOnly ? escapeHtml(label) : anchor(
             `${familyHref(family, era)}&lore=${encodeURIComponent(entry.id)}`, label, 'directory-link'
           ),
@@ -433,6 +446,7 @@ export function initDirectories({ data, familyPeople, escapeHtml, badge }) {
   form.addEventListener('reset', () => queueMicrotask(render));
   results.addEventListener('change', event => {
     if (event.target.id === 'family-person-select') window.location.hash = characterTreeHref(event.target.value);
+    if (event.target.id === 'family-house-select') window.location.hash = event.target.value;
   });
   function related(entry) {
     const linked = [...new Set([...(model.outgoing.get(entry.id) || []), ...(model.backward.get(entry.id) || [])])];

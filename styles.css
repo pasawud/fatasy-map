@@ -926,7 +926,29 @@ body:has(#map-view.offstage) .lore-drawer { bottom: 14px; }
 .base-family-actions { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
 .base-family-actions nav { display: flex; flex-wrap: wrap; gap: 8px; }
 .base-family-actions [aria-current="page"] { color: var(--paper); background: var(--gold-soft); border-color: var(--gold-soft); }
-.house-tree-index summary { font: 700 15px var(--font-serif); cursor: pointer; margin-bottom: 5px; }
+.family-index-toolbar { display: flex; align-items: end; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.family-house-picker { display: grid; gap: 4px; color: var(--text-muted); font-size: 13px; }
+.family-house-picker select { max-width: 100%; padding: 6px 8px; border: 1px solid var(--gold-border); border-radius: 5px; background: var(--paper); color: var(--text-main); }
+.house-chart-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 12px 0; padding: 14px; background: var(--bg-card); border: 1px solid var(--gold-border); border-left: 4px solid #3e625b; border-radius: 7px; }
+.house-chart-toolbar strong { margin-right: 8px; }
+.house-chart-toolbar .family-house-picker { margin-left: auto; }
+.house-chart-toolbar .family-eras { margin: 6px 0 0; }
+.house-chart-sigil { display: grid; place-items: center; width: 58px; height: 58px; object-fit: contain; border: 1px solid var(--gold-border); border-radius: 8px; }
+.house-chart-branch { margin-bottom: 11px; border: 1px solid #72958a; border-radius: 9px; overflow: hidden; }
+.house-chart-branch summary { padding: 10px 14px; background: #e0ece3; color: #203e37; cursor: pointer; font: 700 15px var(--font-serif); }
+.house-chart-branch summary small { margin-left: 8px; font: 500 12px var(--font-sans); }
+.house-chart-scroll { border: 0; border-radius: 0; max-height: 68dvh; background: radial-gradient(#aac4b84a 1px, transparent 1px) 0 0 / 18px 18px, #203a36; }
+.house-chart-scroll .tree-sheet path { stroke: #bfd4ab; stroke-width: 1.5; }
+.house-chart-scroll .tree-sheet .family-union { stroke: #e7b780; stroke-width: 2; stroke-dasharray: 4 3; }
+.house-generation { position: absolute; left: 13px; transform: translateY(-50%); font-size: 12px; color: #d2ddd0; }
+.house-chart-person { position: absolute; display: flex; align-items: center; gap: 7px; padding: 6px; border: 1px solid #97b4a2; border-radius: 7px; background: #f4f3e7; color: #223b36; font-size: 12px; line-height: 1.25; }
+.house-chart-person > div { display: grid; align-content: center; min-width: 0; gap: 3px; }
+.house-chart-person .directory-link { overflow-wrap: anywhere; }
+.house-chart-portrait { display: grid; flex: 0 0 auto; place-items: center; width: 39px; height: 50px; object-fit: cover; object-position: center 28%; border: 1px solid #bbc7ae; border-radius: 4px; }
+.house-profile-unknown { display: block; color: #68563b; font-size: 10px; }
+.house-chart-legend span:first-child::before { border-color: #4e7456; }
+.house-chart-legend .house-unknown-legend::before { content: '?'; width: auto; border: 0; color: var(--gold-soft); font-weight: 700; }
+.house-chart-extra summary { cursor: pointer; font-weight: 600; margin-bottom: 9px; }
 .base-family-scroll { max-height: min(65dvh, 760px); overflow: auto; background: var(--bg-panel); border: 1px solid var(--gold-border); border-radius: 8px; }
 .base-family-table { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 770px; text-align: left; font-size: 13px; }
 .base-family-table th, .base-family-table td { padding: 9px 12px; min-width: 113px; vertical-align: top; border-bottom: 1px solid var(--gold-border); }
