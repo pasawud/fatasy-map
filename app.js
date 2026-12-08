@@ -1,6 +1,6 @@
 import { initAtlasExplorer } from './explorer.js?v=atlas-routes-1';
 import { initMapImage } from './map-image.js';
-import { atlasHash, parseAtlasHash, initDirectories } from './directories.js?v=atlas-family-base-1';
+import { atlasHash, parseAtlasHash, initDirectories } from './directories.js?v=atlas-family-tree-2';
 import { initRoutes, routeDistanceLabel } from './routes.js?v=atlas-routes-1';
 
 (() => {
@@ -1009,6 +1009,7 @@ import { initRoutes, routeDistanceLabel } from './routes.js?v=atlas-routes-1';
         era: params.get('era') || '',
         image: params.get('image') || '',
         view: params.get('view') || '',
+        person: params.get('person') || '',
       });
       document.getElementById('atlas-pages').removeAttribute('aria-busy');
       if (changed && section === 'map') state.map.invalidateSize({ pan: false });

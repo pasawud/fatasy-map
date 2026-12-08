@@ -7,6 +7,34 @@ export const familyHref = (house, era = '') =>
 const RELATION_NAMES = { parents: 'บิดา / มารดา', father: 'พ่อ', mother: 'แม่', children: 'บุตร', partners: 'คู่สมรส',
   siblings: 'พี่น้อง', half_siblings: 'พี่น้องต่างพ่อหรือแม่', other_relatives: 'ญาติและความสัมพันธ์อื่น', kin: 'เครือญาติ' };
 const PARENT_ROLES = new Set(['parents', 'father', 'mother']);
+
+export function characterTreeHref(id, clearFilters = false) {
+  const params = new URLSearchParams({ section: 'genealogy', view: 'tree', person: id });
+  if (clearFilters) params.set('q', '');
+  return `#${params}`;
+}
+
+export function renderCharacterTree({ record, labels, renderRelative, renderSubject, escapeHtml }) {
+  const { entry, family } = record;
+  function branch(key) {
+    const empty = family[key].length === 0;
+    return `<div class="person-tree-branch${empty ? ' person-tree-missing' : ''}">
+      <dt>${escapeHtml(labels[key])}</dt>
+      <dd>${empty ? `<span aria-label="ยังไม่มีข้อมูล" title="family_${key}">?</span>` : family[key].map(renderRelative).join('')}</dd>
+    </div>`;
+  }
+  return `<section class="person-tree" aria-label="ผังเครือญาติของ ${escapeHtml(entry.titleTh)}">
+    <dl class="person-tree-parents">${branch('father')}${branch('mother')}</dl>
+    <div class="person-tree-arrow person-tree-parent-arrow" aria-hidden="true"></div>
+    <div class="person-tree-middle">
+      <div class="person-tree-subject">${renderSubject(entry)}</div>
+      <dl class="person-tree-partners">${branch('spouses')}</dl>
+    </div>
+    <div class="person-tree-arrow" aria-hidden="true"></div>
+    <dl class="person-tree-children">${branch('children')}</dl>
+    <dl class="person-tree-kin">${branch('siblings')}${branch('half_siblings')}${branch('other_relatives')}${branch('houses')}</dl>
+  </section>`;
+}
 const NODE_WIDTH = 156;
 const NODE_HEIGHT = 126;
 const COLUMN_GAP = 24;

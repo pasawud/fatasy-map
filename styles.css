@@ -936,6 +936,28 @@ body:has(#map-view.offstage) .lore-drawer { bottom: 14px; }
 .base-family-table tbody tr:nth-child(even) { background: var(--paper); }
 .base-family-table tbody tr:last-child > * { border-bottom: 0; }
 
+.person-tree-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0; }
+.person-tree-controls label { font-weight: 600; }
+.person-tree-controls select { max-width: 100%; padding: 5px 9px; border: 1px solid var(--gold-border); border-radius: 5px; background: var(--paper); color: var(--text-main); }
+.person-tree-controls p { margin: 0 0 0 auto; color: var(--text-muted); font-size: 13px; }
+.person-tree { --tree-line: #b49367; padding: clamp(12px, 3vw, 28px); border: 1px solid var(--gold-border); border-radius: 10px; background: var(--paper); }
+.person-tree dl { margin: 0; }
+.person-tree .person-tree-parents { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; width: min(100%, 440px); margin-inline: auto; }
+.person-tree-parents::after { content: ''; position: absolute; inset: auto calc(25% - 4.5px) -8px; height: 8px; border: 1px solid var(--tree-line); border-top: 0; }
+.person-tree-branch, .person-tree-subject { min-width: 0; padding: 10px; border: 1px solid var(--gold-border); border-radius: 8px; background: var(--bg-panel); text-align: center; overflow-wrap: anywhere; }
+.person-tree-branch dt, .person-tree-role { color: var(--text-muted); font-size: 12px; font-weight: 600; }
+.person-tree-branch dd { display: grid; gap: 2px; margin: 5px 0 0; }
+.person-tree-missing { border-style: dashed; }
+.person-tree-missing dd { color: var(--gold-soft); font: 700 23px/1.1 var(--font-display); }
+.person-tree-arrow { height: 18px; width: 1px; margin-inline: auto; background: var(--tree-line); position: relative; }
+.person-tree-parent-arrow { margin-top: 8px; }
+.person-tree-middle { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr); max-width: 680px; margin-inline: auto; align-items: center; }
+.person-tree-subject { grid-column: 2; display: grid; justify-items: center; gap: 5px; border-color: var(--tree-line); box-shadow: 0 3px 12px #63472a16; }
+.person-tree-partners { grid-column: 3; position: relative; padding-left: 14px; }
+.person-tree-partners::before { content: ''; position: absolute; left: 0; top: 50%; width: 14px; border-top: 1px dashed var(--tree-line); }
+.person-tree .person-tree-children { width: min(100%, 310px); margin-inline: auto; }
+.person-tree .person-tree-kin { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--gold-border); }
+
 @media (max-width: 620px) {
   .character-row { grid-template-columns: 44px minmax(0, 1fr); }
   .character-initial { width: 41px; height: 53px; }
