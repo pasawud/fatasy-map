@@ -273,7 +273,7 @@
 
   <!-- Global Trade & Sea Routes -->
   <g fill="none" stroke="#8a4432" stroke-width="1.7" stroke-dasharray="6,4" opacity="0.8">
-    <!-- Narrow Sea (Westness <-> Graceland: 15-30 days) -->
+    <!-- Naga Sea (Westness <-> Graceland: 15-30 days) -->
     <path d="M 320 515 C 365 495, 395 455, 425 435"/>
     <path d="M 315 585 C 368 545, 398 485, 425 442"/>
     <!-- Graceland Overland & Medis Sea to Miska -->
@@ -330,7 +330,7 @@
   <text x="1565" y="313" class="cont-sub" text-anchor="middle">Nornis Continent</text>
 
   <!-- Ocean & Strait Labels -->
-  <text x="362" y="392" class="sea-label" text-anchor="middle">ทะเลแคบ</text>
+  <text x="362" y="392" class="sea-label" text-anchor="middle">ทะเลนาค</text>
   <text x="362" y="408" class="cont-sub" text-anchor="middle">15–30 วัน</text>
   <text x="735" y="768" class="sea-label" text-anchor="middle">ทะเลเมดิส (Medis Sea)</text>
   <text x="1315" y="885" class="sea-label" text-anchor="middle">ช่องแคบมิสกา–อิสวา</text>
@@ -370,7 +370,7 @@
     <rect x="5" y="5" width="378" height="86" rx="5" fill="none" stroke="#a68a64" stroke-width="1"/>
     <text x="194" y="39" class="title-th" text-anchor="middle">แผนที่โลกหกทวีป</text>
     <text x="194" y="61" class="title-en" text-anchor="middle">World Atlas of Six Continents</text>
-    <text x="194" y="80" class="legend-text" text-anchor="middle">ตงหลาน [Proposal] • ทะเลแคบเดินเรือ 15–30 วัน</text>
+    <text x="194" y="80" class="legend-text" text-anchor="middle">ตงหลาน [Proposal] • ทะเลนาคเดินเรือ 15–30 วัน</text>
   </g>
 
   <!-- Compass Rose (Bottom Left above Legend) -->

@@ -1127,7 +1127,7 @@
     "titleTh": "กษัตริย์เอ็ดมุนด์ แวลเด้น ที่ 3",
     "titleEn": "King Edmund III Valden",
     "era": "ยุคแห่งรอยร้าว 840 L.E.",
-    "canonStatus": "proposal",
+    "canonStatus": "canon",
     "family": {
       "father": [],
       "mother": [],
@@ -1201,7 +1201,7 @@
           "label": "เอลีอาเนอร์"
         },
         {
-          "target": "ดาเรียน ริเวอร์ส Darian Rivers",
+          "target": "ดาเรียน วาลวาร์ด Darian Valward",
           "label": "ดาเรียน"
         }
       ],
@@ -1235,9 +1235,9 @@
     }
   },
   {
-    "stem": "กอร์ม ฟรอสต์ Gorm Frost",
-    "titleTh": "กอร์ม ฟรอสต์",
-    "titleEn": "Gorm Frost",
+    "stem": "กอร์ม แอชวาร์ด Gorm Ashward",
+    "titleTh": "กอร์ม แอชวาร์ด",
+    "titleEn": "Gorm Ashward",
     "era": "ยุคแห่งรอยร้าว 840 L.E.",
     "canonStatus": "canon",
     "family": {
@@ -1247,7 +1247,12 @@
           "label": "ทอร์ริก"
         }
       ],
-      "mother": [],
+      "mother": [
+        {
+          "target": "เอลวา Elva",
+          "label": "มารดาของกอร์ม"
+        }
+      ],
       "spouses": [],
       "children": [],
       "siblings": [],
@@ -1265,7 +1270,12 @@
           "label": "ซิกนี"
         }
       ],
-      "other_relatives": [],
+      "other_relatives": [
+        {
+          "target": "ทอร์สติน แอชวูด Torstein Ashwood",
+          "label": "ลูกพี่ลูกน้อง ทอร์สติน"
+        }
+      ],
       "houses": [
         {
           "target": "ตระกูลแอชวูด House Ashwood",
@@ -1307,6 +1317,28 @@
       "mother": [],
       "spouses": [],
       "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
+    "stem": "กาเรน เอเลน่า Garen Elena",
+    "titleTh": "กาเรน เอเลน่า",
+    "titleEn": "Garen Elena",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [
+        {
+          "target": "ไลรา เอเลน่า Lyra Elena",
+          "label": "ไลรา เอเลน่า Lyra Elena"
+        }
+      ],
       "siblings": [],
       "half_siblings": [],
       "other_relatives": [],
@@ -1505,7 +1537,7 @@
       ],
       "half_siblings": [
         {
-          "target": "เซบาสเตียน ไทด์ Sebastian Tide",
+          "target": "เซบาสเตียน ลอร์วาร์ด Sebastian Laurward",
           "label": "เซบาสเตียน"
         }
       ],
@@ -1654,7 +1686,7 @@
       ],
       "half_siblings": [
         {
-          "target": "เกว็น มิสต์ Gwen Mist",
+          "target": "เกว็น มอร์วาร์ด Gwen Morward",
           "label": "เกว็น"
         }
       ],
@@ -1712,7 +1744,7 @@
     "titleTh": "จักรพรรดิออร์เรน ลูคาเรีย ที่ 3",
     "titleEn": "Emperor Orren III Lucaria",
     "era": "ยุคแห่งรอยร้าว 840 L.E.",
-    "canonStatus": "proposal",
+    "canonStatus": "canon",
     "family": {
       "father": [],
       "mother": [],
@@ -1802,46 +1834,6 @@
     }
   },
   {
-    "stem": "จูเลียน คลิฟฟ์ Julian Cliff",
-    "titleTh": "จูเลียน คลิฟฟ์",
-    "titleEn": "Julian Cliff",
-    "era": "ยุคแห่งรอยร้าว 840 L.E.",
-    "canonStatus": "canon",
-    "family": {
-      "father": [
-        {
-          "target": "ลอร์ดกอดวิน ไฮคลิฟฟ์ Lord Godwin Highcliff",
-          "label": "กอดวิน"
-        }
-      ],
-      "mother": [],
-      "spouses": [],
-      "children": [],
-      "siblings": [],
-      "half_siblings": [
-        {
-          "target": "เซอร์กาเรธ ไฮคลิฟฟ์ Ser Gareth Highcliff",
-          "label": "กาเรธ"
-        },
-        {
-          "target": "โรซาลินด์ ไฮคลิฟฟ์ Rosalind Highcliff",
-          "label": "โรซาลินด์"
-        },
-        {
-          "target": "ธีโอ ไฮคลิฟฟ์ Theo Highcliff",
-          "label": "ธีโอ"
-        }
-      ],
-      "other_relatives": [],
-      "houses": [
-        {
-          "target": "ตระกูลไฮคลิฟฟ์ House Highcliff",
-          "label": "ไฮคลิฟฟ์"
-        }
-      ]
-    }
-  },
-  {
     "stem": "จูเลียน ลอว์เรนซ์ Julian Laurence",
     "titleTh": "จูเลียน ลอว์เรนซ์",
     "titleEn": "Julian Laurence",
@@ -1874,7 +1866,7 @@
       ],
       "half_siblings": [
         {
-          "target": "เซบาสเตียน ไทด์ Sebastian Tide",
+          "target": "เซบาสเตียน ลอร์วาร์ด Sebastian Laurward",
           "label": "เซบาสเตียน"
         }
       ],
@@ -1888,6 +1880,46 @@
         {
           "target": "ตระกูลลอว์เรนซ์ House Laurence",
           "label": "ลอว์เรนซ์"
+        }
+      ]
+    }
+  },
+  {
+    "stem": "จูเลียน ไฮวาร์ด Julian Highward",
+    "titleTh": "จูเลียน ไฮวาร์ด",
+    "titleEn": "Julian Highward",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [
+        {
+          "target": "ลอร์ดกอดวิน ไฮคลิฟฟ์ Lord Godwin Highcliff",
+          "label": "กอดวิน"
+        }
+      ],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [
+        {
+          "target": "เซอร์กาเรธ ไฮคลิฟฟ์ Ser Gareth Highcliff",
+          "label": "กาเรธ"
+        },
+        {
+          "target": "โรซาลินด์ ไฮคลิฟฟ์ Rosalind Highcliff",
+          "label": "โรซาลินด์"
+        },
+        {
+          "target": "ธีโอ ไฮคลิฟฟ์ Theo Highcliff",
+          "label": "ธีโอ"
+        }
+      ],
+      "other_relatives": [],
+      "houses": [
+        {
+          "target": "ตระกูลไฮคลิฟฟ์ House Highcliff",
+          "label": "ไฮคลิฟฟ์"
         }
       ]
     }
@@ -2006,7 +2038,7 @@
       ],
       "half_siblings": [
         {
-          "target": "กอร์ม ฟรอสต์ Gorm Frost",
+          "target": "กอร์ม แอชวาร์ด Gorm Ashward",
           "label": "กอร์ม"
         }
       ],
@@ -2070,9 +2102,9 @@
     }
   },
   {
-    "stem": "ดาเรียน ริเวอร์ส Darian Rivers",
-    "titleTh": "ดาเรียน ริเวอร์ส",
-    "titleEn": "Darian Rivers",
+    "stem": "ดาเรียน วาลวาร์ด Darian Valward",
+    "titleTh": "ดาเรียน วาลวาร์ด",
+    "titleEn": "Darian Valward",
     "era": "ยุคแห่งรอยร้าว 840 L.E.",
     "canonStatus": "canon",
     "family": {
@@ -2191,13 +2223,63 @@
       "children": [],
       "siblings": [],
       "half_siblings": [],
-      "other_relatives": [],
+      "other_relatives": [
+        {
+          "target": "ลอร์ดฮาร์แลน แอชวูด Lord Harlan Ashwood",
+          "label": "ปู่ ฮาร์แลน"
+        },
+        {
+          "target": "เลดี้มาร์กา แห่งตระกูลมอร์ริแกน Lady Marga Morrigan-Ashwood",
+          "label": "ย่า มาร์กา"
+        },
+        {
+          "target": "ลอร์ดทอร์ริก แอชวูด Lord Torric Ashwood",
+          "label": "ลุง ทอร์ริก"
+        },
+        {
+          "target": "เฟรยา แอชวูด Freya Ashwood",
+          "label": "อา เฟรยา"
+        },
+        {
+          "target": "กอร์ม แอชวาร์ด Gorm Ashward",
+          "label": "ลูกพี่ลูกน้อง กอร์ม"
+        },
+        {
+          "target": "เอ็ดการ์ แอชวูด Edgar Ashwood",
+          "label": "ลูกพี่ลูกน้อง เอ็ดการ์"
+        },
+        {
+          "target": "โรแวน แอชวูด Rowan Ashwood",
+          "label": "ลูกพี่ลูกน้อง โรแวน"
+        },
+        {
+          "target": "ซิกนี แอชวูด Signy Ashwood",
+          "label": "ลูกพี่ลูกน้อง ซิกนี"
+        }
+      ],
       "houses": [
         {
           "target": "ตระกูลแอชวูด House Ashwood",
           "label": "แอชวูด"
         }
       ]
+    }
+  },
+  {
+    "stem": "ทอร์เกอร์ Torger",
+    "titleTh": "ทอร์เกอร์",
+    "titleEn": "Torger",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
     }
   },
   {
@@ -2233,8 +2315,8 @@
       ],
       "half_siblings": [
         {
-          "target": "จูเลียน คลิฟฟ์ Julian Cliff",
-          "label": "จูเลียน คลิฟฟ์"
+          "target": "จูเลียน ไฮวาร์ด Julian Highward",
+          "label": "จูเลียน ไฮวาร์ด"
         }
       ],
       "other_relatives": [],
@@ -2284,6 +2366,23 @@
     "stem": "บราเธอร์ฮอลต์ Brother Holt",
     "titleTh": "บราเธอร์ฮอลต์",
     "titleEn": "Brother Holt",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
+    "stem": "บรุน Brunn",
+    "titleTh": "บรุน",
+    "titleEn": "Brunn",
     "era": "ยุคแห่งรอยร้าว 840 L.E.",
     "canonStatus": "canon",
     "family": {
@@ -2520,7 +2619,7 @@
       ],
       "half_siblings": [
         {
-          "target": "เกว็น มิสต์ Gwen Mist",
+          "target": "เกว็น มอร์วาร์ด Gwen Morward",
           "label": "เกว็น"
         }
       ],
@@ -2554,7 +2653,7 @@
       "spouses": [],
       "children": [
         {
-          "target": "ดาเรียน ริเวอร์ส Darian Rivers",
+          "target": "ดาเรียน วาลวาร์ด Darian Valward",
           "label": "ดาเรียน"
         }
       ],
@@ -2651,6 +2750,23 @@
     }
   },
   {
+    "stem": "ร้อยเอกดอร์น มาร์โลว์ Captain Dorn Marlowe",
+    "titleTh": "ร้อยเอกดอร์น มาร์โลว์",
+    "titleEn": "Captain Dorn Marlowe",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
     "stem": "ลอร์ดกอดวิน ไฮคลิฟฟ์ Lord Godwin Highcliff",
     "titleTh": "ลอร์ดกอดวิน ไฮคลิฟฟ์",
     "titleEn": "Lord Godwin Highcliff",
@@ -2689,8 +2805,8 @@
           "label": "ธีโอ"
         },
         {
-          "target": "จูเลียน คลิฟฟ์ Julian Cliff",
-          "label": "จูเลียน คลิฟฟ์"
+          "target": "จูเลียน ไฮวาร์ด Julian Highward",
+          "label": "จูเลียน ไฮวาร์ด"
         }
       ],
       "siblings": [
@@ -2776,7 +2892,7 @@
     "titleTh": "ลอร์ดกาเรธ คอร์เวน",
     "titleEn": "Lord Gareth Corven",
     "era": "ยุคแห่งรอยร้าว 840 L.E.",
-    "canonStatus": "proposal",
+    "canonStatus": "canon",
     "family": {
       "father": [],
       "mother": [],
@@ -2886,7 +3002,7 @@
           "label": "ซิกนี"
         },
         {
-          "target": "กอร์ม ฟรอสต์ Gorm Frost",
+          "target": "กอร์ม แอชวาร์ด Gorm Ashward",
           "label": "กอร์ม"
         }
       ],
@@ -2973,7 +3089,7 @@
     "titleTh": "ลอร์ดมอร์แกน แวลเด้น",
     "titleEn": "Lord Morgan Valden",
     "era": "ยุคแห่งรอยร้าว 840 L.E.",
-    "canonStatus": "proposal",
+    "canonStatus": "canon",
     "family": {
       "father": [],
       "mother": [],
@@ -3048,7 +3164,7 @@
           "label": "คาสซิอา"
         },
         {
-          "target": "เซบาสเตียน ไทด์ Sebastian Tide",
+          "target": "เซบาสเตียน ลอร์วาร์ด Sebastian Laurward",
           "label": "เซบาสเตียน"
         }
       ],
@@ -3122,6 +3238,23 @@
     }
   },
   {
+    "stem": "ลอร์ดออสวิน วอร์เดล Lord Oswin Wardell",
+    "titleTh": "ลอร์ดออสวิน วอร์เดล",
+    "titleEn": "Lord Oswin Wardell",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
     "stem": "ลอร์ดอัลบัส ฮอลโลว์เวล Lord Albus Hollowell",
     "titleTh": "ลอร์ดอัลบัส ฮอลโลว์เวล",
     "titleEn": "Lord Albus Hollowell",
@@ -3183,7 +3316,7 @@
     "titleTh": "ลอร์ดอาเทอร์ ฮอลโลว์เวล",
     "titleEn": "Lord Arthur Hollowell",
     "era": "ยุคแห่งรอยร้าว 840 L.E.",
-    "canonStatus": "proposal",
+    "canonStatus": "canon",
     "family": {
       "father": [],
       "mother": [],
@@ -3326,7 +3459,7 @@
     "titleTh": "ลอร์ดเลโอนาร์ด ฮอลโลว์เวล",
     "titleEn": "Lord Leonard Hollowell",
     "era": "ยุคแห่งรอยร้าว 840 L.E.",
-    "canonStatus": "proposal",
+    "canonStatus": "canon",
     "family": {
       "father": [
         {
@@ -3410,7 +3543,7 @@
           "label": "โรนัน"
         },
         {
-          "target": "เกว็น มิสต์ Gwen Mist",
+          "target": "เกว็น มอร์วาร์ด Gwen Morward",
           "label": "เกว็น"
         }
       ],
@@ -3476,11 +3609,28 @@
     }
   },
   {
+    "stem": "วอร์เรน Warren",
+    "titleTh": "วอร์เรน",
+    "titleEn": "Warren",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
     "stem": "วาเรน สุรวาล Varen Suraval",
     "titleTh": "วาเรน สุรวาล",
     "titleEn": "Varen Suraval",
     "era": "ยุคแห่งรอยร้าว 840 L.E.",
-    "canonStatus": "proposal",
+    "canonStatus": "canon",
     "family": {
       "father": [],
       "mother": [],
@@ -3554,7 +3704,7 @@
       ],
       "other_relatives": [
         {
-          "target": "ดาเรียน ริเวอร์ส Darian Rivers",
+          "target": "ดาเรียน วาลวาร์ด Darian Valward",
           "label": "ลูกพี่ลูกน้องสายหลัก ดาเรียน"
         },
         {
@@ -3624,6 +3774,23 @@
     }
   },
   {
+    "stem": "ศาสตราจารย์ธีโอดอร์ เบลน Professor Theodore Blayne",
+    "titleTh": "ศาสตราจารย์ธีโอดอร์ เบลน",
+    "titleEn": "Professor Theodore Blayne",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
     "stem": "สะฟียะฮ์ บินต์รามิล Safiyah bint Ramil",
     "titleTh": "สะฟียะฮ์ บินต์รามิล",
     "titleEn": "Safiyah bint Ramil",
@@ -3644,6 +3811,40 @@
     "stem": "หลินซู่เหยา Lin Suyao",
     "titleTh": "หลินซู่เหยา",
     "titleEn": "Lin Suyao",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
+    "stem": "อดีตผู้ตรวจคลังเกอร์แรนท์ แบรนน์ Former Auditor-General Gerrant Brann",
+    "titleTh": "อดีตผู้ตรวจคลังเกอร์แรนท์ แบรนน์",
+    "titleEn": "Former Auditor-General Gerrant Brann",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
+    "stem": "อธิการบดีเซบาสเตียน ฮาร์ต Chancellor Sebastian Hart",
+    "titleTh": "อธิการบดีเซบาสเตียน ฮาร์ต",
+    "titleEn": "Chancellor Sebastian Hart",
     "era": "ยุคแห่งรอยร้าว 840 L.E.",
     "canonStatus": "canon",
     "family": {
@@ -3694,7 +3895,7 @@
           "label": "หลานสาว เอลีอาเนอร์"
         },
         {
-          "target": "ดาเรียน ริเวอร์ส Darian Rivers",
+          "target": "ดาเรียน วาลวาร์ด Darian Valward",
           "label": "หลานชายนอกสมรส ดาเรียน"
         }
       ],
@@ -3704,6 +3905,23 @@
           "label": "แวลเด้น"
         }
       ]
+    }
+  },
+  {
+    "stem": "อาจารย์ไอริส คอร์ริแกน Magister Iris Corrigan",
+    "titleTh": "อาจารย์ไอริส คอร์ริแกน",
+    "titleEn": "Magister Iris Corrigan",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
     }
   },
   {
@@ -3818,6 +4036,23 @@
     }
   },
   {
+    "stem": "อุลฟ์ Ulf",
+    "titleTh": "อุลฟ์",
+    "titleEn": "Ulf",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
     "stem": "ฮาลวอร์ แอชวูด Halvor Ashwood",
     "titleTh": "ฮาลวอร์ แอชวูด",
     "titleEn": "Halvor Ashwood",
@@ -3855,9 +4090,26 @@
     }
   },
   {
-    "stem": "เกว็น มิสต์ Gwen Mist",
-    "titleTh": "เกว็น มิสต์",
-    "titleEn": "Gwen Mist",
+    "stem": "ฮาล์ฟแดน Halfdan",
+    "titleTh": "ฮาล์ฟแดน",
+    "titleEn": "Halfdan",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
+    "stem": "เกว็น มอร์วาร์ด Gwen Morward",
+    "titleTh": "เกว็น มอร์วาร์ด",
+    "titleEn": "Gwen Morward",
     "era": "ยุคแห่งรอยร้าว 840 L.E.",
     "canonStatus": "canon",
     "family": {
@@ -4129,7 +4381,7 @@
       ],
       "half_siblings": [
         {
-          "target": "ดาเรียน ริเวอร์ส Darian Rivers",
+          "target": "ดาเรียน วาลวาร์ด Darian Valward",
           "label": "ดาเรียน"
         }
       ],
@@ -4353,7 +4605,7 @@
       ],
       "half_siblings": [
         {
-          "target": "ดาเรียน ริเวอร์ส Darian Rivers",
+          "target": "ดาเรียน วาลวาร์ด Darian Valward",
           "label": "ดาเรียน"
         }
       ],
@@ -4476,7 +4728,7 @@
       "spouses": [],
       "children": [
         {
-          "target": "ไครอน สปายร์ Chiron Spire",
+          "target": "ไครอน ฮอลวาร์ด Chiron Hollward",
           "label": "ไครอน"
         }
       ],
@@ -4505,9 +4757,9 @@
     }
   },
   {
-    "stem": "เซบาสเตียน ไทด์ Sebastian Tide",
-    "titleTh": "เซบาสเตียน ไทด์",
-    "titleEn": "Sebastian Tide",
+    "stem": "เซบาสเตียน ลอร์วาร์ด Sebastian Laurward",
+    "titleTh": "เซบาสเตียน ลอร์วาร์ด",
+    "titleEn": "Sebastian Laurward",
     "era": "ยุคแห่งรอยร้าว 840 L.E.",
     "canonStatus": "canon",
     "family": {
@@ -4604,8 +4856,8 @@
       ],
       "half_siblings": [
         {
-          "target": "จูเลียน คลิฟฟ์ Julian Cliff",
-          "label": "จูเลียน คลิฟฟ์"
+          "target": "จูเลียน ไฮวาร์ด Julian Highward",
+          "label": "จูเลียน ไฮวาร์ด"
         }
       ],
       "other_relatives": [],
@@ -5091,7 +5343,7 @@
       ],
       "half_siblings": [
         {
-          "target": "เซบาสเตียน ไทด์ Sebastian Tide",
+          "target": "เซบาสเตียน ลอร์วาร์ด Sebastian Laurward",
           "label": "เซบาสเตียน"
         }
       ],
@@ -5274,7 +5526,7 @@
     "titleTh": "เลดี้เฮเลน ไฮคลิฟฟ์-แวลเด้น",
     "titleEn": "Lady Helen Highcliff-Valden",
     "era": "ยุคแห่งรอยร้าว 840 L.E.",
-    "canonStatus": "proposal",
+    "canonStatus": "canon",
     "family": {
       "father": [
         {
@@ -5515,6 +5767,45 @@
     }
   },
   {
+    "stem": "เสมียนมาร์ติน แรนด์ Clerk Martin Rand",
+    "titleTh": "เสมียนมาร์ติน แรนด์",
+    "titleEn": "Clerk Martin Rand",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
+    "stem": "เอลวา Elva",
+    "titleTh": "เอลวา",
+    "titleEn": "Elva",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [
+        {
+          "target": "กอร์ม แอชวาร์ด Gorm Ashward",
+          "label": "กอร์ม"
+        }
+      ],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
+    }
+  },
+  {
     "stem": "เอลวิน แวลเด้น Elwin Valden",
     "titleTh": "เอลวิน แวลเด้น",
     "titleEn": "Elwin Valden",
@@ -5665,7 +5956,7 @@
       ],
       "half_siblings": [
         {
-          "target": "กอร์ม ฟรอสต์ Gorm Frost",
+          "target": "กอร์ม แอชวาร์ด Gorm Ashward",
           "label": "กอร์ม"
         }
       ],
@@ -5681,6 +5972,23 @@
           "label": "แอชวูด"
         }
       ]
+    }
+  },
+  {
+    "stem": "แพทย์หลวงฮาโรลด์ เวอร์รอน Royal Physician Harold Verron",
+    "titleTh": "แพทย์หลวงฮาโรลด์ เวอร์รอน",
+    "titleEn": "Royal Physician Harold Verron",
+    "era": "ยุคแห่งรอยร้าว 840 L.E.",
+    "canonStatus": "canon",
+    "family": {
+      "father": [],
+      "mother": [],
+      "spouses": [],
+      "children": [],
+      "siblings": [],
+      "half_siblings": [],
+      "other_relatives": [],
+      "houses": []
     }
   },
   {
@@ -5748,8 +6056,8 @@
       ],
       "half_siblings": [
         {
-          "target": "จูเลียน คลิฟฟ์ Julian Cliff",
-          "label": "จูเลียน คลิฟฟ์"
+          "target": "จูเลียน ไฮวาร์ด Julian Highward",
+          "label": "จูเลียน ไฮวาร์ด"
         }
       ],
       "other_relatives": [
@@ -5799,7 +6107,7 @@
       ],
       "half_siblings": [
         {
-          "target": "เกว็น มิสต์ Gwen Mist",
+          "target": "เกว็น มอร์วาร์ด Gwen Morward",
           "label": "เกว็น"
         }
       ],
@@ -5845,7 +6153,7 @@
       ],
       "half_siblings": [
         {
-          "target": "กอร์ม ฟรอสต์ Gorm Frost",
+          "target": "กอร์ม แอชวาร์ด Gorm Ashward",
           "label": "กอร์ม"
         }
       ],
@@ -5859,9 +6167,9 @@
     }
   },
   {
-    "stem": "ไครอน สปายร์ Chiron Spire",
-    "titleTh": "ไครอน สปายร์",
-    "titleEn": "Chiron Spire",
+    "stem": "ไครอน ฮอลวาร์ด Chiron Hollward",
+    "titleTh": "ไครอน ฮอลวาร์ด",
+    "titleEn": "Chiron Hollward",
     "era": "ยุคแห่งรอยร้าว 840 L.E.",
     "canonStatus": "canon",
     "family": {
@@ -5892,7 +6200,12 @@
     "era": "ยุคแห่งรอยร้าว 840 L.E.",
     "canonStatus": "canon",
     "family": {
-      "father": [],
+      "father": [
+        {
+          "target": "กาเรน เอเลน่า Garen Elena",
+          "label": "กาเรน เอเลน่า Garen Elena"
+        }
+      ],
       "mother": [],
       "spouses": [],
       "children": [],
@@ -6039,23 +6352,6 @@
     "stem": "ลิชผู้รักษาคำสั่ง Lich",
     "titleTh": "ลิชผู้รักษาคำสั่ง",
     "titleEn": "Lich",
-    "era": "",
-    "canonStatus": "canon",
-    "family": {
-      "father": [],
-      "mother": [],
-      "spouses": [],
-      "children": [],
-      "siblings": [],
-      "half_siblings": [],
-      "other_relatives": [],
-      "houses": []
-    }
-  },
-  {
-    "stem": "วอร์เรน Warren",
-    "titleTh": "วอร์เรน",
-    "titleEn": "Warren",
     "era": "",
     "canonStatus": "canon",
     "family": {
