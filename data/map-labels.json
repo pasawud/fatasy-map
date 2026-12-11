@@ -1,7 +1,135 @@
 {
-  "_source": "ชื่อทะเลที่เป็น Canon ในคลัง: ทะเลนาค (ทวีปเวสเนส/ทวีปเกรซแลนด์, มติ 4.66) และทะเลเมดิส (ทวีปเกรซแลนด์/ทวีปมิสกา/รอสเซีย). เพิ่มเฉพาะชื่อที่รับรองแล้วเท่านั้น",
+  "_source": "ชื่อ Canon เท่านั้น: ทะเลนาค (มติ 4.66), ทะเลเมดิส, น่านน้ำและแคว้นเวสเนสตามมติ 4.67 ในทะเบียนมติผู้เขียน. kind = ocean | sea | strait | region",
   "labels": [
-    { "kind": "sea", "nameTh": "ทะเลนาค", "nameEn": "Naga Sea", "x": 352, "y": 440, "rotate": -90, "minZoom": -1.2 },
-    { "kind": "sea", "nameTh": "ทะเลเมดิส", "nameEn": "Medis Sea", "x": 735, "y": 805, "rotate": -6, "minZoom": -2 }
+    {
+      "kind": "ocean",
+      "nameTh": "มหาสมุทรเกรย์ทายด์",
+      "nameEn": "Greytide Ocean",
+      "x": 96,
+      "y": 560,
+      "rotate": -90,
+      "minZoom": -3,
+      "maxZoom": 1.2
+    },
+    {
+      "kind": "ocean",
+      "nameTh": "มหาสมุทรเซฟรา",
+      "nameEn": "Sevra Ocean",
+      "x": 1040,
+      "y": 92,
+      "rotate": 0,
+      "minZoom": -3,
+      "maxZoom": 1.2
+    },
+    {
+      "kind": "ocean",
+      "nameTh": "มหาสมุทรมรสุม",
+      "nameEn": "Monsoon Ocean",
+      "x": 1180,
+      "y": 1040,
+      "rotate": 0,
+      "minZoom": -3,
+      "maxZoom": 1.2
+    },
+    {
+      "kind": "ocean",
+      "nameTh": "มหาสมุทรฮวาริน",
+      "nameEn": "Hwarin Ocean",
+      "x": 2160,
+      "y": 300,
+      "rotate": 0,
+      "minZoom": -3,
+      "maxZoom": 1.2
+    },
+    {
+      "kind": "sea",
+      "nameTh": "ทะเลนาค",
+      "nameEn": "Naga Sea",
+      "x": 352,
+      "y": 440,
+      "rotate": -90,
+      "minZoom": -1.2
+    },
+    {
+      "kind": "sea",
+      "nameTh": "ทะเลเมดิส",
+      "nameEn": "Medis Sea",
+      "x": 735,
+      "y": 805,
+      "rotate": -6,
+      "minZoom": -2
+    },
+    {
+      "kind": "strait",
+      "nameTh": "ช่องแคบอัซฟาน",
+      "nameEn": "Azfan Strait",
+      "x": 1330,
+      "y": 885,
+      "rotate": -76,
+      "minZoom": -0.8
+    },
+    {
+      "kind": "strait",
+      "nameTh": "ช่องแคบหมอกไผ่",
+      "nameEn": "Bamboo-Mist Strait",
+      "x": 1842,
+      "y": 770,
+      "rotate": -58,
+      "minZoom": -0.8
+    },
+    {
+      "kind": "strait",
+      "nameTh": "อ่าวสคาร์เวน",
+      "nameEn": "Skarven Gulf",
+      "x": 735,
+      "y": 222,
+      "rotate": 0,
+      "minZoom": -0.8
+    },
+    {
+      "kind": "region",
+      "nameTh": "แอชเฟลล์",
+      "nameEn": "Ashfell",
+      "x": 270,
+      "y": 432,
+      "rotate": 0,
+      "minZoom": 0.6
+    },
+    {
+      "kind": "region",
+      "nameTh": "ริเวอร์แลนด์",
+      "nameEn": "Riverland",
+      "x": 252,
+      "y": 585,
+      "rotate": 0,
+      "minZoom": 0.6
+    },
+    {
+      "kind": "region",
+      "nameTh": "ซอลต์เมียร์",
+      "nameEn": "Saltmere",
+      "x": 318,
+      "y": 585,
+      "rotate": -90,
+      "minZoom": 0.6
+    },
+    {
+      "kind": "region",
+      "nameTh": "แลนเทิร์นโวลด์",
+      "nameEn": "Lantern Wold",
+      "x": 216,
+      "y": 624,
+      "rotate": 0,
+      "minZoom": 0.6
+    },
+    {
+      "kind": "region",
+      "nameTh": "ชายฝั่งเกลคลิฟฟ์",
+      "nameEn": "Galecliff Coast",
+      "x": 291,
+      "y": 668,
+      "rotate": -55,
+      "minZoom": 0.6
+    }
   ]
 }

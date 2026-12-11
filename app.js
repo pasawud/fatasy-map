@@ -998,7 +998,7 @@ import { initRoutes, routeDistanceLabel } from './routes.js?v=atlas-routes-1';
     loadStoredOverrides();
     const familyRequest = fetch('data/character-family-tree.json?v=atlas-family-base-1')
       .then(response => response.ok ? response.json() : []).catch(() => []);
-    const labelsRequest = fetch('data/map-labels.json?v=atlas-labels-1')
+    const labelsRequest = fetch('data/map-labels.json?v=atlas-labels-3')
       .then(response => response.ok ? response.json() : { labels: [] }).catch(() => ({ labels: [] }));
     const res = await fetch('data/atlas-data.json?v=atlas-routes-1');
     if (!res.ok) throw new Error(`Atlas data: ${res.status}`);
