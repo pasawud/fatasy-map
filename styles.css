@@ -985,3 +985,32 @@ body:has(#map-view.offstage) .lore-drawer { bottom: 14px; }
   .character-initial { width: 41px; height: 53px; }
   .tree-scroll { max-height: 55dvh; }
 }
+
+/* Printed sea lettering and decluttered pin labels */
+.map-label-wrapper { pointer-events: none; }
+.map-label {
+  position: absolute;
+  translate: -50% -50%;
+  rotate: var(--rotate, 0deg);
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  white-space: nowrap;
+  color: #3f6676;
+  text-shadow: 0 0 3px rgb(214 232 236 / .7);
+  transition: opacity .2s ease;
+}
+.map-label-th {
+  font: italic 600 calc(15px * var(--label-scale, 1))/1 var(--font-serif);
+  letter-spacing: .28em;
+}
+.map-label-en {
+  font: italic 600 calc(10.5px * var(--label-scale, 1))/1 var(--font-display);
+  letter-spacing: .34em;
+  text-transform: uppercase;
+  opacity: .82;
+}
+#map.terrain .map-label { color: #b9d4dc; text-shadow: 0 0 4px rgb(16 25 28 / .7); }
+.atlas-pin-label { transition: opacity .15s ease; }
+.atlas-pin-label.label-hidden { opacity: 0; }
+.atlas-pin:hover .atlas-pin-label.label-hidden, .atlas-pin.selected .atlas-pin-label.label-hidden { opacity: 1; }

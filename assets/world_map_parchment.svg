@@ -4,7 +4,7 @@
 <linearGradient id="edge-gradient-x" x2="100%" y2="0%"><stop stop-color="white" stop-opacity="0"/><stop offset=".12" stop-color="white"/><stop offset=".88" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient><mask id="edge-x" maskUnits="userSpaceOnUse" x="0" y="0" width="2440" height="1100"><rect width="2440" height="1100" fill="url(#edge-gradient-x)"/></mask>
 <linearGradient id="edge-gradient-y" x2="0%" y2="100%"><stop stop-color="white" stop-opacity="0"/><stop offset=".12" stop-color="white"/><stop offset=".88" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient><mask id="edge-y" maskUnits="userSpaceOnUse" x="0" y="0" width="2440" height="1100"><rect width="2440" height="1100" fill="url(#edge-gradient-y)"/></mask>
 <radialGradient id="oceanGrad" cx="48%" cy="46%" r="59%"><stop offset="0%" stop-color="#91b8c8"/><stop offset="66%" stop-color="#80aabc"/><stop offset="96%" stop-color="#729aab"/></radialGradient>
-<filter id="paper-noise" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".085" numOctaves="4" seed="19" result="grain"/><feColorMatrix in="grain" type="saturate" values="0"/></filter><filter id="biome-edge" x="-12%" y="-25%" width="125%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="3" seed="22" result="roughness"/><feDisplacementMap in="SourceGraphic" in2="roughness" scale="28" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="9"/></filter><filter id="shelf-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="2440" height="1100"><feGaussianBlur stdDeviation="3.8"/></filter>
+<filter id="paper-noise" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".085" numOctaves="4" seed="19" result="grain"/><feColorMatrix in="grain" type="saturate" values="0"/></filter><filter id="biome-edge" x="-12%" y="-25%" width="125%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="3" seed="22" result="roughness"/><feDisplacementMap in="SourceGraphic" in2="roughness" scale="28" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="3.2"/></filter><filter id="relief" filterUnits="userSpaceOnUse" x="0" y="0" width="2440" height="1100"><feTurbulence type="fractalNoise" baseFrequency=".011 .014" numOctaves="5" seed="7" result="height"/><feDiffuseLighting in="height" surfaceScale="5.5" diffuseConstant="1.05" lighting-color="#ffffff" result="lit"><feDistantLight azimuth="225" elevation="38"/></feDiffuseLighting><feColorMatrix in="lit" type="matrix" values="0 0 0 0 .30  0 0 0 0 .24  0 0 0 0 .15  -1.15 0 0 0 1.02"/></filter><filter id="water-ink" filterUnits="userSpaceOnUse" x="0" y="0" width="2440" height="1100"><feTurbulence type="fractalNoise" baseFrequency=".004 .022" numOctaves="2" seed="31"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -2.4 1.25"/></filter><filter id="forest-edge" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="shelf-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="2440" height="1100"><feGaussianBlur stdDeviation="3.8"/></filter>
 <linearGradient id="highlands-biome" gradientUnits="userSpaceOnUse" x1="1540" y1="496" x2="1529" y2="645"><stop stop-color="#ddbc86" stop-opacity="0"/><stop offset=".27" stop-color="#ddbc86" stop-opacity=".83"/><stop offset=".52" stop-color="#ddbc86" stop-opacity=".71"/><stop offset=".78" stop-color="#d5c7a1" stop-opacity=".46"/><stop offset="1" stop-color="#d5c7a1" stop-opacity="0"/></linearGradient><linearGradient id="donglan-lowlands" gradientUnits="userSpaceOnUse" x1="1845" y1="550" x2="1980" y2="615"><stop stop-color="#e3d7af"/><stop offset="1" stop-color="#d6cba0"/></linearGradient>
 <linearGradient id="ridge-light" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f1e3bc" stop-opacity=".94"/><stop offset=".52" stop-color="#f1e3bc" stop-opacity=".57"/><stop offset="1" stop-color="#f1e3bc" stop-opacity="0"/></linearGradient>
 <linearGradient id="ridge-shadow" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#857359" stop-opacity=".76"/><stop offset=".52" stop-color="#857359" stop-opacity=".57"/><stop offset="1" stop-color="#857359" stop-opacity="0"/></linearGradient>
@@ -46,6 +46,7 @@
 </defs>
 <rect width="2440" height="1100" fill="#729aab"/>
 <g mask="url(#edge-x)"><rect width="2440" height="1100" fill="url(#oceanGrad)" mask="url(#edge-y)"/></g>
+<rect width="2440" height="1100" filter="url(#water-ink)" opacity=".06"/>
 <g stroke="#7d99ab" stroke-width="0.6" stroke-dasharray="4,5" opacity="0.26">
 <line x1="200" y1="24" x2="200" y2="1076"/>
 <line x1="400" y1="24" x2="400" y2="1076"/>
@@ -67,19 +68,19 @@
 <line x1="24" y1="1080" x2="2416" y2="1080"/>
 </g>
 <g fill="none" stroke="#e1e6d9" stroke-linejoin="round">
-<use href="#land-shapes" stroke-width="57" opacity="0.28"/>
-<use href="#land-shapes" stroke="#80aabc" stroke-width="55" opacity=".85"/>
-<use href="#land-shapes" stroke-width="45" opacity="0.38"/>
-<use href="#land-shapes" stroke="#80aabc" stroke-width="43" opacity=".85"/>
-<use href="#land-shapes" stroke-width="29" opacity="0.45"/>
-<use href="#land-shapes" stroke="#80aabc" stroke-width="27" opacity=".85"/>
+<use href="#land-shapes" stroke-width="46" opacity="0.16"/>
+<use href="#land-shapes" stroke="#80aabc" stroke-width="44.8" opacity=".9"/>
+<use href="#land-shapes" stroke-width="34" opacity="0.24"/>
+<use href="#land-shapes" stroke="#80aabc" stroke-width="32.8" opacity=".9"/>
+<use href="#land-shapes" stroke-width="23" opacity="0.32"/>
+<use href="#land-shapes" stroke="#80aabc" stroke-width="21.8" opacity=".9"/>
 </g>
 <g filter="url(#shelf-soft)" fill="none" stroke-linejoin="round">
-<use href="#land-shapes" stroke="#679aa7" stroke-width="40" opacity=".24"/>
-<use href="#land-shapes" stroke="#b1d3d6" stroke-width="23" opacity=".38"/>
-<use href="#land-shapes" stroke="#d3e4d8" stroke-width="8" opacity=".62"/>
+<use href="#land-shapes" stroke="#679aa7" stroke-width="30" opacity=".18"/>
+<use href="#land-shapes" stroke="#b1d3d6" stroke-width="17" opacity=".34"/>
+<use href="#land-shapes" stroke="#d3e4d8" stroke-width="6" opacity=".58"/>
 </g>
-<use href="#land-shapes" fill="none" stroke="#e1e6d9" stroke-width="10.5" stroke-linejoin="round" opacity=".6"/>
+<use href="#land-shapes" fill="none" stroke="#e1e6d9" stroke-width="7" stroke-linejoin="round" opacity=".5"/>
 <use href="#land-shapes" fill="none" stroke="#f2e7d0" stroke-width="4.8" stroke-linejoin="round" opacity=".54"/><use href="#land-shapes" fill="#e3d7af" stroke="#766d56" stroke-width="1.8" stroke-linejoin="round"/><use href="#land-shapes" fill="#e3d7af"/>
 <use href="#land-miska" fill="#ddbc86"/>
 <use href="#land-donglan" fill="url(#donglan-lowlands)"/>
@@ -89,7 +90,7 @@
 </g>
 <g clip-path="url(#clip-graceland)">
 <path d="M 420 140 L 720 140 L 720 242 L 420 242 Z" fill="#e9e9d9" opacity="0.88" filter="url(#biome-edge)"/>
-<path d="M 535 500 Q 550 459 610 450 Q 690 464 710 431 Q 751 413 794 448 Q 853 451 880 425 Q 925 430 961 475 Q 978 530 905 532 Q 850 502 815 537 Q 705 555 642 519 Q 599 546 535 500 Z" fill="#83916a" opacity="0.65" filter="url(#biome-edge)"/>
+<path d="M 535 500 Q 550 459 610 450 Q 690 464 710 431 Q 751 413 794 448 Q 853 451 880 425 Q 925 430 961 475 Q 978 530 905 532 Q 850 502 815 537 Q 705 555 642 519 Q 599 546 535 500 Z" fill="#83916a" opacity="0.30" filter="url(#biome-edge)"/>
 <path d="M 370 565 Q 680 560 1050 595 L 1050 740 L 370 740 Z" fill="#d6cba0" opacity="0.78" filter="url(#biome-edge)"/>
 </g>
 <g clip-path="url(#clip-miska)">
@@ -97,16 +98,16 @@
 </g>
 <g clip-path="url(#clip-nornis)">
 <path d="M 1180 130 L 1940 130 L 1940 232 L 1180 225 Z" fill="#e9e9d9" opacity="0.90" filter="url(#biome-edge)"/>
-<path d="M 1318 399 Q 1320 297 1390 271 Q 1442 280 1490 247 Q 1518 223 1582 263 Q 1610 283 1667 270 Q 1787 273 1765 390 Q 1760 429 1690 448 Q 1630 494 1570 456 Q 1490 482 1433 442 Q 1359 455 1318 399 Z" fill="#83916a" opacity="0.72" filter="url(#biome-edge)"/>
+<path d="M 1318 399 Q 1320 297 1390 271 Q 1442 280 1490 247 Q 1518 223 1582 263 Q 1610 283 1667 270 Q 1787 273 1765 390 Q 1760 429 1690 448 Q 1630 494 1570 456 Q 1490 482 1433 442 Q 1359 455 1318 399 Z" fill="#83916a" opacity="0.34" filter="url(#biome-edge)"/>
 <path d="M 1835 345 L 1955 345 L 1955 555 L 1835 555 Z" fill="#978b76" opacity="0.85" filter="url(#biome-edge)"/>
 </g>
 <g clip-path="url(#clip-iswa)">
-<path d="M 1385 676 Q 1400 638 1490 644 Q 1540 664 1584 644 Q 1720 646 1775 680 Q 1780 737 1700 742 Q 1649 727 1610 754 Q 1540 746 1490 765 Q 1420 746 1385 676 Z" fill="#83916a" opacity="0.65" filter="url(#biome-edge)"/>
+<path d="M 1385 676 Q 1400 638 1490 644 Q 1540 664 1584 644 Q 1720 646 1775 680 Q 1780 737 1700 742 Q 1649 727 1610 754 Q 1540 746 1490 765 Q 1420 746 1385 676 Z" fill="#83916a" opacity="0.30" filter="url(#biome-edge)"/>
 <path d="M 1410 760 Q 1565 745 1705 795 L 1665 980 L 1410 980 Z" fill="#d6cba0" opacity="0.78" filter="url(#biome-edge)"/>
 </g>
 <g clip-path="url(#clip-donglan)">
 <path d="M 1826 517 Q 1885 511 1922 559 Q 1894 581 1902 627 Q 1865 660 1828 622 Q 1815 572 1826 517 Z" fill="#d5c7a1" opacity="0.65" filter="url(#biome-edge)"/>
-<path d="M 1885 555 Q 2045 565 2155 625 L 2145 775 L 1885 775 Z" fill="#83916a" opacity="0.52" filter="url(#biome-edge)"/>
+<path d="M 1885 555 Q 2045 565 2155 625 L 2145 775 L 1885 775 Z" fill="#83916a" opacity="0.28" filter="url(#biome-edge)"/>
 </g>
 <g clip-path="url(#highlands-clip)"><path d="M 1220 489 Q 1380 465 1540 478 Q 1670 477 1745 505 Q 1761 552 1739 600 Q 1690 650 1520 649 Q 1330 650 1250 570 Z" fill="url(#highlands-biome)" filter="url(#biome-edge)"/></g>
 <use href="#land-island-0" fill="#d6cba0"/>
@@ -128,6 +129,7 @@
 <use href="#land-island-16" fill="#978b76"/>
 <use href="#land-island-17" fill="#978b76"/>
 <g clip-path="url(#land-clip)">
+<rect width="2440" height="1100" filter="url(#relief)" opacity=".62"/>
 <g fill="none" stroke-linecap="round" stroke-linejoin="round">
 <path d="M 218 395 Q 232 455 235 535 Q 252 575 292 592" stroke="#eef0cf" stroke-width="4.8" opacity="0.34"/>
 <path d="M 218 395 Q 232 455 235 535 Q 252 575 292 592" stroke="#648e9d" stroke-width="1.7" opacity=".84"/>
@@ -161,6 +163,7 @@
 <path d="M 1675 412 C 1695 404, 1712 422, 1705 452 C 1698 478, 1675 492, 1658 485 C 1648 478, 1660 458, 1670 442 C 1678 428, 1665 418, 1675 412 Z" fill="#679aad" stroke="#766d56" stroke-width="1.4"/>
 <ellipse cx="204" cy="542" rx="11" ry="6" fill="#648e9d" stroke="#766d56" stroke-width="1"/>
 <circle cx="215" cy="560" r="5" fill="#648e9d" stroke="#766d56" stroke-width="0.9"/>
+<path d="M 272.9 392.0 L 271.6 394.5 L 269.5 396.8 L 268.5 399.2 L 266.8 401.3 L 265.6 403.5 L 265.1 406.0 L 262.2 407.5 L 261.2 409.9 L 256.3 409.8 L 251.8 409.3 L 249.6 410.4 L 246.1 409.8 L 245.6 413.3 L 243.9 415.8 L 241.9 419.1 L 239.3 422.2 L 235.5 421.2 L 232.0 420.9 L 228.9 418.2 L 225.6 418.4 L 223.3 415.7 L 219.3 417.5 L 216.0 417.1 L 214.0 414.9 L 213.1 411.7 L 210.9 410.4 L 208.9 408.9 L 209.3 406.0 L 205.0 405.8 L 200.5 405.3 L 195.4 404.5 L 192.5 402.5 L 192.4 399.8 L 194.6 396.8 L 196.0 394.3 L 200.4 392.0 L 200.5 390.0 L 198.5 387.7 L 199.4 385.6 L 199.3 383.3 L 199.4 380.9 L 203.1 379.8 L 204.4 377.9 L 205.2 375.6 L 206.7 373.5 L 206.6 369.8 L 207.8 366.7 L 210.6 364.8 L 215.7 366.4 L 219.9 367.7 L 223.9 369.8 L 226.6 369.4 L 229.3 369.7 L 232.0 369.1 L 235.2 365.3 L 238.4 365.6 L 241.9 365.0 L 244.2 367.5 L 247.1 368.3 L 250.1 369.1 L 254.3 368.7 L 258.2 369.1 L 260.0 371.5 L 264.3 372.1 L 263.4 375.9 L 263.0 378.9 L 258.9 382.8 L 260.2 384.5 L 260.4 386.4 L 266.3 387.6 L 268.5 389.7 Z" fill="#83916a" opacity=".58" filter="url(#forest-edge)"/>
 <use href="#fir" transform="translate(240.0 372.0) scale(3.46)"/>
 <use href="#fir" transform="translate(213.8 372.4) scale(1.77)"/>
 <use href="#fir" transform="translate(243.4 372.9) scale(1.74)"/>
@@ -271,6 +274,7 @@
 <use href="#fir" transform="translate(228.1 412.2) scale(2.28)"/>
 <use href="#fir" transform="translate(228.7 412.6) scale(3.27)"/>
 <use href="#fir" transform="translate(233.9 413.0) scale(1.59)"/>
+<path d="M 278.9 520.0 L 278.6 523.2 L 278.1 526.3 L 274.5 528.5 L 275.3 531.9 L 273.9 534.5 L 272.3 536.8 L 271.1 539.4 L 269.8 541.9 L 266.4 542.0 L 264.1 543.0 L 261.8 543.5 L 258.9 542.5 L 258.7 547.5 L 257.7 551.9 L 256.0 555.8 L 253.6 558.3 L 250.7 556.5 L 248.0 556.4 L 245.4 555.3 L 243.4 551.2 L 240.8 552.1 L 238.5 551.2 L 236.1 550.5 L 234.7 547.5 L 232.8 545.9 L 232.9 541.6 L 231.7 539.5 L 230.3 537.8 L 226.1 538.3 L 223.3 537.1 L 220.1 535.5 L 216.5 533.7 L 216.1 530.2 L 218.8 526.2 L 220.9 522.8 L 222.6 520.0 L 223.5 517.4 L 224.0 514.9 L 222.8 511.9 L 222.3 508.8 L 222.6 505.9 L 224.3 503.6 L 227.3 502.7 L 227.6 499.5 L 229.1 497.4 L 229.3 493.4 L 230.1 489.3 L 232.1 487.1 L 234.6 485.6 L 238.3 488.2 L 241.7 491.7 L 243.9 492.4 L 246.0 492.5 L 248.0 489.7 L 250.4 487.3 L 252.7 488.0 L 255.7 485.5 L 257.2 489.6 L 259.2 491.2 L 262.3 490.5 L 264.5 491.9 L 268.0 491.4 L 269.7 494.1 L 270.9 497.0 L 272.3 499.7 L 270.6 504.4 L 268.7 508.5 L 268.9 510.9 L 270.1 512.9 L 273.5 514.6 L 275.1 517.2 Z" fill="#83916a" opacity=".58" filter="url(#forest-edge)"/>
 <use href="#canopy" transform="translate(240.0 496.9) scale(1.53)"/>
 <use href="#canopy" transform="translate(256.2 499.0) scale(3.56)"/>
 <use href="#canopy" transform="translate(250.5 499.3) scale(1.80)"/>
@@ -356,6 +360,7 @@
 <use href="#canopy" transform="translate(248.4 545.4) scale(2.71)"/>
 <use href="#canopy" transform="translate(254.6 545.4) scale(3.04)"/>
 <use href="#canopy" transform="translate(249.6 550.0) scale(1.41)"/>
+<path d="M 910.6 480.0 L 913.0 484.7 L 911.3 489.4 L 896.8 493.1 L 884.1 496.3 L 890.0 501.8 L 883.8 505.8 L 877.7 509.9 L 865.2 512.5 L 854.8 515.3 L 829.9 512.6 L 820.2 514.5 L 808.0 515.1 L 800.9 518.6 L 797.1 526.1 L 790.0 534.1 L 774.5 533.8 L 760.8 538.2 L 745.0 536.0 L 731.0 531.6 L 719.4 526.8 L 708.0 524.4 L 691.2 527.5 L 677.3 526.7 L 666.8 523.6 L 664.4 517.0 L 658.4 513.2 L 650.4 510.4 L 642.7 507.6 L 622.1 507.7 L 601.7 506.6 L 584.1 504.1 L 573.6 500.1 L 568.1 495.3 L 585.9 489.0 L 600.2 484.1 L 602.2 480.0 L 613.0 476.3 L 603.1 471.9 L 597.4 467.3 L 598.8 462.9 L 614.4 460.4 L 623.5 457.4 L 632.3 454.6 L 638.5 451.2 L 633.3 444.1 L 639.0 439.4 L 642.4 432.8 L 654.4 429.5 L 669.7 428.0 L 693.6 434.5 L 710.8 438.9 L 721.3 436.7 L 733.1 436.3 L 745.0 435.8 L 757.6 433.7 L 772.0 430.7 L 785.2 431.7 L 796.9 434.1 L 810.3 434.9 L 820.6 437.8 L 836.7 437.8 L 856.3 437.3 L 867.5 440.6 L 873.6 445.3 L 878.9 449.8 L 866.6 457.4 L 866.1 461.8 L 866.9 465.7 L 865.5 469.6 L 881.2 472.3 L 898.5 475.7 Z" fill="#83916a" opacity=".58" filter="url(#forest-edge)"/>
 <use href="#canopy" transform="translate(771.2 440.7) scale(2.16)"/>
 <use href="#canopy" transform="translate(779.6 441.0) scale(3.32)"/>
 <use href="#canopy" transform="translate(760.9 442.0) scale(3.23)"/>
@@ -1076,6 +1081,7 @@
 <use href="#canopy" transform="translate(765.5 525.7) scale(1.63)"/>
 <use href="#canopy" transform="translate(758.8 525.8) scale(3.50)"/>
 <use href="#canopy" transform="translate(757.5 525.8) scale(2.55)"/>
+<path d="M 1729.1 345.0 L 1731.5 352.7 L 1726.7 360.1 L 1712.4 366.1 L 1715.9 374.3 L 1709.0 381.0 L 1703.1 388.0 L 1695.5 394.7 L 1682.9 399.5 L 1664.6 401.4 L 1646.5 402.0 L 1629.8 402.1 L 1619.2 405.5 L 1612.1 412.9 L 1601.9 418.7 L 1595.3 433.4 L 1580.0 438.6 L 1562.8 441.0 L 1545.0 435.5 L 1529.0 431.2 L 1515.4 424.1 L 1503.7 417.7 L 1485.5 422.1 L 1470.2 420.6 L 1453.2 420.0 L 1443.9 413.0 L 1441.8 403.0 L 1434.4 397.1 L 1424.9 392.5 L 1411.6 389.0 L 1384.5 388.7 L 1364.8 384.6 L 1353.8 377.8 L 1340.6 370.8 L 1358.4 360.5 L 1369.2 352.3 L 1383.1 345.0 L 1395.2 338.8 L 1387.6 331.9 L 1388.2 325.2 L 1387.7 318.0 L 1386.6 310.2 L 1402.1 306.1 L 1410.7 300.7 L 1417.5 294.6 L 1418.9 285.6 L 1421.6 275.7 L 1432.4 269.2 L 1437.8 257.4 L 1460.2 259.3 L 1483.1 264.8 L 1502.5 270.2 L 1519.6 277.0 L 1531.8 274.0 L 1545.0 268.7 L 1560.3 262.5 L 1577.5 258.2 L 1593.2 260.2 L 1605.3 266.9 L 1618.5 270.7 L 1636.2 270.5 L 1651.7 273.1 L 1663.6 278.4 L 1690.1 276.6 L 1696.8 285.0 L 1696.2 295.1 L 1694.4 304.3 L 1680.6 315.2 L 1675.3 322.6 L 1681.1 327.8 L 1700.6 332.1 L 1722.6 337.7 Z" fill="#83916a" opacity=".58" filter="url(#forest-edge)"/>
 <use href="#fir" transform="translate(1469.9 277.2) scale(2.21)"/>
 <use href="#fir" transform="translate(1474.0 278.5) scale(1.32)"/>
 <use href="#fir" transform="translate(1575.5 278.8) scale(2.73)"/>
@@ -2056,6 +2062,7 @@
 <use href="#fir" transform="translate(1564.1 415.9) scale(3.60)"/>
 <use href="#fir" transform="translate(1556.1 416.4) scale(3.37)"/>
 <use href="#fir" transform="translate(1563.2 417.1) scale(2.18)"/>
+<path d="M 1689.6 695.0 L 1690.8 698.9 L 1686.8 702.7 L 1678.7 705.9 L 1680.3 710.0 L 1670.6 712.6 L 1667.2 716.1 L 1665.4 720.2 L 1659.6 723.4 L 1646.3 724.1 L 1635.8 725.2 L 1620.5 723.4 L 1611.8 724.0 L 1607.1 727.4 L 1603.2 732.6 L 1598.6 740.0 L 1587.8 741.4 L 1576.7 743.0 L 1565.0 741.2 L 1554.1 739.5 L 1544.4 736.9 L 1536.8 732.7 L 1526.6 732.8 L 1514.6 733.7 L 1507.7 730.6 L 1503.1 726.7 L 1498.5 723.4 L 1497.0 719.4 L 1486.0 718.8 L 1474.1 717.8 L 1458.3 717.1 L 1442.4 715.5 L 1434.4 712.0 L 1431.5 707.8 L 1436.8 703.1 L 1446.4 698.7 L 1456.7 695.0 L 1457.1 691.6 L 1458.1 688.2 L 1451.5 684.1 L 1454.5 680.6 L 1465.7 678.4 L 1471.9 675.7 L 1474.3 672.3 L 1484.6 670.8 L 1481.4 665.0 L 1480.9 659.1 L 1484.0 653.5 L 1494.3 651.1 L 1509.0 652.0 L 1525.0 655.7 L 1536.8 657.3 L 1547.6 659.6 L 1556.4 659.7 L 1565.0 657.1 L 1575.1 653.6 L 1586.3 651.7 L 1595.9 653.8 L 1605.0 655.7 L 1613.6 657.6 L 1625.7 657.3 L 1635.3 659.0 L 1648.5 659.3 L 1657.2 662.0 L 1664.2 665.2 L 1665.3 669.8 L 1664.9 674.3 L 1660.2 679.1 L 1657.4 683.0 L 1660.4 685.8 L 1668.8 688.4 L 1684.7 691.2 Z" fill="#83916a" opacity=".58" filter="url(#forest-edge)"/>
 <use href="#canopy" transform="translate(1581.9 661.3) scale(2.95)"/>
 <use href="#canopy" transform="translate(1527.0 662.2) scale(2.34)"/>
 <use href="#canopy" transform="translate(1523.2 663.1) scale(2.81)"/>
@@ -2506,6 +2513,7 @@
 <use href="#canopy" transform="translate(1567.2 732.2) scale(2.80)"/>
 <use href="#canopy" transform="translate(1576.1 732.6) scale(1.33)"/>
 <use href="#canopy" transform="translate(1577.0 733.3) scale(2.58)"/>
+<path d="M 2086.3 675.0 L 2083.8 678.3 L 2084.0 681.6 L 2081.3 684.7 L 2073.2 686.8 L 2073.9 690.2 L 2071.7 693.2 L 2068.5 696.1 L 2062.5 697.9 L 2058.4 700.3 L 2049.7 700.2 L 2042.3 700.2 L 2036.1 700.6 L 2033.8 704.3 L 2029.9 707.5 L 2026.1 712.4 L 2020.3 716.1 L 2012.5 715.7 L 2005.0 715.3 L 1998.2 711.9 L 1992.1 709.8 L 1986.3 708.2 L 1979.4 708.3 L 1972.0 708.6 L 1967.7 705.6 L 1963.5 703.1 L 1961.2 699.7 L 1962.1 695.3 L 1956.5 694.3 L 1945.5 694.8 L 1935.9 693.9 L 1931.2 691.3 L 1923.5 689.1 L 1918.6 686.0 L 1923.7 681.8 L 1930.0 678.1 L 1939.5 675.0 L 1938.4 672.2 L 1935.8 669.2 L 1935.0 666.1 L 1936.5 663.2 L 1938.2 660.2 L 1944.0 658.3 L 1951.5 657.2 L 1951.6 653.8 L 1949.6 648.7 L 1953.8 646.1 L 1956.2 642.0 L 1960.9 638.8 L 1968.7 638.1 L 1978.3 640.3 L 1988.2 645.3 L 1993.6 644.3 L 1999.7 646.1 L 2005.0 643.7 L 2011.1 641.8 L 2018.3 639.4 L 2025.5 638.7 L 2031.2 640.9 L 2037.6 641.9 L 2042.4 644.3 L 2049.2 645.1 L 2059.6 644.2 L 2065.5 646.3 L 2066.8 650.4 L 2066.7 654.5 L 2063.3 659.0 L 2060.7 662.7 L 2060.4 665.4 L 2068.1 667.0 L 2071.7 669.4 L 2080.2 671.9 Z" fill="#83916a" opacity=".58" filter="url(#forest-edge)"/>
 <use href="#canopy" transform="translate(1975.1 646.5) scale(3.43)"/>
 <use href="#canopy" transform="translate(1975.0 647.5) scale(1.40)"/>
 <use href="#canopy" transform="translate(2025.7 648.0) scale(2.55)"/>

@@ -392,6 +392,71 @@ import { initRoutes, routeDistanceLabel } from './routes.js?v=atlas-routes-1';
         else marker.dragging.disable();
       }
     }
+    requestAnimationFrame(declutterLabels);
+  }
+
+  // Pin labels that would collide with an earlier (higher-priority) label or pin are faded out;
+  // the full name stays available in the hover tooltip.
+  const LABEL_PRIORITY = { capital: 0, fortress: 1, port: 2, city: 3, landmark: 4 };
+  function declutterLabels() {
+    const entries = [];
+    for (const pin of state.data.pins) {
+      const marker = state.markersById.get(pin.id);
+      if (!marker || !state.markerLayer.hasLayer(marker)) continue;
+      const el = marker.getElement();
+      if (!el) continue;
+      const label = el.querySelector('.atlas-pin-label');
+      const icon = el.querySelector('.atlas-pin-icon');
+      if (label) label.classList.remove('label-hidden');
+      const rank = state.selectedPinId === pin.id ? -1 : (LABEL_PRIORITY[pin.category] ?? 5);
+      entries.push({ pin, label, icon, rank });
+    }
+    const pad = 2;
+    const overlaps = (a, b) => a.left < b.right + pad && a.right + pad > b.left && a.top < b.bottom + pad && a.bottom + pad > b.top;
+    const placed = entries.filter(e => e.icon).map(e => ({ rect: e.icon.getBoundingClientRect(), id: e.pin.id }));
+    entries.sort((a, b) => a.rank - b.rank);
+    for (const entry of entries) {
+      if (!entry.label) continue;
+      const rect = entry.label.getBoundingClientRect();
+      const blocked = placed.some(other => other.id !== entry.pin.id && overlaps(rect, other.rect));
+      if (blocked) entry.label.classList.add('label-hidden');
+      else placed.push({ rect, id: `${entry.pin.id}:label` });
+    }
+  }
+
+  function initMapLabels(labels) {
+    state.map.createPane('labelsPane');
+    const pane = state.map.getPane('labelsPane');
+    pane.style.zIndex = 450;
+    pane.style.pointerEvents = 'none';
+    state.mapLabels = labels.map(label => ({
+      label,
+      marker: L.marker(toLatLng(label.x, label.y), {
+        pane: 'labelsPane',
+        interactive: false,
+        keyboard: false,
+        icon: L.divIcon({
+          className: 'map-label-wrapper',
+          iconSize: [0, 0],
+          html: `<div class="map-label kind-${escapeHtml(label.kind)}" style="--rotate:${Number(label.rotate) || 0}deg">`
+            + `<span class="map-label-th">${escapeHtml(label.nameTh)}</span>`
+            + `<span class="map-label-en">${escapeHtml(label.nameEn || '')}</span></div>`,
+        }),
+      }),
+    }));
+    refreshMapLabels();
+  }
+
+  function refreshMapLabels() {
+    if (!state.mapLabels) return;
+    const zoom = state.map.getZoom();
+    // Labels grow gently with zoom, like lettering printed on the sheet.
+    state.map.getContainer().style.setProperty('--label-scale', Math.min(2.4, Math.max(.7, 2 ** (zoom * .45))).toFixed(3));
+    for (const { label, marker } of state.mapLabels) {
+      const show = zoom >= (label.minZoom ?? -10) && zoom <= (label.maxZoom ?? 10);
+      if (show && !state.map.hasLayer(marker)) marker.addTo(state.map);
+      else if (!show && state.map.hasLayer(marker)) marker.remove();
+    }
   }
 
   function initMarkers() {
@@ -454,7 +519,7 @@ import { initRoutes, routeDistanceLabel } from './routes.js?v=atlas-routes-1';
       zoomControl: false,
     });
 
-    state.imageOverlay = L.imageOverlay('assets/world_map_parchment.svg?v=atlas-routes-1', bounds).addTo(state.map);
+    state.imageOverlay = L.imageOverlay('assets/world_map_parchment.svg?v=atlas-relief-1', bounds).addTo(state.map);
     fitWorld();
 
     state.map.on('dragstart', () => {
@@ -466,6 +531,7 @@ import { initRoutes, routeDistanceLabel } from './routes.js?v=atlas-routes-1';
     });
     state.map.on('zoomend', () => {
       refreshPinsVisibility();
+      refreshMapLabels();
       updateCamera();
     });
     state.map.on('resize', () => {
@@ -504,7 +570,7 @@ import { initRoutes, routeDistanceLabel } from './routes.js?v=atlas-routes-1';
 
   function setMapStyle(style) {
     const appearance = MAP_STYLES[style];
-    state.imageOverlay.setUrl(`assets/${appearance.asset}?v=atlas-routes-1`);
+    state.imageOverlay.setUrl(`assets/${appearance.asset}?v=atlas-relief-1`);
     const map = document.getElementById('map');
     map.classList.toggle('terrain', style !== 'parchment');
     map.classList.toggle('night-filter', style === 'night');
@@ -932,6 +998,8 @@ import { initRoutes, routeDistanceLabel } from './routes.js?v=atlas-routes-1';
     loadStoredOverrides();
     const familyRequest = fetch('data/character-family-tree.json?v=atlas-family-base-1')
       .then(response => response.ok ? response.json() : []).catch(() => []);
+    const labelsRequest = fetch('data/map-labels.json?v=atlas-labels-1')
+      .then(response => response.ok ? response.json() : { labels: [] }).catch(() => ({ labels: [] }));
     const res = await fetch('data/atlas-data.json?v=atlas-routes-1');
     if (!res.ok) throw new Error(`Atlas data: ${res.status}`);
     state.data = await res.json();
@@ -939,6 +1007,7 @@ import { initRoutes, routeDistanceLabel } from './routes.js?v=atlas-routes-1';
       `${state.data.meta.pinCount} หมุดสถานที่ • ${state.data.meta.loreCount} บทความ Lore`;
 
     initMap();
+    initMapLabels((await labelsRequest).labels ?? []);
     initMarkers();
     initContinentBar();
     initSearch();

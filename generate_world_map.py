@@ -175,6 +175,14 @@ def draw_forest_cluster(
     rng: random.Random,
     conifer: bool = True,
 ) -> None:
+    # A crisp forest floor that follows the same broken margin as the trees.
+    floor = []
+    edge_rng = random.Random(round(cx * 7919 + cy))  # separate stream keeps later art stable
+    for k in range(72):
+        angle = math.tau * k / 72
+        edge = .98 + .10 * math.sin(angle * 5) + .09 * math.cos(angle * 9) + edge_rng.uniform(-.05, .05)
+        floor.append((cx + math.cos(angle) * rx * edge * 1.08, cy + math.sin(angle) * ry * edge * 1.12))
+    out.append(f'<path d="{poly_to_path(floor)}" fill="{pal["land_forest"]}" opacity=".58" filter="url(#forest-edge)"/>')
     points = []
     for _ in range(count):
         angle = rng.uniform(0, math.tau)
@@ -328,7 +336,21 @@ def build_svg(theme: str) -> str:
         '<filter id="biome-edge" x="-12%" y="-25%" width="125%" height="150%">'
         '<feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="3" seed="22" result="roughness"/>'
         '<feDisplacementMap in="SourceGraphic" in2="roughness" scale="28" xChannelSelector="R" yChannelSelector="G"/>'
-        '<feGaussianBlur stdDeviation="9"/>'
+        '<feGaussianBlur stdDeviation="3.2"/>'
+        '</filter>'
+        f'<filter id="relief" filterUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="{H}">'
+        '<feTurbulence type="fractalNoise" baseFrequency=".011 .014" numOctaves="5" seed="7" result="height"/>'
+        '<feDiffuseLighting in="height" surfaceScale="5.5" diffuseConstant="1.05" lighting-color="#ffffff" result="lit">'
+        '<feDistantLight azimuth="225" elevation="38"/></feDiffuseLighting>'
+        '<feColorMatrix in="lit" type="matrix" values="0 0 0 0 .30  0 0 0 0 .24  0 0 0 0 .15  -1.15 0 0 0 1.02"/>'
+        '</filter>'
+        f'<filter id="water-ink" filterUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="{H}">'
+        '<feTurbulence type="fractalNoise" baseFrequency=".004 .022" numOctaves="2" seed="31"/>'
+        '<feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -2.4 1.25"/>'
+        '</filter>'
+        '<filter id="forest-edge" x="-10%" y="-10%" width="120%" height="120%">'
+        '<feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="5" result="n"/>'
+        '<feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/>'
         '</filter>'
         f'<filter id="shelf-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="{H}">'
         '<feGaussianBlur stdDeviation="3.8"/>'
@@ -389,6 +411,9 @@ def build_svg(theme: str) -> str:
         'fill="url(#oceanGrad)" mask="url(#edge-y)"/></g>'
     )
 
+    # Faint horizontal wave texture on open water.
+    out.append(f'<rect width="{W}" height="{H}" filter="url(#water-ink)" opacity=".06"/>')
+
     # Lat/Lon Graticule
     out.append(f'<g stroke="{pal["graticule"]}" stroke-width="0.6" stroke-dasharray="4,5" opacity="0.26">')
     for gx in range(200, W, 200):
@@ -399,21 +424,21 @@ def build_svg(theme: str) -> str:
 
     # Engraved shelf lines follow the shoreline and sit behind the land fill.
     out.append(f'<g fill="none" stroke="{pal["sea_ink"]}" stroke-linejoin="round">')
-    for width, opacity in ((57, .28), (45, .38), (29, .45)):
+    for width, opacity in ((46, .16), (34, .24), (23, .32)):
         out.append(f'<use href="#land-shapes" stroke-width="{width}" opacity="{opacity}"/>')
-        out.append(f'<use href="#land-shapes" stroke="{pal["ocean_bg"][1]}" stroke-width="{width - 2}" opacity=".85"/>')
+        out.append(f'<use href="#land-shapes" stroke="{pal["ocean_bg"][1]}" stroke-width="{width - 1.2}" opacity=".9"/>')
     out.append('</g>')
 
     # Paint the shelves and shore first. The opaque land above them covers every
     # interior edge where two land shapes meet or overlap.
     out.append('<g filter="url(#shelf-soft)" fill="none" stroke-linejoin="round">')
     for width, color, opacity in (
-        (40, pal["shelf_1"], ".24"), (23, pal["shelf_2"], ".38"), (8, pal["shelf_3"], ".62"),
+        (30, pal["shelf_1"], ".18"), (17, pal["shelf_2"], ".34"), (6, pal["shelf_3"], ".58"),
     ):
         out.append(f'<use href="#land-shapes" stroke="{color}" stroke-width="{width}" opacity="{opacity}"/>')
     out.append('</g>')
     out.append(f'<use href="#land-shapes" fill="none" stroke="{pal["sea_ink"]}" '
-               'stroke-width="10.5" stroke-linejoin="round" opacity=".6"/>')
+               'stroke-width="7" stroke-linejoin="round" opacity=".5"/>')
     out.append(
         f'<use href="#land-shapes" fill="none" stroke="{pal["coast_inner"]}" stroke-width="4.8" '
         'stroke-linejoin="round" opacity=".54"/>'
@@ -430,7 +455,7 @@ def build_svg(theme: str) -> str:
         ],
         "graceland": [
             ("M 420 140 L 720 140 L 720 242 L 420 242 Z", pal["land_snow"], "0.88"),
-            ("M 535 500 Q 550 459 610 450 Q 690 464 710 431 Q 751 413 794 448 Q 853 451 880 425 Q 925 430 961 475 Q 978 530 905 532 Q 850 502 815 537 Q 705 555 642 519 Q 599 546 535 500 Z", pal["land_forest"], "0.65"),
+            ("M 535 500 Q 550 459 610 450 Q 690 464 710 431 Q 751 413 794 448 Q 853 451 880 425 Q 925 430 961 475 Q 978 530 905 532 Q 850 502 815 537 Q 705 555 642 519 Q 599 546 535 500 Z", pal["land_forest"], "0.30"),
             ("M 370 565 Q 680 560 1050 595 L 1050 740 L 370 740 Z", pal["land_steppe"], "0.78"),
         ],
         "miska": [
@@ -438,16 +463,16 @@ def build_svg(theme: str) -> str:
         ],
         "nornis": [
             ("M 1180 130 L 1940 130 L 1940 232 L 1180 225 Z", pal["land_snow"], "0.90"),
-            ("M 1318 399 Q 1320 297 1390 271 Q 1442 280 1490 247 Q 1518 223 1582 263 Q 1610 283 1667 270 Q 1787 273 1765 390 Q 1760 429 1690 448 Q 1630 494 1570 456 Q 1490 482 1433 442 Q 1359 455 1318 399 Z", pal["land_forest"], "0.72"),
+            ("M 1318 399 Q 1320 297 1390 271 Q 1442 280 1490 247 Q 1518 223 1582 263 Q 1610 283 1667 270 Q 1787 273 1765 390 Q 1760 429 1690 448 Q 1630 494 1570 456 Q 1490 482 1433 442 Q 1359 455 1318 399 Z", pal["land_forest"], "0.34"),
             ("M 1835 345 L 1955 345 L 1955 555 L 1835 555 Z", pal["land_volcanic"], "0.85"),
         ],
         "iswa": [
-            ("M 1385 676 Q 1400 638 1490 644 Q 1540 664 1584 644 Q 1720 646 1775 680 Q 1780 737 1700 742 Q 1649 727 1610 754 Q 1540 746 1490 765 Q 1420 746 1385 676 Z", pal["land_forest"], "0.65"),
+            ("M 1385 676 Q 1400 638 1490 644 Q 1540 664 1584 644 Q 1720 646 1775 680 Q 1780 737 1700 742 Q 1649 727 1610 754 Q 1540 746 1490 765 Q 1420 746 1385 676 Z", pal["land_forest"], "0.30"),
             ("M 1410 760 Q 1565 745 1705 795 L 1665 980 L 1410 980 Z", pal["land_steppe"], "0.78"),
         ],
         "donglan": [
             ("M 1826 517 Q 1885 511 1922 559 Q 1894 581 1902 627 Q 1865 660 1828 622 Q 1815 572 1826 517 Z", pal["land_chalk"], "0.65"),
-            ("M 1885 555 Q 2045 565 2155 625 L 2145 775 L 1885 775 Z", pal["land_forest"], "0.52"),
+            ("M 1885 555 Q 2045 565 2155 625 L 2145 775 L 1885 775 Z", pal["land_forest"], "0.28"),
         ],
     }
 
@@ -472,6 +497,7 @@ def build_svg(theme: str) -> str:
         out.append(f'<use href="#land-island-{idx}" fill="{fill}"/>')
 
     out.append('<g clip-path="url(#land-clip)">')
+    out.append(f'<rect width="{W}" height="{H}" filter="url(#relief)" opacity="{".62" if theme == "parchment" else ".48"}"/>')
 
     # 4. Rivers & Lakes
     out.append(f'<g fill="none" stroke-linecap="round" stroke-linejoin="round">')
