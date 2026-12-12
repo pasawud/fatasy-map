@@ -429,22 +429,75 @@ import { initRoutes, routeDistanceLabel } from './routes.js?v=atlas-routes-1';
     const pane = state.map.getPane('labelsPane');
     pane.style.zIndex = 450;
     pane.style.pointerEvents = 'none';
-    state.mapLabels = labels.map(label => ({
-      label,
-      marker: L.marker(toLatLng(label.x, label.y), {
+    state.mapLabels = labels.map(label => {
+      const lore = label.lore ? state.data.linkIndex[label.lore.toLowerCase()] : null;
+      const loreId = lore?.loreId || '';
+      const title = label.nameEn ? `${label.nameTh} (${label.nameEn})` : label.nameTh;
+      const marker = L.marker(toLatLng(label.x, label.y), {
         pane: 'labelsPane',
-        interactive: false,
+        interactive: Boolean(loreId),
         keyboard: false,
         icon: L.divIcon({
           className: 'map-label-wrapper',
           iconSize: [0, 0],
-          html: `<div class="map-label kind-${escapeHtml(label.kind)}" style="--rotate:${Number(label.rotate) || 0}deg">`
+          html: `<div class="map-label kind-${escapeHtml(label.kind)}${loreId ? ' is-link' : ''}" style="--rotate:${Number(label.rotate) || 0}deg"`
+            + `${loreId ? ` title="${escapeHtml(title)} — เปิดบทความ"` : ''}>`
             + `<span class="map-label-th">${escapeHtml(label.nameTh)}</span>`
             + `<span class="map-label-en">${escapeHtml(label.nameEn || '')}</span></div>`,
         }),
-      }),
-    }));
+      });
+      if (loreId) marker.on('click', () => openLore(loreId));
+      return { label, marker };
+    });
     refreshMapLabels();
+  }
+
+  // Named rivers, ranges, forests, lakes and landforms from data/map-features.json.
+  const FEATURE_LABEL_KIND = {
+    river: 'river', wadi: 'river', canal: 'river', lake: 'lake',
+    range: 'range', peak: 'range', volcano: 'range',
+    forest: 'forest', marsh: 'forest', landform: 'landform',
+  };
+  function featureLabels(features) {
+    const upright = angle => {
+      let a = ((angle + 180) % 360 + 360) % 360 - 180;
+      if (a > 90) a -= 180;
+      if (a < -90) a += 180;
+      return Math.round(a);
+    };
+    const alongLine = points => {
+      const lengths = points.slice(1).map((p, i) => Math.hypot(p[0] - points[i][0], p[1] - points[i][1]));
+      let remaining = lengths.reduce((sum, len) => sum + len, 0) / 2;
+      for (let i = 0; i < lengths.length; i++) {
+        if (remaining <= lengths[i]) {
+          const [x1, y1] = points[i];
+          const [x2, y2] = points[i + 1];
+          const t = remaining / lengths[i];
+          return { x: x1 + (x2 - x1) * t, y: y1 + (y2 - y1) * t, rotate: upright(Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI) };
+        }
+        remaining -= lengths[i];
+      }
+      return { x: points[0][0], y: points[0][1], rotate: 0 };
+    };
+    return features.filter(f => f.nameTh).map(f => {
+      let place = { x: f.x, y: f.y, rotate: 0 };
+      if (f.points && f.kind !== 'lake') place = alongLine(f.points);
+      else if (f.blobs) place = { x: f.blobs[0][0], y: f.blobs[0][1], rotate: 0 };
+      else if (f.points) {
+        const n = f.points.length;
+        place = { x: f.points.reduce((s, p) => s + p[0], 0) / n, y: f.points.reduce((s, p) => s + p[1], 0) / n, rotate: 0 };
+      }
+      return {
+        kind: FEATURE_LABEL_KIND[f.kind] || 'landform',
+        nameTh: f.nameTh,
+        nameEn: f.nameEn,
+        lore: f.lore,
+        x: f.label?.x ?? place.x,
+        y: f.label?.y ?? place.y,
+        rotate: f.label?.rotate ?? place.rotate,
+        minZoom: f.label?.minZoom ?? f.minZoom,
+      };
+    });
   }
 
   function refreshMapLabels() {
@@ -519,7 +572,7 @@ import { initRoutes, routeDistanceLabel } from './routes.js?v=atlas-routes-1';
       zoomControl: false,
     });
 
-    state.imageOverlay = L.imageOverlay('assets/world_map_parchment.svg?v=atlas-relief-1', bounds).addTo(state.map);
+    state.imageOverlay = L.imageOverlay('assets/world_map_parchment.svg?v=atlas-relief-2', bounds).addTo(state.map);
     fitWorld();
 
     state.map.on('dragstart', () => {
@@ -570,7 +623,7 @@ import { initRoutes, routeDistanceLabel } from './routes.js?v=atlas-routes-1';
 
   function setMapStyle(style) {
     const appearance = MAP_STYLES[style];
-    state.imageOverlay.setUrl(`assets/${appearance.asset}?v=atlas-relief-1`);
+    state.imageOverlay.setUrl(`assets/${appearance.asset}?v=atlas-relief-2`);
     const map = document.getElementById('map');
     map.classList.toggle('terrain', style !== 'parchment');
     map.classList.toggle('night-filter', style === 'night');
@@ -1000,6 +1053,8 @@ import { initRoutes, routeDistanceLabel } from './routes.js?v=atlas-routes-1';
       .then(response => response.ok ? response.json() : []).catch(() => []);
     const labelsRequest = fetch('data/map-labels.json?v=atlas-labels-3')
       .then(response => response.ok ? response.json() : { labels: [] }).catch(() => ({ labels: [] }));
+    const featuresRequest = fetch('data/map-features.json?v=atlas-features-1')
+      .then(response => response.ok ? response.json() : { features: [] }).catch(() => ({ features: [] }));
     const res = await fetch('data/atlas-data.json?v=atlas-routes-1');
     if (!res.ok) throw new Error(`Atlas data: ${res.status}`);
     state.data = await res.json();
@@ -1007,7 +1062,7 @@ import { initRoutes, routeDistanceLabel } from './routes.js?v=atlas-routes-1';
       `${state.data.meta.pinCount} หมุดสถานที่ • ${state.data.meta.loreCount} บทความ Lore`;
 
     initMap();
-    initMapLabels((await labelsRequest).labels ?? []);
+    initMapLabels([...((await labelsRequest).labels ?? []), ...featureLabels((await featuresRequest).features ?? [])]);
     initMarkers();
     initContinentBar();
     initSearch();

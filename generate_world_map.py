@@ -8,6 +8,7 @@ Generates two label-free 2440x1100 vector maps:
 
 from __future__ import annotations
 
+import json
 import math
 import random
 import xml.etree.ElementTree as ET
@@ -15,6 +16,7 @@ from pathlib import Path
 
 ATLAS_DIR = Path(__file__).resolve().parent
 ASSETS_DIR = ATLAS_DIR / "assets"
+FEATURES_PATH = ATLAS_DIR / "data" / "map-features.json"
 W, H = 2440, 1100
 
 PALETTES = {
@@ -125,23 +127,25 @@ def draw_mountain_range(
     base_h: float = 14.0,
     step: float = 16.0,
     snow_prob: float = 0.65,
+    rows: int = 3,
 ) -> None:
     """Shade overlapping ridges from the upper left with irregular secondary spurs."""
     peaks = []
+    spread = base_h / 14.0
     for (x1, y1), (x2, y2) in zip(spine, spine[1:]):
         count = max(1, round(math.hypot(x2 - x1, y2 - y1) / step))
-        for row in (-1, 0, 1):
+        for row in ((0,) if rows == 1 else (-1, 0, 1)):
             for k in range(count):
                 t = (k + rng.uniform(0, .95)) / count
-                x = x1 + (x2 - x1) * t + rng.uniform(-10, 10) + row * 13
-                y = y1 + (y2 - y1) * t + rng.uniform(-8, 8) + row * 12
+                x = x1 + (x2 - x1) * t + (rng.uniform(-10, 10) + row * 13) * spread
+                y = y1 + (y2 - y1) * t + (rng.uniform(-8, 8) + row * 12) * spread
                 height = base_h * rng.uniform(.72, 1.65) * (1 if row == 0 else .64)
                 peaks.append((x, y, height, rng.uniform(.95, 1.65)))
     peaks.sort(key=lambda peak: peak[1])
     for x, y, h, slope in peaks:
         w = h * slope
         # Coordinates are local to each summit so the ridge and spur share their crest.
-        out.append(f'<g transform="translate({x:.1f} {y:.1f}) scale({w:.1f} {h:.1f})">')
+        out.append(f'<g transform="translate({x:.2f} {y:.2f}) scale({w:.2f} {h:.2f})">')
         out.append(
             '<path d="M-1.48 .26 Q-.98 .13 -.76 -.28 L-.39 -.41 -.23 -.73 '
             '0 -1 .26 -.73 .38 -.52 .59 -.42 .88 -.02 1.42 .42 '
@@ -209,6 +213,309 @@ def draw_dunes(out: list[str], cx: float, cy: float, rx: float, ry: float, count
             f'<path d="M {dx - w:.1f} {dy:.1f} Q {dx - w * 0.25:.1f} {dy - 5.5:.1f} {dx + w * 0.25:.1f} {dy - 1.5:.1f} '
             f'T {dx + w:.1f} {dy + 1.5:.1f}" fill="none" stroke="{pal["dune"]}" stroke-width="1.2" opacity="0.55" stroke-linecap="round"/>'
         )
+
+
+# ---------------------------------------------------------------------------
+# Feature-driven physical geography (data/map-features.json)
+# ---------------------------------------------------------------------------
+
+Point = tuple[float, float]
+
+# Dry country where the procedural stream network stays out: (cx, cy, rx, ry).
+STREAM_EXCLUSIONS = [
+    (1065, 752, 122, 78),   # Miska red desert
+    (1495, 540, 170, 24),   # Nornis southern gravel desert
+]
+
+
+def point_in_polygon(x: float, y: float, pts: list[Point]) -> bool:
+    inside = False
+    j = len(pts) - 1
+    for i, (xi, yi) in enumerate(pts):
+        xj, yj = pts[j]
+        if (yi > y) != (yj > y) and x < (xj - xi) * (y - yi) / (yj - yi) + xi:
+            inside = not inside
+        j = i
+    return inside
+
+
+def meander(pts: list[Point], rng: random.Random, amp: float = .16, iterations: int = 2) -> list[Point]:
+    """Midpoint displacement for an open line, so rivers wander between their authored bends."""
+    curr = list(pts)
+    for _ in range(iterations):
+        nxt = [curr[0]]
+        for (x1, y1), (x2, y2) in zip(curr, curr[1:]):
+            dx, dy = x2 - x1, y2 - y1
+            dist = math.hypot(dx, dy)
+            if dist > .8:
+                off = rng.uniform(-1, 1) * dist * amp
+                nxt.append(((x1 + x2) / 2 - dy / dist * off, (y1 + y2) / 2 + dx / dist * off))
+            nxt.append((x2, y2))
+        curr = nxt
+    return curr
+
+
+def smooth_path(pts: list[Point]) -> str:
+    """Catmull-Rom spline through the points, written as cubic Beziers."""
+    if len(pts) < 3:
+        return poly_to_path(pts, close=False)
+    parts = [f"M{pts[0][0]:.1f} {pts[0][1]:.1f}"]
+    for i in range(len(pts) - 1):
+        p0 = pts[i - 1] if i else pts[i]
+        p1, p2 = pts[i], pts[i + 1]
+        p3 = pts[i + 2] if i + 2 < len(pts) else p2
+        c1 = (p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6)
+        c2 = (p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6)
+        parts.append(f"C{c1[0]:.1f} {c1[1]:.1f} {c2[0]:.1f} {c2[1]:.1f} {p2[0]:.1f} {p2[1]:.1f}")
+    return "".join(parts)
+
+
+def resample(pts: list[Point], step: float) -> list[Point]:
+    out = [pts[0]]
+    for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
+        n = max(1, int(math.hypot(x2 - x1, y2 - y1) / step))
+        out.extend((x1 + (x2 - x1) * k / n, y1 + (y2 - y1) * k / n) for k in range(1, n + 1))
+    return out
+
+
+def blob_outline(cx: float, cy: float, rx: float, ry: float, rng: random.Random, wobble: float = 1.0) -> list[Point]:
+    a, b = rng.uniform(0, math.tau), rng.uniform(0, math.tau)
+    pts = []
+    for k in range(48):
+        t = math.tau * k / 48
+        edge = 1 + wobble * (.09 * math.sin(5 * t + a) + .06 * math.cos(9 * t + b) + rng.uniform(-.03, .03))
+        pts.append((cx + math.cos(t) * rx * edge, cy + math.sin(t) * ry * edge))
+    return pts
+
+
+def in_blobs(x: float, y: float, blobs: list[list[float]], shrink: float = 1.0) -> bool:
+    return any(((x - cx) / (rx * shrink)) ** 2 + ((y - cy) / (ry * shrink)) ** 2 <= 1 for cx, cy, rx, ry in blobs)
+
+
+def canopy_pattern(pid: str, glyph: str, count: int, size: tuple[float, float], pal: dict[str, str], seed: int, tile: float = 7.0) -> str:
+    """An irregular tile of small trees; copies across the tile edges keep the seams invisible."""
+    rng = random.Random(seed)
+    trees = sorted(((rng.uniform(0, tile), rng.uniform(0, tile), rng.uniform(*size)) for _ in range(count)), key=lambda t: t[1])
+    body = []
+    for x, y, r in trees:
+        for ox in (-tile, 0, tile):
+            for oy in (-tile, 0, tile):
+                px, py = x + ox, y + oy
+                if -r * 1.6 < px < tile + r * 1.6 and -r * 1.6 < py < tile + r * 1.6:
+                    body.append(glyph.format(x=px, y=py, r=r, r2=r * .55, dx=px - r * .25, dy=py - r * .3,
+                                             top=py - r * 1.5, base=py + r * .5, left=px - r * .75, right=px + r * .75))
+    return f'<pattern id="{pid}" width="{tile}" height="{tile}" patternUnits="userSpaceOnUse">{"".join(body)}</pattern>'
+
+
+def feature_defs(pal: dict[str, str]) -> str:
+    """Tiled canopy and reed textures; userSpace tiles line up wherever blobs overlap."""
+    dark, leaf, water = pal["tree_conifer"], pal["tree_leaf"], pal["river_water"]
+    fir = (f'<path d="M{{x:.2f}} {{top:.2f}}L{{right:.2f}} {{base:.2f}}H{{left:.2f}}Z" fill="{dark}" opacity=".82"/>'
+           f'<path d="M{{x:.2f}} {{top:.2f}}V{{base:.2f}}H{{left:.2f}}Z" fill="{leaf}" opacity=".75"/>')
+    crown = (f'<circle cx="{{x:.2f}}" cy="{{y:.2f}}" r="{{r:.2f}}" fill="{dark}" opacity=".8"/>'
+             f'<circle cx="{{dx:.2f}}" cy="{{dy:.2f}}" r="{{r2:.2f}}" fill="{leaf}" opacity=".9"/>')
+    mangrove = (f'<circle cx="{{x:.2f}}" cy="{{y:.2f}}" r="{{r:.2f}}" fill="{dark}" opacity=".78"/>'
+                f'<path d="M{{left:.2f}} {{base:.2f}}h{{r:.2f}}" stroke="{water}" stroke-width=".16"/>')
+    bamboo = (f'<path d="M{{x:.2f}} {{top:.2f}}V{{base:.2f}}" stroke="{dark}" stroke-width=".26" opacity=".85"/>'
+              f'<path d="M{{x:.2f}} {{y:.2f}}l{{r2:.2f}} -{{r2:.2f}}" stroke="{leaf}" stroke-width=".2"/>')
+    reeds = (f'<path d="M{{left:.2f}} {{y:.2f}}h{{r:.2f}}" stroke="{water}" stroke-width=".18" opacity=".85"/>'
+             f'<path d="M{{x:.2f}} {{y:.2f}}v-{{r2:.2f}}m-.2 .2l-.15 -.3" stroke="{leaf}" stroke-width=".14"/>')
+    return (
+        '<defs>'
+        + canopy_pattern("pat-conifer", fir, 15, (.75, 1.05), pal, 11)
+        + canopy_pattern("pat-broadleaf", crown, 17, (.62, .9), pal, 12)
+        + canopy_pattern("pat-jungle", crown, 24, (.7, 1.0), pal, 13)
+        + canopy_pattern("pat-mangrove", mangrove, 16, (.5, .75), pal, 14)
+        + canopy_pattern("pat-bamboo", bamboo, 22, (.7, 1.1), pal, 15)
+        + canopy_pattern("pat-marsh", reeds, 12, (.8, 1.3), pal, 16)
+        + '</defs>'
+    )
+
+
+class PointGrid:
+    """Bucketed points, each with a drainage level (distance to the sea or a river)."""
+
+    def __init__(self, cell: float) -> None:
+        self.cell = cell
+        self.cells: dict[tuple[int, int], list[tuple[float, float, float, int]]] = {}
+
+    def add(self, x: float, y: float, level: float, owner: int = -1) -> None:
+        self.cells.setdefault((int(x // self.cell), int(y // self.cell)), []).append((x, y, level, owner))
+
+    def nearest_below(self, x: float, y: float, level: float) -> tuple[float, tuple[float, float, float, int] | None]:
+        cx, cy = int(x // self.cell), int(y // self.cell)
+        best: tuple[float, tuple[float, float, float, int] | None] = (1e9, None)
+        for gx in (cx - 1, cx, cx + 1):
+            for gy in (cy - 1, cy, cy + 1):
+                for pt in self.cells.get((gx, gy), ()):
+                    if pt[2] < level:
+                        d = math.hypot(x - pt[0], y - pt[1])
+                        if d < best[0]:
+                            best = (d, pt)
+        return best
+
+
+def build_stream_network(continents: dict[str, list[Point]], river_lines: list[list[Point]], rng: random.Random) -> list[tuple[list[Point], float]]:
+    """A branching web of small unnamed streams.
+
+    Every source gets a drainage level: its distance to the nearest sea or named river. A source
+    may only join water with a lower level, so each stream runs "downhill" into a river, the
+    coast or a stream nearer to them, and the network forks like a real basin without loops.
+    """
+    streams: list[tuple[list[Point], float]] = []
+    river_samples = [pt for line in river_lines for pt in resample(line, 1.5)]
+    for cid, poly in continents.items():
+        detailed = cid == "westness"
+        spacing, width = (5.5, .42) if detailed else (14.0, .6)
+        reach = spacing * 2.4
+        coast = resample(poly + poly[:1], spacing * .5)
+        rivers_here = [pt for pt in river_samples if point_in_polygon(pt[0], pt[1], poly)]
+        base = coast[::2] + rivers_here[::2]
+        grid = PointGrid(reach)
+        for x, y in coast + rivers_here:
+            grid.add(x, y, 0.0)
+        xs, ys = [q[0] for q in poly], [q[1] for q in poly]
+        sources: list[tuple[float, float, float]] = []
+        y = min(ys)
+        while y < max(ys):
+            x = min(xs)
+            while x < max(xs):
+                sx, sy = x + rng.uniform(-.48, .48) * spacing, y + rng.uniform(-.48, .48) * spacing
+                x += spacing
+                if rng.random() < .3 or not point_in_polygon(sx, sy, poly):
+                    continue
+                if any(((sx - ex) / erx) ** 2 + ((sy - ey) / ery) ** 2 < 1 for ex, ey, erx, ery in STREAM_EXCLUSIONS):
+                    continue
+                level = min(math.hypot(sx - bx, sy - by) for bx, by in base)
+                if level > spacing * .5:
+                    sources.append((sx, sy, level))
+            y += spacing
+        sources.sort(key=lambda src: src[2])
+        lines: list[list[Point]] = []
+        parents: list[int] = []
+        for sx, sy, level in sources:
+            dist, target = grid.nearest_below(sx, sy, level - spacing * .25)
+            if target is None or dist > reach:
+                continue
+            tx, ty, t_level, owner = target
+            if t_level == 0.0:  # reach just past the shore or bank; the land clip trims the sea end
+                tx += (tx - sx) / dist * .8
+                ty += (ty - sy) / dist * .8
+            line = meander([(sx, sy), (tx, ty)], rng, amp=.18, iterations=2)
+            lines.append(line)
+            parents.append(owner)
+            for k, (px, py) in enumerate(resample(line, spacing * .4)[:-1]):
+                frac = k * spacing * .4 / max(dist, 1e-6)
+                grid.add(px, py, level + (t_level - level) * min(1.0, frac), len(lines) - 1)
+        # Flow accumulation: children are always created after the stream they join.
+        flow = [1.0] * len(lines)
+        for idx in range(len(lines) - 1, -1, -1):
+            if parents[idx] >= 0:
+                flow[parents[idx]] += flow[idx]
+        for line, acc in zip(lines, flow):
+            streams.append((line, round(width * min(2.6, .62 + .38 * math.sqrt(acc)), 2)))
+    return streams
+
+
+def draw_peak(out: list[str], x: float, y: float, h: float, pal: dict[str, str], snow: bool, crater: str | None = None) -> None:
+    w = h * 1.25
+    out.append(f'<g transform="translate({x:.2f} {y:.2f}) scale({w:.2f} {h:.2f})">')
+    out.append('<path d="M-1.48 .26 Q-.98 .13 -.76 -.28 L-.39 -.41 -.23 -.73 0 -1 .26 -.73 .38 -.52 .59 -.42 .88 -.02 1.42 .42 '
+               'Q.69 .24 .46 .43 L-.02 .28 -.25 .45 Q-.65 .32 -1.48 .26Z" fill="url(#ridge-light)"/>')
+    out.append('<path d="M0 -1 .26 -.73 .38 -.52 .59 -.42 .88 -.02 1.42 .42 Q.79 .17 .67 .25 L.46 .43 .28 .15 .12 .19 -.02 .28 '
+               'L.10 -.12 -.09 -.28 .07 -.57Z" fill="url(#ridge-shadow)"/>')
+    if snow:
+        out.append(f'<path d="M-.31 -.51 -.22 -.73 0 -1 .26 -.73 .32 -.64 .15 -.69 .09 -.50 -.09 -.67Z" fill="{pal["mtn_snow"]}" opacity=".9"/>')
+    if crater:
+        out.append(f'<ellipse cx="0" cy="-.97" rx=".2" ry=".06" fill="{crater}" stroke="{pal["coast_stroke"]}" stroke-width=".03"/>')
+    out.append('</g>')
+
+
+def draw_features(out: list[str], continents: dict[str, list[Point]], pal: dict[str, str]) -> None:
+    features = json.loads(FEATURES_PATH.read_text(encoding="utf-8"))["features"]
+    rng = random.Random(20261212)
+    by_kind: dict[str, list[dict]] = {}
+    for feature in features:
+        by_kind.setdefault(feature["kind"], []).append(feature)
+    out.append(feature_defs(pal))
+
+    # Forest floors, canopy texture and margin trees.
+    for f in by_kind.get("forest", []):
+        blobs = f["blobs"]
+        outlines = [poly_to_path(blob_outline(*b, rng)) for b in blobs]
+        tree = f.get("tree", "conifer")
+        out.append(f'<g opacity=".72" filter="url(#forest-edge)">' + "".join(
+            f'<path d="{d}" fill="{pal["land_forest"]}"/>' for d in outlines) + '</g>')
+        out.append('<g opacity=".95">' + "".join(f'<path d="{d}" fill="url(#pat-{tree})"/>' for d in outlines) + '</g>')
+        glyph = "fir" if tree in ("conifer", "bamboo") else "canopy"
+        stamps = []
+        for cx, cy, rx, ry in blobs:
+            size = max(.32, min(1.5, min(rx, ry) / 11))
+            perimeter = math.pi * (rx + ry)
+            for k in range(int(perimeter / (2.0 * size))):
+                t = math.tau * k / max(1, int(perimeter / (2.0 * size))) + rng.uniform(-.04, .04)
+                r = rng.uniform(.84, 1.02)
+                px, py = cx + math.cos(t) * rx * r, cy + math.sin(t) * ry * r
+                others = [b for b in blobs if b != [cx, cy, rx, ry]]
+                if others and in_blobs(px, py, others, .9):
+                    continue
+                stamps.append((px, py, size * rng.uniform(.8, 1.25)))
+            for _ in range(int(rx * ry / (size * size * 26))):
+                ang, rad = rng.uniform(0, math.tau), math.sqrt(rng.random()) * .85
+                stamps.append((cx + math.cos(ang) * rx * rad, cy + math.sin(ang) * ry * rad, size * rng.uniform(.7, 1.15)))
+        stamps.sort(key=lambda s: s[1])
+        out.extend(f'<use href="#{glyph}" transform="translate({x:.2f} {y:.2f}) scale({sz:.2f})"/>' for x, y, sz in stamps)
+
+    for f in by_kind.get("marsh", []):
+        for b in f["blobs"]:
+            d = poly_to_path(blob_outline(*b, rng))
+            out.append(f'<path d="{d}" fill="{pal["river_water"]}" opacity=".14"/><path d="{d}" fill="url(#pat-marsh)"/>')
+
+    # Rivers: unnamed streams first, then tapered named rivers. Banks go under all water.
+    rivers = [(meander([tuple(p) for p in f["points"]], rng, amp=.14), f["width"], f["kind"]) for f in
+              by_kind.get("river", []) + by_kind.get("canal", [])]
+    streams = build_stream_network(continents, [line for line, _, kind in rivers if kind == "river"], rng)
+    banks, waters = [], []
+    # One shared outline per stream width keeps the file small: drawn once as bank, once as water.
+    by_width: dict[float, list[str]] = {}
+    for line, width in streams:
+        by_width.setdefault(round(width * 20) / 20, []).append(smooth_path(line))
+    for idx, (width, paths) in enumerate(sorted(by_width.items())):
+        out.append(f'<defs><path id="streams-{idx}" d="{"".join(paths)}"/></defs>')
+        banks.append(f'<use href="#streams-{idx}" stroke-width="{width + .7:.2f}"/>')
+        waters.append(f'<use href="#streams-{idx}" stroke-width="{width * .7:.2f}"/>')
+    for line, width, kind in rivers:
+        steps = 1 if kind == "canal" else 4
+        for k in range(steps):
+            part = line[int(k * len(line) / steps * .85):]
+            if len(part) < 2:
+                continue
+            w = width * (.42 + .58 * (k + 1) / steps)
+            d = smooth_path(part)
+            banks.append(f'<path d="{d}" stroke-width="{w + 1.1:.2f}"/>')
+            waters.append(f'<path d="{d}" stroke-width="{w * .72:.2f}"/>')
+    out.append(f'<g fill="none" stroke="{pal["river_bank"]}" stroke-linecap="round" stroke-linejoin="round" opacity=".3">{"".join(banks)}</g>')
+    out.append(f'<g fill="none" stroke="{pal["river_water"]}" stroke-linecap="round" stroke-linejoin="round" opacity=".86">{"".join(waters)}</g>')
+    for f in by_kind.get("wadi", []):
+        d = smooth_path(meander([tuple(p) for p in f["points"]], rng, amp=.18))
+        out.append(f'<path d="{d}" fill="none" stroke="{pal["dune"]}" stroke-width="{f["width"]:.2f}" '
+                   'stroke-dasharray="2.4 1.6" stroke-linecap="round" opacity=".75"/>')
+
+    for f in by_kind.get("lake", []):
+        shapes = [blob_outline(*b, rng, wobble=.6) for b in f["blobs"]] if "blobs" in f else [[tuple(p) for p in f["points"]]]
+        fill, dash = ("#efe8d6", ' stroke-dasharray="1.2 .8"') if f.get("salt") else (pal["lake_deep"], "")
+        for pts in shapes:
+            d = smooth_path(pts + pts[:1]) + "Z"
+            out.append(f'<path d="{d}" fill="{fill}" stroke="{pal["coast_stroke"]}" stroke-width=".7"{dash}/>')
+
+    # Relief: ranges, single peaks and volcanoes.
+    for f in by_kind.get("range", []):
+        draw_mountain_range(out, [tuple(p) for p in f["points"]], pal, rng, base_h=f["height"], step=f["step"],
+                            snow_prob=f["snow"], rows=f.get("rows", 3))
+    for f in by_kind.get("peak", []):
+        draw_peak(out, f["x"], f["y"], f["height"], pal, snow=True)
+    for f in by_kind.get("volcano", []):
+        draw_peak(out, f["x"], f["y"], f["height"], pal, snow=False, crater=pal["volcano"])
 
 
 def build_svg(theme: str) -> str:
@@ -459,7 +766,7 @@ def build_svg(theme: str) -> str:
             ("M 370 565 Q 680 560 1050 595 L 1050 740 L 370 740 Z", pal["land_steppe"], "0.78"),
         ],
         "miska": [
-            ("M 950 675 Q 1085 655 1205 735 Q 1235 815 1120 875 Q 985 895 920 795 Z", pal["land_red_desert"], "0.62"),
+            ("M 950 675 Q 1085 655 1205 735 Q 1235 800 1120 830 Q 985 840 920 790 Z", pal["land_red_desert"], "0.62"),
         ],
         "nornis": [
             ("M 1180 130 L 1940 130 L 1940 232 L 1180 225 Z", pal["land_snow"], "0.90"),
@@ -499,71 +806,11 @@ def build_svg(theme: str) -> str:
     out.append('<g clip-path="url(#land-clip)">')
     out.append(f'<rect width="{W}" height="{H}" filter="url(#relief)" opacity="{".62" if theme == "parchment" else ".48"}"/>')
 
-    # 4. Rivers & Lakes
-    out.append(f'<g fill="none" stroke-linecap="round" stroke-linejoin="round">')
-    rivers = [
-        # Westness Greywater & Sunken Lakes outflow
-        ("M 218 395 Q 232 455 235 535 Q 252 575 292 592", 2.6),
-        ("M 235 535 Q 248 615 268 672", 2.0),
-        ("M 205 475 Q 214 525 235 535", 1.8),
-        # Graceland major rivers
-        ("M 665 340 Q 725 405 742 485 Q 748 545 735 598", 2.8),
-        ("M 865 305 Q 925 385 955 475 Q 975 545 960 612", 2.8),
-        ("M 580 390 Q 525 445 480 485", 2.2),
-        # Miska central valley river
-        ("M 1035 625 Q 1110 670 1165 725 Q 1210 760 1255 765", 2.8),
-        # Nornis northern rivers
-        ("M 1480 285 Q 1465 215 1445 152", 2.5),
-        ("M 1645 315 Q 1685 235 1705 155", 2.5),
-        # Iswa monsoon rivers & delta
-        ("M 1455 625 Q 1545 665 1635 685 Q 1715 700 1795 705", 3.0),
-        ("M 1555 668 Q 1595 745 1625 835", 2.2),
-        # Donglan Twin Rivers + Grand Canal
-        ("M 1865 595 C 1920 585 1925 630 1978 622 S 2055 645 2132 652", 3.0),
-        ("M 1882 642 C 1930 658 1945 702 1985 708 S 2065 730 2132 732", 3.0),
-        ("M 1998 624 Q 1995 662 2012 714", 1.8),
-    ]
-    for rd, rw in rivers:
-        out.append(f'<path d="{rd}" stroke="{pal["river_bank"]}" stroke-width="{rw + 2.2:.1f}" opacity="0.34"/>')
-        out.append(f'<path d="{rd}" stroke="{pal["river_water"]}" stroke-width="{rw * .66:.1f}" opacity=".84"/>')
-    out.append("</g>")
-
-    # Lakes: Nornis Crescent Lake + Westness Sunken Lakes
-    out.append(
-        f'<path d="M 1675 412 C 1695 404, 1712 422, 1705 452 C 1698 478, 1675 492, 1658 485 '
-        f'C 1648 478, 1660 458, 1670 442 C 1678 428, 1665 418, 1675 412 Z" '
-        f'fill="{pal["lake_deep"]}" stroke="{pal["coast_stroke"]}" stroke-width="1.4"/>'
-    )
-    out.append(f'<ellipse cx="204" cy="542" rx="11" ry="6" fill="{pal["river_water"]}" stroke="{pal["coast_stroke"]}" stroke-width="1"/>')
-    out.append(f'<circle cx="215" cy="560" r="5" fill="{pal["river_water"]}" stroke="{pal["coast_stroke"]}" stroke-width="0.9"/>')
-
-    # 5. Forests & Sand Dunes
-    draw_forest_cluster(out, 232, 392, 34, 24, 110, pal, rng, conifer=True)   # Frost Forest
-    draw_forest_cluster(out, 248, 520, 26, 30, 85, pal, rng, conifer=False)  # Great Tree Woods
-    draw_forest_cluster(out, 745, 480, 145, 45, 720, pal, rng, conifer=False) # Graceland Central
-    draw_forest_cluster(out, 1545, 345, 165, 75, 980, pal, rng, conifer=True) # Nornis Taiga
-    draw_forest_cluster(out, 1565, 695, 110, 38, 450, pal, rng, conifer=False)# Iswa Monsoon
-    draw_forest_cluster(out, 2005, 675, 70, 32, 280, pal, rng, conifer=False) # Donglan Plains
-
-    draw_dunes(out, 1065, 785, 105, 65, 28, pal, rng)  # Miska Red Desert
+    # 4. Named physical geography from data/map-features.json, then the unnamed stream network.
+    draw_features(out, continents, pal)
+    draw_dunes(out, 1065, 760, 100, 55, 28, pal, rng)  # Miska Red Desert
     draw_dunes(out, 1495, 530, 140, 28, 18, pal, rng)  # Nornis Southern Desert
-
-    # 6. Shaded Vector Mountain Ranges
-    mountain_spines = [
-        ([(200, 395), (195, 485), (202, 595)], 11, 14, 0.45),                  # Westness Western Spine
-        ([(520, 250), (630, 275), (760, 285), (890, 265)], 14, 17, 0.75),      # Graceland North Ridge
-        ([(550, 415), (675, 410), (815, 425)], 12, 16, 0.4),                   # Graceland Central
-        ([(1220, 250), (1210, 355), (1235, 445)], 14, 16, 0.75),               # Nornis West Ridge
-        ([(1855, 365), (1882, 435), (1898, 505)], 15, 16, 0.6),                # Nornis Volcanic Chain
-        ([(1385, 600), (1535, 596), (1695, 615)], 18, 15, 0.95),               # Iswa Roof of the World
-        ([(1838, 575), (1862, 625)], 13, 14, 0.6),                             # Donglan West Plateau
-        ([(2152, 578), (2170, 610)], 11, 14, 0.3),                             # Haesan Ridge
-    ]
-    for spine, bh, st, sp in mountain_spines:
-        draw_mountain_range(out, spine, pal, rng, base_h=bh, step=st, snow_prob=sp)
-
-    # Volcanic craters (Nornis & Asahi)
-    for vx, vy in ((1882, 410), (1898, 482), (2282, 591), (2329, 654), (2270, 777)):
+    for vx, vy in ((1898, 482), (2282, 591), (2270, 777)):  # unnamed volcanic vents
         out.append(f'<circle cx="{vx}" cy="{vy}" r="3.2" fill="{pal["volcano"]}" stroke="{pal["coast_stroke"]}" stroke-width="0.9"/>')
 
     # 7. Iconic Features: The Great Wall & The Great Tree

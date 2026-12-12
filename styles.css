@@ -1022,3 +1022,21 @@ body:has(#map-view.offstage) .lore-drawer { bottom: 14px; }
 .map-label.kind-region .map-label-th { font: 700 calc(10px * var(--label-scale, 1))/1 var(--font-serif); letter-spacing: .3em; font-style: normal; }
 .map-label.kind-region .map-label-en { font-size: calc(7.5px * var(--label-scale, 1)); letter-spacing: .4em; font-style: normal; }
 #map.terrain .map-label.kind-region { color: #f1dfb6; text-shadow: 0 0 4px rgb(16 25 28 / .8); }
+
+/* Physical geography lettering: rivers, ranges, forests, lakes and landforms */
+.map-label.is-link { pointer-events: auto; cursor: pointer; }
+.map-label.is-link:hover .map-label-th { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.map-label.kind-river, .map-label.kind-lake { color: #2f6683; text-shadow: 0 0 2px rgb(240 234 214 / .95), 0 0 4px rgb(240 234 214 / .7); }
+.map-label.kind-river .map-label-th, .map-label.kind-lake .map-label-th { font: italic 500 calc(7.5px * var(--label-scale, 1))/1 var(--font-serif); letter-spacing: .1em; }
+.map-label.kind-river .map-label-en, .map-label.kind-lake .map-label-en { font-size: calc(5.5px * var(--label-scale, 1)); letter-spacing: .16em; }
+.map-label.kind-range { color: #5e4529; text-shadow: 0 0 2px rgb(246 236 210 / .95), 0 0 4px rgb(246 236 210 / .7); }
+.map-label.kind-range .map-label-th { font: 600 calc(7.5px * var(--label-scale, 1))/1 var(--font-serif); letter-spacing: .22em; font-style: normal; }
+.map-label.kind-range .map-label-en { font-size: calc(5.5px * var(--label-scale, 1)); letter-spacing: .28em; font-style: normal; }
+.map-label.kind-forest { color: #f4ecd2; text-shadow: 0 0 2px rgb(32 48 28 / .95), 0 0 5px rgb(32 48 28 / .8); }
+.map-label.kind-forest .map-label-th { font: 600 calc(8px * var(--label-scale, 1))/1 var(--font-serif); letter-spacing: .2em; font-style: normal; }
+.map-label.kind-forest .map-label-en { font-size: calc(5.5px * var(--label-scale, 1)); letter-spacing: .3em; font-style: normal; }
+.map-label.kind-landform { color: #6b5536; text-shadow: 0 0 2px rgb(246 236 210 / .95), 0 0 4px rgb(246 236 210 / .7); }
+.map-label.kind-landform .map-label-th { font: italic 500 calc(7px * var(--label-scale, 1))/1 var(--font-serif); letter-spacing: .12em; }
+.map-label.kind-landform .map-label-en { font-size: calc(5px * var(--label-scale, 1)); letter-spacing: .2em; }
+#map.terrain .map-label.kind-river, #map.terrain .map-label.kind-lake { color: #a9d3e6; text-shadow: 0 0 3px rgb(16 25 28 / .9); }
+#map.terrain .map-label.kind-range, #map.terrain .map-label.kind-landform { color: #ecd9b0; text-shadow: 0 0 3px rgb(16 25 28 / .9); }
